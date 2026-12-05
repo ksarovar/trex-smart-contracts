@@ -1,0 +1,81 @@
+{
+  "network": "hardhat",
+  "chainId": 31337,
+  "deployedAt": "2026-12-01T04:28:00.929Z",
+  "sources": {
+    "@erc3643org/erc-3643": "4.1.3",
+    "@onchain-id/solidity": "2.2.1",
+    "solc": "0.8.17"
+  },
+  "note": "Local test deployment. All accounts and data are dummy values from the default Hardhat mnemonic.",
+  "roles": {
+    "admin": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "agent": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "kycProvider": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "kycSigningKey": "0xb030FE1493DecEe45a4f0588F4BC10e1165A479a",
+    "retiredKycSigningKey": "0x51AfB86068997be164B3280c363C8213F84c5D63"
+  },
+  "contracts": {
+    "onchainid": {
+      "identityImplementation": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "identityImplementationAuthority": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
+    },
+    "trexImplementationAuthority": "0x2279B7A0a67DB372996a5FaB50D91eAA73d2eBe6",
+    "implementations": {
+      "token": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+      "ctr": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "tir": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9",
+      "irs": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+      "ir": "0x0165878A594ca255338adfa4d48449f69242Eb8F",
+      "mc": "0xa513E6E4b8f2a923D98304ec87F64353C4D5C853"
+    },
+    "claimTopicsRegistry": "0x610178dA211FEF7D417bC0e6FeD39F05609AD788",
+    "trustedIssuersRegistry": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+    "identityRegistryStorage": "0xA51c1fc2f0D1a1b8494Ed1FE312d7C3a78Ed91C0",
+    "identityRegistry": "0x0DCd1Bf9A1b36cE34237eEaFef220932846BCD82",
+    "modularCompliance": "0x0B306BF915C4d645ff596e518fAf3F9669b97016",
+    "complianceModules": {
+      "TestModule": "0x959922bE3CAee4b8Cd9a407cc3ac1C251C2007B1"
+    },
+    "token": "0xc6e7DF5E7b4f2A278906862b61205850344D4e7d",
+    "tokenOnchainId": "0x9A9f2CCfdE556A7E9Ff0848998Aa4a0CFD8863AE",
+    "claimIssuer": "0x663F3ad617193148711d28f5334eE4Ed07016602"
+  },
+  "claimTopics": {
+    "KYC": "109015029463275868683647211611771110530627425002451180747115609001006883683411"
+  },
+  "token": {
+    "name": "Test Security Token",
+    "symbol": "TST",
+    "decimals": 0,
+    "version": "4.1.3",
+    "totalSupply": "0",
+    "paused": false
+  },
+  "investors": {
+    "alice": {
+      "wallet": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "identity": "0x4A679253410272dd5232B3Ff7cF5dbB88f295319",
+      "country": 840,
+      "verified": true
+    },
+    "bob": {
+      "wallet": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "identity": "0x7a2088a1bFc9d81c55368AE168C2C02570cB814F",
+      "country": 826,
+      "verified": true
+    },
+    "charlie": {
+      "wallet": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+      "identity": "0x09635F643e140090A9A8Dcd712eD6285858ceBef",
+      "country": 276,
+      "verified": false
+    },
+    "david": {
+      "wallet": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+      "identity": "0xc5a5C42992dECbae36851359345FE25997F5C42d",
+      "country": 250,
+      "verified": false
+    }
+  }
+}

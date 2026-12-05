@@ -1,0 +1,1837 @@
+#pragma version 11
+#pragma typetrack false
+
+// algopy.arc4.ARC4Contract.approval_program() -> uint64:
+main:
+    intcblock 0 1 32 8
+    bytecblock 0x151f7c75 "irs" "owner" "ia" "ctr" "tir" 0x6167 "kind" 0x9a223efb 0x00 0x4952 0x980ef8c6 0xca063592 0xfbc2530d 0x645f
+    txn ApplicationID
+    bnz main_after_if_else@2
+    // smart_contracts/common/roles.py:18
+    // self.owner = GlobalState(Account(), key="owner")
+    bytec_2 // "owner"
+    global ZeroAddress
+    app_global_put
+    // smart_contracts/common/authority.py:48
+    // self.implementation_authority = GlobalState(UInt64(0), key="ia")
+    bytec_3 // "ia"
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/common/authority.py:49
+    // self.kind = GlobalState(Bytes(), key="kind")
+    bytec 7 // "kind"
+    pushbytes 0x
+    app_global_put
+    // smart_contracts/registry/identity_registry.py:21
+    // self.identity_storage_app = GlobalState(UInt64(0), key="irs")
+    bytec_1 // "irs"
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/registry/identity_registry.py:22
+    // self.topics_registry_app = GlobalState(UInt64(0), key="ctr")
+    bytec 4 // "ctr"
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/registry/identity_registry.py:23
+    // self.issuers_registry_app = GlobalState(UInt64(0), key="tir")
+    bytec 5 // "tir"
+    intc_0 // 0
+    app_global_put
+
+main_after_if_else@2:
+    // smart_contracts/registry/identity_registry.py:17
+    // class IdentityRegistry(AgentRole, Upgradable):
+    txn NumAppArgs
+    bz main_pad@36
+    pushbytes 0x4188c54d // method "upgrade_to_authority_implementation()void"
+    txna ApplicationArgs 0
+    match main_upgrade_to_authority_implementation_route@5
+
+main_switch_case_next@6:
+    // smart_contracts/registry/identity_registry.py:17
+    // class IdentityRegistry(AgentRole, Upgradable):
+    txn OnCompletion
+    !
+    assert
+    txn ApplicationID
+    bz main_create_NoOp@32
+    pushbytess 0x61e5c508 0x35f086fb 0xdbc1b542 0xc4c494c3 0x49ccab00 0x4b9617c3 0x1e4991c6 0xc2bf7457 0x366147fc 0x95b01918 0x9c6795c7 0x57f079f5 0x1b72cd3c 0x0a7dd23f 0x7cff6f84 0xfee7b3e0 0xf9664224 0x239e889b 0xb1bbb0a8 0x85264d7e 0xf25cb2ee 0x2c51bfda 0xe9edd965 // method "register_identity(address,uint64,uint16)void", method "batch_register_identity(address[],uint64[],uint16[])void", method "update_identity(address,uint64)void", method "update_country(address,uint16)void", method "delete_identity(address)void", method "set_identity_registry_storage(uint64)void", method "set_claim_topics_registry(uint64)void", method "set_trusted_issuers_registry(uint64)void", method "is_verified(address)bool", method "identity(address)uint64", method "investor_country(address)uint16", method "contains(address)bool", method "identity_storage()uint64", method "topics_registry()uint64", method "issuers_registry()uint64", method "add_agent(address)void", method "remove_agent(address)void", method "is_agent(address)bool", method "owner()address", method "transfer_ownership(address)void", method "renounce_ownership()void", method "get_implementation_authority()uint64", method "set_implementation_authority(uint64)void"
+    txna ApplicationArgs 0
+    match register_identity batch_register_identity update_identity update_country delete_identity set_identity_registry_storage set_claim_topics_registry set_trusted_issuers_registry is_verified identity investor_country contains identity_storage topics_registry issuers_registry add_agent remove_agent is_agent get_owner transfer_ownership renounce_ownership get_implementation_authority set_implementation_authority
+    err
+
+main_create_NoOp@32:
+    // smart_contracts/registry/identity_registry.py:17
+    // class IdentityRegistry(AgentRole, Upgradable):
+    pushbytes 0x0de2aaf3 // method "create(address,uint64,uint64,uint64,uint64)void"
+    txna ApplicationArgs 0
+    match create
+    err
+
+main_upgrade_to_authority_implementation_route@5:
+    // smart_contracts/common/authority.py:71
+    // @arc4.abimethod(allow_actions=["UpdateApplication"])
+    txn OnCompletion
+    pushint 4 // UpdateApplication
+    ==
+    txn ApplicationID
+    &&
+    assert
+    b upgrade_to_authority_implementation
+
+main_pad@36:
+    // smart_contracts/common/roles.py:30
+    // @arc4.baremethod(allow_actions=["NoOp"])
+    txn OnCompletion
+    !
+    txn ApplicationID
+    &&
+    return
+
+
+// smart_contracts.registry.identity_registry.IdentityRegistry.create[routing]() -> void:
+create:
+    // smart_contracts/registry/identity_registry.py:28
+    // @arc4.abimethod(create="require")
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    cover 2
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 3
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    dup
+    txna ApplicationArgs 4
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    swap
+    txna ApplicationArgs 5
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    swap
+    // smart_contracts/registry/identity_registry.py:31
+    // assert trusted_issuers_registry != 0 and claim_topics_registry != 0 and identity_storage != 0, err.ZERO_ADDRESS
+    bz create_bool_false@5
+    dig 1
+    bz create_bool_false@5
+    dup
+    bz create_bool_false@5
+    intc_1 // 1
+
+create_bool_merge@6:
+    // smart_contracts/registry/identity_registry.py:31
+    // assert trusted_issuers_registry != 0 and claim_topics_registry != 0 and identity_storage != 0, err.ZERO_ADDRESS
+    assert // invalid argument - zero address
+    // smart_contracts/common/roles.py:22
+    // assert owner != Global.zero_address, err.ZERO_ADDRESS
+    global ZeroAddress
+    uncover 5
+    dup
+    uncover 2
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/common/roles.py:23
+    // self.owner.value = owner
+    bytec_2 // "owner"
+    dig 1
+    app_global_put
+    // smart_contracts/common/roles.py:24
+    // arc4.emit("OwnershipTransferred(address,address)", arc4.Address(Global.zero_address), arc4.Address(owner))
+    global ZeroAddress
+    swap
+    concat
+    bytec 8 // method "OwnershipTransferred(address,address)"
+    swap
+    concat
+    log
+    // smart_contracts/common/authority.py:53
+    // self.implementation_authority.value = ia
+    bytec_3 // "ia"
+    uncover 4
+    dup
+    cover 2
+    app_global_put
+    // smart_contracts/common/authority.py:54
+    // self.kind.value = kind
+    bytec 7 // "kind"
+    // smart_contracts/registry/identity_registry.py:33
+    // self._init_authority(implementation_authority, Bytes(b"IR"))
+    bytec 10 // 0x4952
+    // smart_contracts/common/authority.py:54
+    // self.kind.value = kind
+    app_global_put
+    // smart_contracts/common/authority.py:55
+    // if ia != 0:
+    bz create_after_if_else@11
+    // smart_contracts/common/authority.py:56
+    // arc4.emit("ImplementationAuthoritySet(uint64)", arc4.UInt64(ia))
+    bytec 11 // method "ImplementationAuthoritySet(uint64)"
+    dig 4
+    concat
+    log
+
+create_after_if_else@11:
+    // smart_contracts/registry/identity_registry.py:34
+    // self.issuers_registry_app.value = trusted_issuers_registry
+    bytec 5 // "tir"
+    uncover 3
+    app_global_put
+    // smart_contracts/registry/identity_registry.py:35
+    // self.topics_registry_app.value = claim_topics_registry
+    bytec 4 // "ctr"
+    uncover 2
+    app_global_put
+    // smart_contracts/registry/identity_registry.py:36
+    // self.identity_storage_app.value = identity_storage
+    bytec_1 // "irs"
+    swap
+    app_global_put
+    // smart_contracts/registry/identity_registry.py:28
+    // @arc4.abimethod(create="require")
+    intc_1 // 1
+    return
+
+create_bool_false@5:
+    intc_0 // 0
+    b create_bool_merge@6
+
+
+// smart_contracts.registry.identity_registry.IdentityRegistry.register_identity[routing]() -> void:
+register_identity:
+    // smart_contracts/registry/identity_registry.py:40
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    txna ApplicationArgs 3
+    dup
+    len
+    pushint 2
+    ==
+    assert // invalid number of bytes for arc4.uint16
+    // smart_contracts/registry/identity_registry.py:42
+    // self.only_agent()
+    callsub only_agent
+    // smart_contracts/registry/identity_registry.py:43-44
+    // arc4.abi_call(IIdentityRegistryStorage.add_identity_to_storage, user_address, identity, country,
+    //               app_id=self.identity_storage_app.value, fee=0)
+    itxn_begin
+    // smart_contracts/registry/identity_registry.py:44
+    // app_id=self.identity_storage_app.value, fee=0)
+    intc_0 // 0
+    bytec_1 // "irs"
+    app_global_get_ex
+    assert // check self.identity_storage_app exists
+    itxn_field ApplicationID
+    // smart_contracts/registry/identity_registry.py:43
+    // arc4.abi_call(IIdentityRegistryStorage.add_identity_to_storage, user_address, identity, country,
+    bytec 12 // method "add_identity_to_storage(address,uint64,uint16)void"
+    itxn_field ApplicationArgs
+    dig 2
+    itxn_field ApplicationArgs
+    dig 1
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    // smart_contracts/registry/identity_registry.py:43-44
+    // arc4.abi_call(IIdentityRegistryStorage.add_identity_to_storage, user_address, identity, country,
+    //               app_id=self.identity_storage_app.value, fee=0)
+    pushint 6 // appl
+    itxn_field TypeEnum
+    // smart_contracts/registry/identity_registry.py:44
+    // app_id=self.identity_storage_app.value, fee=0)
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/registry/identity_registry.py:43-44
+    // arc4.abi_call(IIdentityRegistryStorage.add_identity_to_storage, user_address, identity, country,
+    //               app_id=self.identity_storage_app.value, fee=0)
+    itxn_submit
+    // smart_contracts/registry/identity_registry.py:45
+    // arc4.emit("IdentityRegistered(address,uint64)", user_address, identity)
+    concat
+    bytec 13 // method "IdentityRegistered(address,uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/registry/identity_registry.py:40
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.registry.identity_registry.IdentityRegistry.batch_register_identity[routing]() -> void:
+batch_register_identity:
+    // smart_contracts/registry/identity_registry.py:47
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 3
+    dup
+    intc_2 // 32
+    *
+    pushint 2
+    +
+    uncover 2
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.static_array<arc4.uint8, 32>>
+    txna ApplicationArgs 2
+    dup
+    cover 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 5
+    dup
+    intc_3 // 8
+    *
+    pushint 2
+    +
+    uncover 2
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint64>
+    txna ApplicationArgs 3
+    dup
+    cover 3
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 7
+    pushint 2
+    *
+    pushint 2
+    +
+    swap
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint16>
+    // smart_contracts/registry/identity_registry.py:50
+    // self.only_agent()
+    callsub only_agent
+    // smart_contracts/registry/identity_registry.py:51
+    // assert user_addresses.length == identities.length and identities.length == countries.length, err.LENGTH_MISMATCH
+    ==
+    bz batch_register_identity_bool_false@4
+    dig 4
+    dig 4
+    ==
+    bz batch_register_identity_bool_false@4
+    intc_1 // 1
+
+batch_register_identity_bool_merge@5:
+    // smart_contracts/registry/identity_registry.py:51
+    // assert user_addresses.length == identities.length and identities.length == countries.length, err.LENGTH_MISMATCH
+    assert // array lengths differ
+    // smart_contracts/registry/identity_registry.py:52
+    // for i in urange(user_addresses.length):
+    intc_0 // 0
+
+batch_register_identity_for_header@6:
+    // smart_contracts/registry/identity_registry.py:52
+    // for i in urange(user_addresses.length):
+    dup
+    dig 7
+    <
+    bz batch_register_identity_after_for@10
+    // smart_contracts/registry/identity_registry.py:53-54
+    // arc4.abi_call(IIdentityRegistryStorage.add_identity_to_storage, user_addresses[i], identities[i], countries[i],
+    //               app_id=self.identity_storage_app.value, fee=0)
+    itxn_begin
+    // smart_contracts/registry/identity_registry.py:53
+    // arc4.abi_call(IIdentityRegistryStorage.add_identity_to_storage, user_addresses[i], identities[i], countries[i],
+    dig 3
+    extract 2 0
+    dig 1
+    intc_2 // 32
+    *
+    intc_2 // 32
+    extract3 // on error: index access is out of bounds
+    dig 3
+    extract 2 0
+    dig 2
+    intc_3 // 8
+    *
+    intc_3 // 8
+    extract3 // on error: index access is out of bounds
+    dig 3
+    extract 2 0
+    dig 3
+    pushint 2
+    *
+    pushint 2
+    extract3 // on error: index access is out of bounds
+    // smart_contracts/registry/identity_registry.py:54
+    // app_id=self.identity_storage_app.value, fee=0)
+    intc_0 // 0
+    bytec_1 // "irs"
+    app_global_get_ex
+    assert // check self.identity_storage_app exists
+    itxn_field ApplicationID
+    // smart_contracts/registry/identity_registry.py:53
+    // arc4.abi_call(IIdentityRegistryStorage.add_identity_to_storage, user_addresses[i], identities[i], countries[i],
+    bytec 12 // method "add_identity_to_storage(address,uint64,uint16)void"
+    itxn_field ApplicationArgs
+    dig 2
+    itxn_field ApplicationArgs
+    dig 1
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    // smart_contracts/registry/identity_registry.py:53-54
+    // arc4.abi_call(IIdentityRegistryStorage.add_identity_to_storage, user_addresses[i], identities[i], countries[i],
+    //               app_id=self.identity_storage_app.value, fee=0)
+    pushint 6 // appl
+    itxn_field TypeEnum
+    // smart_contracts/registry/identity_registry.py:54
+    // app_id=self.identity_storage_app.value, fee=0)
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/registry/identity_registry.py:53-54
+    // arc4.abi_call(IIdentityRegistryStorage.add_identity_to_storage, user_addresses[i], identities[i], countries[i],
+    //               app_id=self.identity_storage_app.value, fee=0)
+    itxn_submit
+    // smart_contracts/registry/identity_registry.py:55
+    // arc4.emit("IdentityRegistered(address,uint64)", user_addresses[i], identities[i])
+    concat
+    bytec 13 // method "IdentityRegistered(address,uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/registry/identity_registry.py:52
+    // for i in urange(user_addresses.length):
+    intc_1 // 1
+    +
+    b batch_register_identity_for_header@6
+
+batch_register_identity_after_for@10:
+    // smart_contracts/registry/identity_registry.py:47
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+batch_register_identity_bool_false@4:
+    intc_0 // 0
+    b batch_register_identity_bool_merge@5
+
+
+// smart_contracts.registry.identity_registry.IdentityRegistry.update_identity[routing]() -> void:
+update_identity:
+    // smart_contracts/registry/identity_registry.py:57
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/registry/identity_registry.py:59
+    // self.only_agent()
+    callsub only_agent
+    // smart_contracts/registry/identity_registry.py:60
+    // old = self._stored_identity(user_address)
+    dig 1
+    callsub _stored_identity
+    // smart_contracts/registry/identity_registry.py:61
+    // arc4.abi_call(IIdentityRegistryStorage.modify_stored_identity, user_address, identity, app_id=self.identity_storage_app.value, fee=0)
+    itxn_begin
+    intc_0 // 0
+    bytec_1 // "irs"
+    app_global_get_ex
+    assert // check self.identity_storage_app exists
+    itxn_field ApplicationID
+    pushbytes 0xc25fc396 // method "modify_stored_identity(address,uint64)void"
+    itxn_field ApplicationArgs
+    uncover 2
+    itxn_field ApplicationArgs
+    dig 1
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/registry/identity_registry.py:62
+    // arc4.emit("IdentityUpdated(uint64,uint64)", arc4.UInt64(old), identity)
+    itob
+    swap
+    concat
+    pushbytes 0x1219e6b5 // method "IdentityUpdated(uint64,uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/registry/identity_registry.py:57
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.registry.identity_registry.IdentityRegistry.update_country[routing]() -> void:
+update_country:
+    // smart_contracts/registry/identity_registry.py:64
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    len
+    pushint 2
+    ==
+    assert // invalid number of bytes for arc4.uint16
+    // smart_contracts/registry/identity_registry.py:66
+    // self.only_agent()
+    callsub only_agent
+    // smart_contracts/registry/identity_registry.py:67-68
+    // arc4.abi_call(IIdentityRegistryStorage.modify_stored_investor_country, user_address, country,
+    //               app_id=self.identity_storage_app.value, fee=0)
+    itxn_begin
+    // smart_contracts/registry/identity_registry.py:68
+    // app_id=self.identity_storage_app.value, fee=0)
+    intc_0 // 0
+    bytec_1 // "irs"
+    app_global_get_ex
+    assert // check self.identity_storage_app exists
+    itxn_field ApplicationID
+    // smart_contracts/registry/identity_registry.py:67
+    // arc4.abi_call(IIdentityRegistryStorage.modify_stored_investor_country, user_address, country,
+    pushbytes 0xf83eefe0 // method "modify_stored_investor_country(address,uint16)void"
+    itxn_field ApplicationArgs
+    dig 1
+    itxn_field ApplicationArgs
+    dup
+    itxn_field ApplicationArgs
+    // smart_contracts/registry/identity_registry.py:67-68
+    // arc4.abi_call(IIdentityRegistryStorage.modify_stored_investor_country, user_address, country,
+    //               app_id=self.identity_storage_app.value, fee=0)
+    pushint 6 // appl
+    itxn_field TypeEnum
+    // smart_contracts/registry/identity_registry.py:68
+    // app_id=self.identity_storage_app.value, fee=0)
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/registry/identity_registry.py:67-68
+    // arc4.abi_call(IIdentityRegistryStorage.modify_stored_investor_country, user_address, country,
+    //               app_id=self.identity_storage_app.value, fee=0)
+    itxn_submit
+    // smart_contracts/registry/identity_registry.py:69
+    // arc4.emit("CountryUpdated(address,uint16)", user_address, country)
+    concat
+    pushbytes 0xa650e6a7 // method "CountryUpdated(address,uint16)"
+    swap
+    concat
+    log
+    // smart_contracts/registry/identity_registry.py:64
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.registry.identity_registry.IdentityRegistry.delete_identity[routing]() -> void:
+delete_identity:
+    // smart_contracts/registry/identity_registry.py:71
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/registry/identity_registry.py:73
+    // self.only_agent()
+    callsub only_agent
+    // smart_contracts/registry/identity_registry.py:74
+    // old = self._stored_identity(user_address)
+    dup
+    callsub _stored_identity
+    // smart_contracts/registry/identity_registry.py:75
+    // arc4.abi_call(IIdentityRegistryStorage.remove_identity_from_storage, user_address, app_id=self.identity_storage_app.value, fee=0)
+    itxn_begin
+    intc_0 // 0
+    bytec_1 // "irs"
+    app_global_get_ex
+    assert // check self.identity_storage_app exists
+    itxn_field ApplicationID
+    pushbytes 0xe3d4adfd // method "remove_identity_from_storage(address)void"
+    itxn_field ApplicationArgs
+    dig 1
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/registry/identity_registry.py:76
+    // arc4.emit("IdentityRemoved(address,uint64)", user_address, arc4.UInt64(old))
+    itob
+    concat
+    pushbytes 0xfa91f404 // method "IdentityRemoved(address,uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/registry/identity_registry.py:71
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.registry.identity_registry.IdentityRegistry.set_identity_registry_storage[routing]() -> void:
+set_identity_registry_storage:
+    // smart_contracts/registry/identity_registry.py:80
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    dup
+    btoi
+    // smart_contracts/registry/identity_registry.py:82
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/registry/identity_registry.py:83
+    // self.identity_storage_app.value = identity_registry_storage
+    bytec_1 // "irs"
+    swap
+    app_global_put
+    // smart_contracts/registry/identity_registry.py:84
+    // arc4.emit("IdentityStorageSet(uint64)", arc4.UInt64(identity_registry_storage))
+    pushbytes 0x8e8b359d // method "IdentityStorageSet(uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/registry/identity_registry.py:80
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.registry.identity_registry.IdentityRegistry.set_claim_topics_registry[routing]() -> void:
+set_claim_topics_registry:
+    // smart_contracts/registry/identity_registry.py:86
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    dup
+    btoi
+    // smart_contracts/registry/identity_registry.py:88
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/registry/identity_registry.py:89
+    // self.topics_registry_app.value = claim_topics_registry
+    bytec 4 // "ctr"
+    swap
+    app_global_put
+    // smart_contracts/registry/identity_registry.py:90
+    // arc4.emit("ClaimTopicsRegistrySet(uint64)", arc4.UInt64(claim_topics_registry))
+    pushbytes 0x33019277 // method "ClaimTopicsRegistrySet(uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/registry/identity_registry.py:86
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.registry.identity_registry.IdentityRegistry.set_trusted_issuers_registry[routing]() -> void:
+set_trusted_issuers_registry:
+    // smart_contracts/registry/identity_registry.py:92
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    dup
+    btoi
+    // smart_contracts/registry/identity_registry.py:94
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/registry/identity_registry.py:95
+    // self.issuers_registry_app.value = trusted_issuers_registry
+    bytec 5 // "tir"
+    swap
+    app_global_put
+    // smart_contracts/registry/identity_registry.py:96
+    // arc4.emit("TrustedIssuersRegistrySet(uint64)", arc4.UInt64(trusted_issuers_registry))
+    pushbytes 0xe127fe3e // method "TrustedIssuersRegistrySet(uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/registry/identity_registry.py:92
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.registry.identity_registry.IdentityRegistry.is_verified[routing]() -> void:
+is_verified:
+    intc_0 // 0
+    dup
+    pushbytes ""
+    dupn 5
+    // smart_contracts/registry/identity_registry.py:104
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/registry/identity_registry.py:106
+    // identity = self._stored_identity(user_address)
+    callsub _stored_identity
+    dup
+    // smart_contracts/registry/identity_registry.py:107
+    // if identity == 0:
+    bnz is_verified_after_if_else@3
+    pop
+    // smart_contracts/registry/identity_registry.py:108
+    // return False
+    intc_0 // 0
+
+is_verified_after_inlined_smart_contracts.registry.identity_registry.IdentityRegistry.is_verified@22:
+    // smart_contracts/registry/identity_registry.py:104
+    // @arc4.abimethod(readonly=True)
+    bytec 9 // 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+is_verified_after_if_else@3:
+    // smart_contracts/registry/identity_registry.py:109
+    // topics, _t1 = arc4.abi_call(IClaimTopicsRegistry.get_claim_topics, app_id=self.topics_registry_app.value, fee=0)
+    itxn_begin
+    intc_0 // 0
+    bytec 4 // "ctr"
+    app_global_get_ex
+    assert // check self.topics_registry_app exists
+    itxn_field ApplicationID
+    pushbytes 0x808871bd // method "get_claim_topics()uint256[]"
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    bury 10
+    dup
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    extract 4 0
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    bury 9
+    intc_2 // 32
+    *
+    pushint 2
+    +
+    swap
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint256>
+    // smart_contracts/registry/identity_registry.py:110
+    // for i in urange(topics.length):
+    intc_0 // 0
+
+is_verified_for_header@5:
+    // smart_contracts/registry/identity_registry.py:110
+    // for i in urange(topics.length):
+    dup
+    dig 8
+    <
+    bz is_verified_after_for@21
+    // smart_contracts/registry/identity_registry.py:111
+    // topic = topics[i]
+    dig 9
+    extract 6 0
+    dig 1
+    intc_2 // 32
+    *
+    intc_2 // 32
+    extract3 // on error: index access is out of bounds
+    dup
+    cover 3
+    // smart_contracts/registry/identity_registry.py:112-113
+    // issuers, _t2 = arc4.abi_call(ITrustedIssuersRegistry.get_trusted_issuers_for_claim_topic, topic,
+    //                              app_id=self.issuers_registry_app.value, fee=0)
+    itxn_begin
+    // smart_contracts/registry/identity_registry.py:113
+    // app_id=self.issuers_registry_app.value, fee=0)
+    intc_0 // 0
+    bytec 5 // "tir"
+    app_global_get_ex
+    assert // check self.issuers_registry_app exists
+    itxn_field ApplicationID
+    // smart_contracts/registry/identity_registry.py:112
+    // issuers, _t2 = arc4.abi_call(ITrustedIssuersRegistry.get_trusted_issuers_for_claim_topic, topic,
+    pushbytes 0x0a2b8557 // method "get_trusted_issuers_for_claim_topic(uint256)uint64[]"
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    // smart_contracts/registry/identity_registry.py:112-113
+    // issuers, _t2 = arc4.abi_call(ITrustedIssuersRegistry.get_trusted_issuers_for_claim_topic, topic,
+    //                              app_id=self.issuers_registry_app.value, fee=0)
+    pushint 6 // appl
+    itxn_field TypeEnum
+    // smart_contracts/registry/identity_registry.py:113
+    // app_id=self.issuers_registry_app.value, fee=0)
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/registry/identity_registry.py:112-113
+    // issuers, _t2 = arc4.abi_call(ITrustedIssuersRegistry.get_trusted_issuers_for_claim_topic, topic,
+    //                              app_id=self.issuers_registry_app.value, fee=0)
+    itxn_submit
+    itxn LastLog
+    dup
+    cover 3
+    dup
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    extract 4 0
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 4
+    intc_3 // 8
+    *
+    pushint 2
+    +
+    swap
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint64>
+    // smart_contracts/registry/identity_registry.py:114
+    // found = False
+    intc_0 // 0
+    bury 7
+    // smart_contracts/registry/identity_registry.py:115
+    // for j in urange(issuers.length):
+    intc_0 // 0
+    swap
+
+is_verified_for_header@8:
+    // smart_contracts/registry/identity_registry.py:115
+    // for j in urange(issuers.length):
+    dig 1
+    dig 4
+    <
+    bz is_verified_after_for@17
+    // smart_contracts/registry/identity_registry.py:116
+    // if not found:
+    dig 7
+    bnz is_verified_after_if_else@15
+    // smart_contracts/registry/identity_registry.py:117
+    // issuer = issuers[j].native
+    dig 4
+    extract 6 0
+    dig 2
+    intc_3 // 8
+    *
+    extract_uint64
+    dup
+    bury 8
+    // smart_contracts/registry/identity_registry.py:118
+    // cid = Bytes32.from_bytes(claim_id(Application(issuer).address.bytes, topic.bytes))
+    dup
+    app_params_get AppAddress
+    assert // application exists
+    // smart_contracts/common/crypto.py:11
+    // return op.bzero(32 - v.length) + v
+    dup
+    len
+    intc_2 // 32
+    swap
+    -
+    bzero
+    swap
+    concat
+    // smart_contracts/common/crypto.py:30
+    // return op.keccak256(word(issuer32) + topic32)
+    dig 7
+    concat
+    keccak256
+    // smart_contracts/registry/identity_registry.py:119
+    // claim, _t3 = arc4.abi_call(IIdentity.get_claim, cid, app_id=identity, fee=0)
+    itxn_begin
+    dig 4
+    itxn_field ApplicationID
+    pushbytes 0x08fa25d0 // method "get_claim(byte[32])(uint256,uint64,uint64,byte[],byte[],string)"
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    dup
+    extract 4 0
+    dup
+    bury 16
+    dup
+    len
+    dig 1
+    pushint 48
+    extract_uint16 // on error: invalid tuple encoding
+    dup
+    bury 16
+    dup
+    pushint 54
+    ==
+    assert // invalid tail pointer at index 3 of (uint256,uint64,uint64,(len+uint8[]),(len+uint8[]),(len+utf8[]))
+    dig 2
+    swap
+    dig 2
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 56
+    +
+    dig 2
+    pushint 50
+    extract_uint16 // on error: invalid tuple encoding
+    dup
+    bury 16
+    dup
+    dig 2
+    ==
+    assert // invalid tail pointer at index 4 of (uint256,uint64,uint64,(len+uint8[]),(len+uint8[]),(len+utf8[]))
+    dig 3
+    swap
+    dig 3
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 2
+    +
+    +
+    dig 2
+    pushint 52
+    extract_uint16 // on error: invalid tuple encoding
+    dup
+    bury 15
+    dup
+    dig 2
+    ==
+    assert // invalid tail pointer at index 5 of (uint256,uint64,uint64,(len+uint8[]),(len+uint8[]),(len+utf8[]))
+    uncover 3
+    swap
+    dig 3
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 2
+    +
+    +
+    ==
+    assert // invalid number of bytes for arc4.tuple<arc4.uint256,arc4.uint64,arc4.uint64,arc4.dynamic_array<arc4.uint8>,arc4.dynamic_array<arc4.uint8>,arc4.dynamic_array<arc4.uint8>>
+    pushint 44
+    // smart_contracts/registry/identity_registry.py:120
+    // if claim[2].native == issuer:
+    extract_uint64
+    ==
+    bz is_verified_after_if_else@15
+    // smart_contracts/registry/identity_registry.py:121-122
+    // valid, _t4 = arc4.abi_call(IIdentity.is_claim_valid, arc4.UInt64(identity), topic, claim[3].copy(),
+    //                            claim[4].copy(), app_id=issuer, fee=0)
+    itxn_begin
+    // smart_contracts/registry/identity_registry.py:121
+    // valid, _t4 = arc4.abi_call(IIdentity.is_claim_valid, arc4.UInt64(identity), topic, claim[3].copy(),
+    dig 2
+    itob
+    dig 13
+    dup
+    dig 13
+    dig 13
+    dup
+    cover 3
+    substring3
+    // smart_contracts/registry/identity_registry.py:122
+    // claim[4].copy(), app_id=issuer, fee=0)
+    cover 2
+    dig 12
+    substring3
+    dig 9
+    itxn_field ApplicationID
+    // smart_contracts/registry/identity_registry.py:121
+    // valid, _t4 = arc4.abi_call(IIdentity.is_claim_valid, arc4.UInt64(identity), topic, claim[3].copy(),
+    pushbytes 0xdd1d5dcc // method "is_claim_valid(uint64,uint256,byte[],byte[])bool"
+    itxn_field ApplicationArgs
+    uncover 2
+    itxn_field ApplicationArgs
+    dig 7
+    itxn_field ApplicationArgs
+    swap
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    // smart_contracts/registry/identity_registry.py:121-122
+    // valid, _t4 = arc4.abi_call(IIdentity.is_claim_valid, arc4.UInt64(identity), topic, claim[3].copy(),
+    //                            claim[4].copy(), app_id=issuer, fee=0)
+    pushint 6 // appl
+    itxn_field TypeEnum
+    // smart_contracts/registry/identity_registry.py:122
+    // claim[4].copy(), app_id=issuer, fee=0)
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/registry/identity_registry.py:121-122
+    // valid, _t4 = arc4.abi_call(IIdentity.is_claim_valid, arc4.UInt64(identity), topic, claim[3].copy(),
+    //                            claim[4].copy(), app_id=issuer, fee=0)
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    extract 4 0
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    // smart_contracts/registry/identity_registry.py:123
+    // found = valid.native
+    intc_0 // 0
+    getbit
+    bury 8
+
+is_verified_after_if_else@15:
+    // smart_contracts/registry/identity_registry.py:115
+    // for j in urange(issuers.length):
+    swap
+    intc_1 // 1
+    +
+    swap
+    b is_verified_for_header@8
+
+is_verified_after_for@17:
+    bury 1
+    uncover 2
+    pop
+    uncover 2
+    pop
+    uncover 2
+    pop
+    // smart_contracts/registry/identity_registry.py:124
+    // if not found:
+    dig 3
+    bnz is_verified_after_if_else@19
+    popn 2
+    // smart_contracts/registry/identity_registry.py:125
+    // return False
+    intc_0 // 0
+    // smart_contracts/registry/identity_registry.py:104
+    // @arc4.abimethod(readonly=True)
+    b is_verified_after_inlined_smart_contracts.registry.identity_registry.IdentityRegistry.is_verified@22
+
+is_verified_after_if_else@19:
+    // smart_contracts/registry/identity_registry.py:110
+    // for i in urange(topics.length):
+    intc_1 // 1
+    +
+    b is_verified_for_header@5
+
+is_verified_after_for@21:
+    popn 2
+    // smart_contracts/registry/identity_registry.py:126
+    // return True
+    intc_1 // 1
+    // smart_contracts/registry/identity_registry.py:104
+    // @arc4.abimethod(readonly=True)
+    b is_verified_after_inlined_smart_contracts.registry.identity_registry.IdentityRegistry.is_verified@22
+
+
+// smart_contracts.registry.identity_registry.IdentityRegistry.identity[routing]() -> void:
+identity:
+    // smart_contracts/registry/identity_registry.py:128
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/registry/identity_registry.py:130
+    // return self._stored_identity(user_address)
+    callsub _stored_identity
+    // smart_contracts/registry/identity_registry.py:128
+    // @arc4.abimethod(readonly=True)
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.registry.identity_registry.IdentityRegistry.investor_country[routing]() -> void:
+investor_country:
+    // smart_contracts/registry/identity_registry.py:132
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/registry/identity_registry.py:134
+    // res, _t = arc4.abi_call(IIdentityRegistryStorage.stored_investor_country, user_address, app_id=self.identity_storage_app.value, fee=0)
+    itxn_begin
+    intc_0 // 0
+    bytec_1 // "irs"
+    app_global_get_ex
+    assert // check self.identity_storage_app exists
+    itxn_field ApplicationID
+    pushbytes 0xce782abd // method "stored_investor_country(address)uint16"
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    extract 4 0
+    dup
+    len
+    pushint 2
+    ==
+    assert // invalid number of bytes for arc4.uint16
+    // smart_contracts/registry/identity_registry.py:132
+    // @arc4.abimethod(readonly=True)
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.registry.identity_registry.IdentityRegistry.contains[routing]() -> void:
+contains:
+    // smart_contracts/registry/identity_registry.py:137
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/registry/identity_registry.py:139
+    // return self._stored_identity(user_address) != 0
+    callsub _stored_identity
+    intc_0 // 0
+    !=
+    // smart_contracts/registry/identity_registry.py:137
+    // @arc4.abimethod(readonly=True)
+    bytec 9 // 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.registry.identity_registry.IdentityRegistry.identity_storage[routing]() -> void:
+identity_storage:
+    // smart_contracts/registry/identity_registry.py:143
+    // return self.identity_storage_app.value
+    intc_0 // 0
+    bytec_1 // "irs"
+    app_global_get_ex
+    assert // check self.identity_storage_app exists
+    // smart_contracts/registry/identity_registry.py:141
+    // @arc4.abimethod(readonly=True)
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.registry.identity_registry.IdentityRegistry.topics_registry[routing]() -> void:
+topics_registry:
+    // smart_contracts/registry/identity_registry.py:147
+    // return self.topics_registry_app.value
+    intc_0 // 0
+    bytec 4 // "ctr"
+    app_global_get_ex
+    assert // check self.topics_registry_app exists
+    // smart_contracts/registry/identity_registry.py:145
+    // @arc4.abimethod(readonly=True)
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.registry.identity_registry.IdentityRegistry.issuers_registry[routing]() -> void:
+issuers_registry:
+    // smart_contracts/registry/identity_registry.py:151
+    // return self.issuers_registry_app.value
+    intc_0 // 0
+    bytec 5 // "tir"
+    app_global_get_ex
+    assert // check self.issuers_registry_app exists
+    // smart_contracts/registry/identity_registry.py:149
+    // @arc4.abimethod(readonly=True)
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.AgentRole.add_agent[routing]() -> void:
+add_agent:
+    // smart_contracts/common/roles.py:72
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/common/roles.py:74
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/common/roles.py:67
+    // assert agent != Global.zero_address, err.ZERO_ADDRESS
+    dup
+    global ZeroAddress
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/common/roles.py:68
+    // assert not self._is_agent(agent), err.ALREADY_AGENT
+    dup
+    callsub _is_agent
+    !
+    assert // Roles: account already has role
+    // smart_contracts/common/roles.py:69
+    // self.agents[agent] = True
+    bytec 6 // 0x6167
+    dig 1
+    concat
+    intc_1 // 1
+    itob
+    box_put
+    // smart_contracts/common/roles.py:70
+    // arc4.emit("AgentAdded(address)", arc4.Address(agent))
+    pushbytes 0x6a3d337c // method "AgentAdded(address)"
+    swap
+    concat
+    log
+    // smart_contracts/common/roles.py:72
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.AgentRole.remove_agent[routing]() -> void:
+remove_agent:
+    // smart_contracts/common/roles.py:77
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/common/roles.py:79
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/common/roles.py:80
+    // assert agent.native != Global.zero_address, err.ZERO_ADDRESS
+    dup
+    global ZeroAddress
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/common/roles.py:81
+    // assert self._is_agent(agent.native), err.NOT_AN_AGENT
+    dup
+    callsub _is_agent
+    assert // Roles: account does not have role
+    // smart_contracts/common/roles.py:82
+    // del self.agents[agent.native]
+    bytec 6 // 0x6167
+    dig 1
+    concat
+    box_del
+    pop
+    // smart_contracts/common/roles.py:83
+    // arc4.emit("AgentRemoved(address)", agent)
+    pushbytes 0x5b54642f // method "AgentRemoved(address)"
+    swap
+    concat
+    log
+    // smart_contracts/common/roles.py:77
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.AgentRole.is_agent[routing]() -> void:
+is_agent:
+    // smart_contracts/common/roles.py:85
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/common/roles.py:87
+    // return self._is_agent(agent.native)
+    callsub _is_agent
+    // smart_contracts/common/roles.py:85
+    // @arc4.abimethod(readonly=True)
+    bytec 9 // 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.Ownable.get_owner[routing]() -> void:
+get_owner:
+    // smart_contracts/common/roles.py:36
+    // return arc4.Address(self.owner.value)
+    intc_0 // 0
+    bytec_2 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    // smart_contracts/common/roles.py:34
+    // @arc4.abimethod(readonly=True, name="owner")
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.Ownable.transfer_ownership[routing]() -> void:
+transfer_ownership:
+    // smart_contracts/common/roles.py:38
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/common/roles.py:40
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/common/roles.py:41
+    // assert new_owner.native != Global.zero_address, err.ZERO_ADDRESS
+    dup
+    global ZeroAddress
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/common/roles.py:42
+    // arc4.emit("OwnershipTransferred(address,address)", arc4.Address(self.owner.value), new_owner)
+    intc_0 // 0
+    bytec_2 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid size
+    dig 1
+    concat
+    bytec 8 // method "OwnershipTransferred(address,address)"
+    swap
+    concat
+    log
+    // smart_contracts/common/roles.py:43
+    // self.owner.value = new_owner.native
+    bytec_2 // "owner"
+    swap
+    app_global_put
+    // smart_contracts/common/roles.py:38
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.Ownable.renounce_ownership[routing]() -> void:
+renounce_ownership:
+    // smart_contracts/common/roles.py:47
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/common/roles.py:48
+    // arc4.emit("OwnershipTransferred(address,address)", arc4.Address(self.owner.value), arc4.Address(Global.zero_address))
+    intc_0 // 0
+    bytec_2 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid size
+    global ZeroAddress
+    concat
+    bytec 8 // method "OwnershipTransferred(address,address)"
+    swap
+    concat
+    log
+    // smart_contracts/common/roles.py:49
+    // self.owner.value = Global.zero_address
+    bytec_2 // "owner"
+    global ZeroAddress
+    app_global_put
+    // smart_contracts/common/roles.py:45
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.authority.Upgradable.get_implementation_authority[routing]() -> void:
+get_implementation_authority:
+    // smart_contracts/common/authority.py:60
+    // return self.implementation_authority.value
+    intc_0 // 0
+    bytec_3 // "ia"
+    app_global_get_ex
+    assert // check self.implementation_authority exists
+    // smart_contracts/common/authority.py:58
+    // @arc4.abimethod(readonly=True)
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.authority.Upgradable.set_implementation_authority[routing]() -> void:
+set_implementation_authority:
+    // smart_contracts/common/authority.py:62
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/common/authority.py:64
+    // ia = self.implementation_authority.value
+    intc_0 // 0
+    bytec_3 // "ia"
+    app_global_get_ex
+    swap
+    dup
+    cover 2
+    cover 4
+    assert // check self.implementation_authority exists
+    // smart_contracts/common/authority.py:65
+    // assert ia != 0 and Global.caller_application_id == ia, err.ONLY_CURRENT_IA
+    bz set_implementation_authority_bool_false@4
+    global CallerApplicationID
+    dig 3
+    ==
+    bz set_implementation_authority_bool_false@4
+    intc_1 // 1
+
+set_implementation_authority_bool_merge@5:
+    // smart_contracts/common/authority.py:65
+    // assert ia != 0 and Global.caller_application_id == ia, err.ONLY_CURRENT_IA
+    assert // only current implementationAuthority can call
+    // smart_contracts/common/authority.py:66
+    // assert new_implementation_authority != 0, err.ZERO_ADDRESS
+    dup
+    assert // invalid argument - zero address
+    intc_0 // 0
+    // smart_contracts/common/authority.py:27
+    // for kind in (Bytes(b"TOKEN"), Bytes(b"IR"), Bytes(b"IRS"), Bytes(b"CTR"), Bytes(b"TIR"), Bytes(b"MC")):
+    pushbytes 0x544f4b454e
+
+set_implementation_authority_for_body@7:
+    // smart_contracts/common/authority.py:21
+    // value, exists = op.AppGlobal.get_ex_bytes(ia, b"d_" + kind)
+    bytec 14 // 0x645f
+    swap
+    concat
+    dig 2
+    swap
+    app_global_get_ex
+    // smart_contracts/common/authority.py:22
+    // return value if exists else Bytes()
+    pushbytes 0x
+    cover 2
+    select
+    // smart_contracts/common/authority.py:28
+    // if ia_digest(ia, kind).length != 32:
+    len
+    intc_2 // 32
+    !=
+    bz set_implementation_authority_after_if_else@9
+    pop
+    // smart_contracts/common/authority.py:29
+    // return False
+    intc_0 // 0
+
+set_implementation_authority_after_inlined_smart_contracts.common.authority.is_complete_authority@16:
+    // smart_contracts/common/authority.py:67
+    // assert is_complete_authority(Application(new_implementation_authority)), err.INVALID_IA
+    assert // invalid Implementation Authority
+    // smart_contracts/common/authority.py:68
+    // self.implementation_authority.value = new_implementation_authority
+    bytec_3 // "ia"
+    swap
+    app_global_put
+    // smart_contracts/common/authority.py:69
+    // arc4.emit("ImplementationAuthoritySet(uint64)", arc4.UInt64(new_implementation_authority))
+    bytec 11 // method "ImplementationAuthoritySet(uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/common/authority.py:62
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+set_implementation_authority_after_if_else@9:
+    // smart_contracts/common/authority.py:27
+    // for kind in (Bytes(b"TOKEN"), Bytes(b"IR"), Bytes(b"IRS"), Bytes(b"CTR"), Bytes(b"TIR"), Bytes(b"MC")):
+    switch set_implementation_authority_for_header_1@10 set_implementation_authority_for_header_2@11 set_implementation_authority_for_header_3@12 set_implementation_authority_for_header_4@13 set_implementation_authority_for_header_5@14
+    // smart_contracts/common/authority.py:30
+    // return True
+    intc_1 // 1
+    // smart_contracts/common/authority.py:67
+    // assert is_complete_authority(Application(new_implementation_authority)), err.INVALID_IA
+    b set_implementation_authority_after_inlined_smart_contracts.common.authority.is_complete_authority@16
+
+set_implementation_authority_for_header_5@14:
+    pushint 5
+    // smart_contracts/common/authority.py:27
+    // for kind in (Bytes(b"TOKEN"), Bytes(b"IR"), Bytes(b"IRS"), Bytes(b"CTR"), Bytes(b"TIR"), Bytes(b"MC")):
+    pushbytes 0x4d43
+    b set_implementation_authority_for_body@7
+
+set_implementation_authority_for_header_4@13:
+    pushint 4
+    // smart_contracts/common/authority.py:27
+    // for kind in (Bytes(b"TOKEN"), Bytes(b"IR"), Bytes(b"IRS"), Bytes(b"CTR"), Bytes(b"TIR"), Bytes(b"MC")):
+    pushbytes 0x544952
+    b set_implementation_authority_for_body@7
+
+set_implementation_authority_for_header_3@12:
+    pushint 3
+    // smart_contracts/common/authority.py:27
+    // for kind in (Bytes(b"TOKEN"), Bytes(b"IR"), Bytes(b"IRS"), Bytes(b"CTR"), Bytes(b"TIR"), Bytes(b"MC")):
+    pushbytes 0x435452
+    b set_implementation_authority_for_body@7
+
+set_implementation_authority_for_header_2@11:
+    pushint 2
+    // smart_contracts/common/authority.py:27
+    // for kind in (Bytes(b"TOKEN"), Bytes(b"IR"), Bytes(b"IRS"), Bytes(b"CTR"), Bytes(b"TIR"), Bytes(b"MC")):
+    pushbytes 0x495253
+    b set_implementation_authority_for_body@7
+
+set_implementation_authority_for_header_1@10:
+    intc_1 // 1
+    // smart_contracts/common/authority.py:27
+    // for kind in (Bytes(b"TOKEN"), Bytes(b"IR"), Bytes(b"IRS"), Bytes(b"CTR"), Bytes(b"TIR"), Bytes(b"MC")):
+    bytec 10 // 0x4952
+    b set_implementation_authority_for_body@7
+
+set_implementation_authority_bool_false@4:
+    intc_0 // 0
+    b set_implementation_authority_bool_merge@5
+
+
+// smart_contracts.common.authority.Upgradable.upgrade_to_authority_implementation[routing]() -> void:
+upgrade_to_authority_implementation:
+    // smart_contracts/common/authority.py:74
+    // assert self.implementation_authority.value != 0, err.INVALID_IA
+    intc_0 // 0
+    bytec_3 // "ia"
+    app_global_get_ex
+    assert // check self.implementation_authority exists
+    dup
+    assert // invalid Implementation Authority
+    // smart_contracts/common/authority.py:75
+    // expected = ia_digest(Application(self.implementation_authority.value), self.kind.value)
+    intc_0 // 0
+    bytec 7 // "kind"
+    app_global_get_ex
+    assert // check self.kind exists
+    // smart_contracts/common/authority.py:21
+    // value, exists = op.AppGlobal.get_ex_bytes(ia, b"d_" + kind)
+    bytec 14 // 0x645f
+    swap
+    concat
+    app_global_get_ex
+    // smart_contracts/common/authority.py:22
+    // return value if exists else Bytes()
+    pushbytes 0x
+    cover 2
+    select
+    dup
+    // smart_contracts/common/authority.py:76
+    // assert expected.length == 32 and incoming_program_digest() == expected, err.NOT_IA_VERSION
+    len
+    intc_2 // 32
+    ==
+    dup
+    cover 2
+    bz upgrade_to_authority_implementation_bool_false@4
+    // smart_contracts/common/authority.py:36
+    // for i in urange(Txn.num_approval_program_pages):
+    txn NumApprovalProgramPages
+    // smart_contracts/common/authority.py:35
+    // acc = Bytes()
+    pushbytes 0x
+    // smart_contracts/common/authority.py:36
+    // for i in urange(Txn.num_approval_program_pages):
+    intc_0 // 0
+
+upgrade_to_authority_implementation_for_header@7:
+    // smart_contracts/common/authority.py:36
+    // for i in urange(Txn.num_approval_program_pages):
+    dup
+    dig 3
+    <
+    bz upgrade_to_authority_implementation_after_for@9
+    // smart_contracts/common/authority.py:37
+    // acc += op.sha512_256(Txn.approval_program_pages(i))
+    dup
+    txnas ApprovalProgramPages
+    sha512_256
+    uncover 2
+    swap
+    concat
+    swap
+    // smart_contracts/common/authority.py:36
+    // for i in urange(Txn.num_approval_program_pages):
+    intc_1 // 1
+    +
+    b upgrade_to_authority_implementation_for_header@7
+
+upgrade_to_authority_implementation_after_for@9:
+    pop
+    bury 1
+    // smart_contracts/common/authority.py:38
+    // return op.sha512_256(acc)
+    sha512_256
+    // smart_contracts/common/authority.py:76
+    // assert expected.length == 32 and incoming_program_digest() == expected, err.NOT_IA_VERSION
+    dig 1
+    ==
+    bz upgrade_to_authority_implementation_bool_false@4
+    intc_1 // 1
+
+upgrade_to_authority_implementation_bool_merge@5:
+    // smart_contracts/common/authority.py:76
+    // assert expected.length == 32 and incoming_program_digest() == expected, err.NOT_IA_VERSION
+    assert // program is not the implementation authority version
+    // smart_contracts/common/authority.py:77
+    // arc4.emit("Upgraded(byte[32])", arc4.StaticArray[arc4.Byte, typing.Literal[32]].from_bytes(expected))
+    dig 1
+    assert // invalid size
+    pushbytes 0x7be785ad // method "Upgraded(byte[32])"
+    swap
+    concat
+    log
+    // smart_contracts/common/authority.py:71
+    // @arc4.abimethod(allow_actions=["UpdateApplication"])
+    intc_1 // 1
+    return
+
+upgrade_to_authority_implementation_bool_false@4:
+    intc_0 // 0
+    b upgrade_to_authority_implementation_bool_merge@5
+
+
+// smart_contracts.registry.identity_registry.IdentityRegistry._stored_identity(user_address: bytes) -> uint64:
+_stored_identity:
+    // smart_contracts/registry/identity_registry.py:100
+    // def _stored_identity(self, user_address: arc4.Address) -> UInt64:
+    proto 1 1
+    // smart_contracts/registry/identity_registry.py:101
+    // res, _t = arc4.abi_call(IIdentityRegistryStorage.stored_identity, user_address, app_id=self.identity_storage_app.value, fee=0)
+    itxn_begin
+    intc_0 // 0
+    bytec_1 // "irs"
+    app_global_get_ex
+    assert // check self.identity_storage_app exists
+    itxn_field ApplicationID
+    pushbytes 0xb2f96360 // method "stored_identity(address)uint64"
+    itxn_field ApplicationArgs
+    frame_dig -1
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    extract 4 0
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/registry/identity_registry.py:102
+    // return res.native
+    btoi
+    retsub
+
+
+// smart_contracts.common.roles.AgentRole.only_agent() -> void:
+only_agent:
+    // smart_contracts/common/roles.py:59
+    // assert self.agents.get(Txn.sender, default=False), err.NOT_AGENT
+    bytec 6 // 0x6167
+    txn Sender
+    concat
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    assert // AgentRole: caller does not have the Agent role
+    retsub
+
+
+// smart_contracts.common.roles.AgentRole._is_agent(account: bytes) -> uint64:
+_is_agent:
+    // smart_contracts/common/roles.py:61-62
+    // @subroutine
+    // def _is_agent(self, account: Account) -> bool:
+    proto 1 1
+    // smart_contracts/common/roles.py:63
+    // return self.agents.get(account, default=False)
+    bytec 6 // 0x6167
+    frame_dig -1
+    concat
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    retsub
+
+
+// smart_contracts.common.roles.Ownable.only_owner() -> void:
+only_owner:
+    // smart_contracts/common/roles.py:28
+    // assert Txn.sender == self.owner.value, err.NOT_OWNER
+    txn Sender
+    intc_0 // 0
+    bytec_2 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    ==
+    assert // Ownable: caller is not the owner
+    retsub

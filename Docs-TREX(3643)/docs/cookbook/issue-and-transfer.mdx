@@ -1,0 +1,159 @@
+---
+title: Issue and transfer
+sidebar_position: 3
+custom_edit_url: null
+---
+
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+
+# Issue and transfer
+
+Goal: unpause the token, mint to a verified investor, check a transfer without sending it, then send it. Background:
+[Token lifecycle and transfer rules](../concepts/token-lifecycle.md).
+
+## 1. Unpause and mint
+
+The token starts paused. Only agents can unpause and mint, and the receiver must be verified.
+
+<Tabs groupId="chain" queryString>
+<TabItem value="solidity" label="Solidity">
+
+```ts
+if ((await view.tokenInfo()).paused) await asAgent.unpause();
+await asAgent.mint(investorAddress, 500n);
+await asAgent.batchMint([alice, bob], [100n, 200n]);       // one transaction, same checks per receiver
+```
+
+</TabItem>
+<TabItem value="move" label="Move">
+
+```ts
+if ((await trex.tokenInfo()).paused) await trex.unpause(agent);
+await trex.mint(agent, wallet, 500n);                      // token::mint(agent, token, to, amount)
+```
+
+</TabItem>
+<TabItem value="cairo" label="Cairo">
+
+```ts
+import { felt } from "./codec.js";
+
+if ((await trex.tokenInfo()).paused) await trex.unpause(agent);
+await trex.mint(agent, investor.address, 500n);
+
+// account abstraction: register the investor and mint in ONE transaction
+await trex.batch(agent, [
+  { contractAddress: suite.identityRegistry, entrypoint: "register_identity", calldata: [investor.address, identity, felt(392)] },
+  trex.mintCall(investor.address, 500n),
+]);
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+c.call(token, "unpause", [], agent)
+c.call(token, "mint", [alice.address, 1000], agent)
+c.call(token, "batch_mint", [[alice.address, bob.address], [100, 200]], agent)
+```
+
+</TabItem>
+</Tabs>
+
+## 2. Check a transfer before sending it
+
+Every client has a **preflight** that runs the transfer without committing it and returns the revert reason. Use it to
+show a clear message in your UI instead of a failed transaction.
+
+<Tabs groupId="chain" queryString>
+<TabItem value="solidity" label="Solidity">
+
+```ts
+const pre = await view.as(investorSigner).preflightTransfer(alice, 100n);   // staticCall
+if (!pre.ok) console.log(pre.reason);                      // e.g. "Transfer not possible", "Pausable: paused"
+```
+
+</TabItem>
+<TabItem value="move" label="Move">
+
+```ts
+const pre = await trex.preflightTransfer(investor, alice.accountAddress.toString(), 100n);   // transaction simulation
+if (!pre.ok) console.log(pre.reason);                      // abort code mapped back to the T-REX message
+```
+
+</TabItem>
+<TabItem value="cairo" label="Cairo">
+
+```ts
+const pre = await trex.preflightTransfer(investor, alice.address, 100n);   // fee estimation executes the call
+if (!pre.ok) console.log(pre.reason);
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+# Python toolkit: a failed call raises TxError with the contract's message (simulation runs before sending)
+try:
+    c.call(token, "transfer", [stranger.address, 1], alice)
+except TxError as e:
+    print(e)                                               # "Transfer not possible"
+
+# TypeScript client: const pre = await tok.preflightTransfer(alice, stranger, 1n)  → { ok, reason }
+```
+
+</TabItem>
+</Tabs>
+
+## 3. Transfer
+
+<Tabs groupId="chain" queryString>
+<TabItem value="solidity" label="Solidity">
+
+```ts
+await view.as(investorSigner).transfer(alice, 100n);
+console.log(await view.balanceOf(alice));
+const history = await view.transfers(fromBlock);           // Transfer events
+```
+
+</TabItem>
+<TabItem value="move" label="Move">
+
+```ts
+await trex.transfer(investor, alice.accountAddress.toString(), 100n);   // token::transfer
+// a plain Fungible Asset transfer works too: the dispatchable hooks apply the same checks
+await trex.walletTransfer(alice, wallet, 10n);                          // primary_fungible_store::transfer
+```
+
+</TabItem>
+<TabItem value="cairo" label="Cairo">
+
+```ts
+await trex.transfer(investor, alice.address, 100n);
+console.log((await trex.investor(alice.address)).balance);
+const history = await trex.transfers(fromBlock);
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+c.call(token, "transfer", [bob.address, 250], alice)
+print(c.view(token, "balance_of", [alice.address]), c.view(token, "total_supply"))
+
+# a direct ASA transfer is refused by the network: holdings of the Smart ASA are frozen
+```
+
+</TabItem>
+</Tabs>
+
+## Why a transfer fails
+
+| Message | Fix |
+|---|---|
+| `Pausable: paused` | an agent calls `unpause` |
+| `wallet is frozen` | an agent calls `setAddressFrozen(wallet, false)` (sender or receiver) |
+| `Insufficient Balance` | the sender's free balance (balance − frozen amount) is too low |
+| `Transfer not possible` | the receiver is not verified, or a compliance module refused: check `isVerified(to)`, then `canTransfer(from, to, amount)` on the compliance |
+| Algorand: asset not opted in | the receiver must opt in to the token's ASA first |

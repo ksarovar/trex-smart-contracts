@@ -1,0 +1,30 @@
+{
+  "_readme": "Copy to deploy-config/testnet.json. Publish package + infrastructure first (no --config), have your KYC provider create its ClaimIssuer (claim_issuer::create), then fill in every 0x0 and run with --config --skip-publish.",
+  "network": "testnet",
+  "salt": "my-security-token-v1",
+  "token": {
+    "name": "My Security Token",
+    "symbol": "MST",
+    "decimals": 0
+  },
+  "owner": "0x0",
+  "tokenAgents": [
+    "0x0"
+  ],
+  "irAgents": [
+    "0x0"
+  ],
+  "identityStorage": "0x0",
+  "tokenOnchainId": "0x0",
+  "claimTopics": [
+    1
+  ],
+  "trustedIssuers": [
+    {
+      "address": "0x0",
+      "claimTopics": [
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "_readme": "Copy to deploy-config/mainnet.json only after a successful Sepolia run with the same settings. owner MUST be a multisig contract. trustedIssuers: your KYC provider's production ClaimIssuer(s). Have the configuration reviewed before deploying.",
+  "network": "mainnet",
+  "chainId": 1,
+  "salt": "my-security-token-v1",
+  "token": {
+    "name": "My Security Token",
+    "symbol": "MST",
+    "decimals": 0
+  },
+  "owner": "0x0000000000000000000000000000000000000000",
+  "tokenAgents": [
+    "0x0000000000000000000000000000000000000000"
+  ],
+  "irAgents": [
+    "0x0000000000000000000000000000000000000000"
+  ],
+  "tokenOnchainId": "0x0000000000000000000000000000000000000000",
+  "claimTopics": [
+    "KYC"
+  ],
+  "trustedIssuers": [
+    {
+      "address": "0x0000000000000000000000000000000000000000",
+      "claimTopics": [
+        "KYC"
+      ]
+    }
+  ],
+  "complianceModules": [],
+  "transferInfrastructureOwnership": true
+}

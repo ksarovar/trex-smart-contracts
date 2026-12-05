@@ -1,0 +1,1952 @@
+#pragma version 11
+#pragma typetrack false
+
+// algopy.arc4.ARC4Contract.approval_program() -> uint64:
+main:
+    intcblock 0 1 6 8 192
+    bytecblock 0x151f7c75 0x6f776e6572 0x 0x0000000000000000000000000000000000000000000000000000000000000000 "reference" "trex_factory" 0x76 "ia_factory" "version" 0xe9edd965 "d_TOKEN" "d_IR" "d_IRS" "d_CTR" "d_TIR" "d_MC" 0x9a223efb 0xa75e82f4 0x11b3d40b 0xb2779909 0x7c4989b7 0x45ed57b9 0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 0x2c51bfda
+    txn ApplicationID
+    bnz main_after_if_else@2
+    // smart_contracts/common/roles.py:18
+    // self.owner = GlobalState(Account(), key="owner")
+    bytec_1 // "owner"
+    global ZeroAddress
+    app_global_put
+    // smart_contracts/proxy/trex_implementation_authority.py:28
+    // self.reference = GlobalState(UInt64(0), key="reference")
+    bytec 4 // "reference"
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/proxy/trex_implementation_authority.py:29
+    // self.trex_factory = GlobalState(UInt64(0), key="trex_factory")
+    bytec 5 // "trex_factory"
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/proxy/trex_implementation_authority.py:30
+    // self.ia_factory = GlobalState(UInt64(0), key="ia_factory")
+    bytec 7 // "ia_factory"
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/proxy/trex_implementation_authority.py:31
+    // self.current_version = GlobalState(Bytes(), key="version")
+    bytec 8 // "version"
+    bytec_2 // 0x
+    app_global_put
+    // smart_contracts/proxy/trex_implementation_authority.py:32
+    // self.d_token = GlobalState(Bytes(), key="d_TOKEN")
+    bytec 10 // "d_TOKEN"
+    bytec_2 // 0x
+    app_global_put
+    // smart_contracts/proxy/trex_implementation_authority.py:33
+    // self.d_ir = GlobalState(Bytes(), key="d_IR")
+    bytec 11 // "d_IR"
+    bytec_2 // 0x
+    app_global_put
+    // smart_contracts/proxy/trex_implementation_authority.py:34
+    // self.d_irs = GlobalState(Bytes(), key="d_IRS")
+    bytec 12 // "d_IRS"
+    bytec_2 // 0x
+    app_global_put
+    // smart_contracts/proxy/trex_implementation_authority.py:35
+    // self.d_ctr = GlobalState(Bytes(), key="d_CTR")
+    bytec 13 // "d_CTR"
+    bytec_2 // 0x
+    app_global_put
+    // smart_contracts/proxy/trex_implementation_authority.py:36
+    // self.d_tir = GlobalState(Bytes(), key="d_TIR")
+    bytec 14 // "d_TIR"
+    bytec_2 // 0x
+    app_global_put
+    // smart_contracts/proxy/trex_implementation_authority.py:37
+    // self.d_mc = GlobalState(Bytes(), key="d_MC")
+    bytec 15 // "d_MC"
+    bytec_2 // 0x
+    app_global_put
+
+main_after_if_else@2:
+    // smart_contracts/proxy/trex_implementation_authority.py:25
+    // class TREXImplementationAuthority(Ownable):
+    txn NumAppArgs
+    bz main_pad@35
+    txn OnCompletion
+    !
+    assert
+    txn ApplicationID
+    bz main_create_NoOp@31
+    pushbytess 0xaf1617da 0xa2499abf 0x130e6cc8 0xbd8ccc8a 0xfb668b65 0x233ba1f4 0x12885053 0x5312ad9a // method "set_trex_factory(uint64)void", method "set_ia_factory(uint64)void", method "add_trex_version((uint8,uint8,uint8),(byte[32],byte[32],byte[32],byte[32],byte[32],byte[32]))void", method "add_and_use_trex_version((uint8,uint8,uint8),(byte[32],byte[32],byte[32],byte[32],byte[32],byte[32]))void", method "use_trex_version((uint8,uint8,uint8))void", method "fetch_version((uint8,uint8,uint8))void", method "init_from_factory((uint8,uint8,uint8),(byte[32],byte[32],byte[32],byte[32],byte[32],byte[32]))void", method "change_implementation_authority(uint64,uint64)void"
+    bytec 17 // method "get_current_version()(uint8,uint8,uint8)"
+    bytec 18 // method "get_contracts((uint8,uint8,uint8))(byte[32],byte[32],byte[32],byte[32],byte[32],byte[32])"
+    pushbytess 0x0b58f74e 0x18f717e9 0xe5d0565c 0x4763795b 0x08e45ae3 0xd2995415 0x3689e733 0x475395d5 // method "get_token_implementation()byte[32]", method "get_ctr_implementation()byte[32]", method "get_ir_implementation()byte[32]", method "get_irs_implementation()byte[32]", method "get_tir_implementation()byte[32]", method "get_mc_implementation()byte[32]", method "get_trex_factory()uint64", method "get_ia_factory()uint64"
+    bytec 19 // method "is_reference_contract()bool"
+    pushbytess 0xef748b02 0xb6f2b837 0xb1bbb0a8 0x85264d7e 0xf25cb2ee // method "get_reference_contract()uint64", method "get_implementation(string)byte[32]", method "owner()address", method "transfer_ownership(address)void", method "renounce_ownership()void"
+    txna ApplicationArgs 0
+    match set_trex_factory set_ia_factory add_trex_version add_and_use_trex_version use_trex_version fetch_version init_from_factory change_implementation_authority get_current_version get_contracts get_token_implementation get_ctr_implementation get_ir_implementation get_irs_implementation get_tir_implementation get_mc_implementation get_trex_factory get_ia_factory is_reference_contract get_reference_contract get_implementation get_owner transfer_ownership renounce_ownership
+    err
+
+main_create_NoOp@31:
+    // smart_contracts/proxy/trex_implementation_authority.py:25
+    // class TREXImplementationAuthority(Ownable):
+    pushbytes 0x5ababf7e // method "create(bool,uint64,uint64,address)void"
+    txna ApplicationArgs 0
+    match create
+    err
+
+main_pad@35:
+    // smart_contracts/common/roles.py:30
+    // @arc4.baremethod(allow_actions=["NoOp"])
+    txn OnCompletion
+    !
+    txn ApplicationID
+    &&
+    return
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.create[routing]() -> void:
+create:
+    // smart_contracts/proxy/trex_implementation_authority.py:43
+    // @arc4.abimethod(create="require")
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    dup
+    intc_0 // 0
+    getbit
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    dup
+    btoi
+    txna ApplicationArgs 3
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    dup
+    btoi
+    txna ApplicationArgs 4
+    dup
+    len
+    pushint 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/common/roles.py:22
+    // assert owner != Global.zero_address, err.ZERO_ADDRESS
+    dup
+    global ZeroAddress
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/common/roles.py:23
+    // self.owner.value = owner
+    bytec_1 // "owner"
+    dig 1
+    app_global_put
+    // smart_contracts/common/roles.py:24
+    // arc4.emit("OwnershipTransferred(address,address)", arc4.Address(Global.zero_address), arc4.Address(owner))
+    global ZeroAddress
+    swap
+    concat
+    bytec 16 // method "OwnershipTransferred(address,address)"
+    swap
+    concat
+    log
+    // smart_contracts/proxy/trex_implementation_authority.py:46
+    // self.reference.value = UInt64(1) if reference_status else UInt64(0)
+    bytec 4 // "reference"
+    uncover 5
+    app_global_put
+    // smart_contracts/proxy/trex_implementation_authority.py:47
+    // self.trex_factory.value = trex_factory
+    bytec 5 // "trex_factory"
+    uncover 3
+    app_global_put
+    // smart_contracts/proxy/trex_implementation_authority.py:48
+    // self.ia_factory.value = ia_factory
+    bytec 7 // "ia_factory"
+    swap
+    app_global_put
+    // smart_contracts/proxy/trex_implementation_authority.py:49
+    // arc4.emit("ImplementationAuthoritySet(bool,uint64)", arc4.Bool(reference_status), arc4.UInt64(trex_factory))
+    cover 2
+    concat
+    pushbytes 0x19dfa414 // method "ImplementationAuthoritySet(bool,uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/proxy/trex_implementation_authority.py:50
+    // arc4.emit("IAFactorySet(uint64)", arc4.UInt64(ia_factory))
+    bytec 20 // method "IAFactorySet(uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/proxy/trex_implementation_authority.py:43
+    // @arc4.abimethod(create="require")
+    intc_1 // 1
+    return
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.set_trex_factory[routing]() -> void:
+set_trex_factory:
+    // smart_contracts/proxy/trex_implementation_authority.py:86
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/proxy/trex_implementation_authority.py:88
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/proxy/trex_implementation_authority.py:89
+    // me = Global.current_application_id.id
+    global CurrentApplicationID
+    cover 2
+    // smart_contracts/proxy/trex_implementation_authority.py:90
+    // assert self.reference.value == 1 and self._reference_of_factory(trex_factory) == me, err.ONLY_REFERENCE
+    intc_0 // 0
+    bytec 4 // "reference"
+    app_global_get_ex
+    assert // check self.reference exists
+    intc_1 // 1
+    ==
+    bz set_trex_factory_bool_false@4
+    dup
+    callsub _reference_of_factory
+    dig 3
+    ==
+    bz set_trex_factory_bool_false@4
+    intc_1 // 1
+
+set_trex_factory_bool_merge@5:
+    // smart_contracts/proxy/trex_implementation_authority.py:90
+    // assert self.reference.value == 1 and self._reference_of_factory(trex_factory) == me, err.ONLY_REFERENCE
+    assert // only reference contract can call
+    // smart_contracts/proxy/trex_implementation_authority.py:91
+    // self.trex_factory.value = trex_factory
+    bytec 5 // "trex_factory"
+    swap
+    app_global_put
+    // smart_contracts/proxy/trex_implementation_authority.py:92
+    // arc4.emit("TREXFactorySet(uint64)", arc4.UInt64(trex_factory))
+    pushbytes 0x13b13a44 // method "TREXFactorySet(uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/proxy/trex_implementation_authority.py:86
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+set_trex_factory_bool_false@4:
+    intc_0 // 0
+    b set_trex_factory_bool_merge@5
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.set_ia_factory[routing]() -> void:
+set_ia_factory:
+    // smart_contracts/proxy/trex_implementation_authority.py:94
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/proxy/trex_implementation_authority.py:96
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/proxy/trex_implementation_authority.py:97
+    // me = Global.current_application_id.id
+    global CurrentApplicationID
+    cover 2
+    // smart_contracts/proxy/trex_implementation_authority.py:98
+    // assert self.reference.value == 1 and self._reference_of_factory(self.trex_factory.value) == me, err.ONLY_REFERENCE
+    intc_0 // 0
+    bytec 4 // "reference"
+    app_global_get_ex
+    assert // check self.reference exists
+    intc_1 // 1
+    ==
+    bz set_ia_factory_bool_false@4
+    intc_0 // 0
+    bytec 5 // "trex_factory"
+    app_global_get_ex
+    assert // check self.trex_factory exists
+    callsub _reference_of_factory
+    dig 3
+    ==
+    bz set_ia_factory_bool_false@4
+    intc_1 // 1
+
+set_ia_factory_bool_merge@5:
+    // smart_contracts/proxy/trex_implementation_authority.py:98
+    // assert self.reference.value == 1 and self._reference_of_factory(self.trex_factory.value) == me, err.ONLY_REFERENCE
+    assert // only reference contract can call
+    // smart_contracts/proxy/trex_implementation_authority.py:99
+    // self.ia_factory.value = ia_factory
+    bytec 7 // "ia_factory"
+    swap
+    app_global_put
+    // smart_contracts/proxy/trex_implementation_authority.py:100
+    // arc4.emit("IAFactorySet(uint64)", arc4.UInt64(ia_factory))
+    bytec 20 // method "IAFactorySet(uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/proxy/trex_implementation_authority.py:94
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+set_ia_factory_bool_false@4:
+    intc_0 // 0
+    b set_ia_factory_bool_merge@5
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.add_trex_version[routing]() -> void:
+add_trex_version:
+    // smart_contracts/proxy/trex_implementation_authority.py:102
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 3
+    ==
+    assert // invalid number of bytes for smart_contracts.common.interfaces.Version
+    txna ApplicationArgs 2
+    dup
+    len
+    intc 4 // 192
+    ==
+    assert // invalid number of bytes for smart_contracts.common.interfaces.TREXContracts
+    callsub smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.add_trex_version
+    popn 2
+    intc_1 // 1
+    return
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.add_and_use_trex_version[routing]() -> void:
+add_and_use_trex_version:
+    // smart_contracts/proxy/trex_implementation_authority.py:111
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 3
+    ==
+    assert // invalid number of bytes for smart_contracts.common.interfaces.Version
+    txna ApplicationArgs 2
+    dup
+    len
+    intc 4 // 192
+    ==
+    assert // invalid number of bytes for smart_contracts.common.interfaces.TREXContracts
+    // smart_contracts/proxy/trex_implementation_authority.py:113
+    // self.add_trex_version(version, trex)
+    callsub smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.add_trex_version
+    pop
+    // smart_contracts/proxy/trex_implementation_authority.py:114
+    // self.use_trex_version(version)
+    callsub smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.use_trex_version
+    pop
+    // smart_contracts/proxy/trex_implementation_authority.py:111
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.use_trex_version[routing]() -> void:
+use_trex_version:
+    // smart_contracts/proxy/trex_implementation_authority.py:116
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 3
+    ==
+    assert // invalid number of bytes for smart_contracts.common.interfaces.Version
+    callsub smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.use_trex_version
+    pop
+    intc_1 // 1
+    return
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.fetch_version[routing]() -> void:
+fetch_version:
+    // smart_contracts/proxy/trex_implementation_authority.py:123
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 3
+    ==
+    assert // invalid number of bytes for smart_contracts.common.interfaces.Version
+    // smart_contracts/proxy/trex_implementation_authority.py:126
+    // assert self.reference.value == 0, err.REFERENCE_CANNOT_FETCH
+    intc_0 // 0
+    bytec 4 // "reference"
+    app_global_get_ex
+    assert // check self.reference exists
+    !
+    assert // cannot call on reference contract
+    // smart_contracts/proxy/trex_implementation_authority.py:127
+    // assert _vkey(version) not in self.contracts, err.VERSION_FETCHED
+    bytec 6 // 0x76
+    dig 1
+    concat
+    dup
+    box_len
+    bury 1
+    !
+    assert // version fetched already
+    // smart_contracts/proxy/trex_implementation_authority.py:128
+    // reference = self._reference_of_factory(self.trex_factory.value)
+    intc_0 // 0
+    bytec 5 // "trex_factory"
+    app_global_get_ex
+    assert // check self.trex_factory exists
+    callsub _reference_of_factory
+    // smart_contracts/proxy/trex_implementation_authority.py:129
+    // trex, _t = arc4.abi_call(ITREXImplementationAuthority.get_contracts, version, app_id=reference, fee=0)
+    itxn_begin
+    itxn_field ApplicationID
+    bytec 18 // method "get_contracts((uint8,uint8,uint8))(byte[32],byte[32],byte[32],byte[32],byte[32],byte[32])"
+    itxn_field ApplicationArgs
+    dig 1
+    itxn_field ApplicationArgs
+    intc_2 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    extract 4 0
+    dup
+    len
+    intc 4 // 192
+    ==
+    assert // invalid number of bytes for smart_contracts.common.interfaces.TREXContracts
+    // smart_contracts/proxy/trex_implementation_authority.py:130
+    // self.contracts[_vkey(version)] = trex.copy()
+    swap
+    dig 1
+    box_put
+    // smart_contracts/proxy/trex_implementation_authority.py:131
+    // arc4.emit("TREXVersionFetched((uint8,uint8,uint8),(byte[32],byte[32],byte[32],byte[32],byte[32],byte[32]))", version, trex)
+    concat
+    bytec 21 // method "TREXVersionFetched((uint8,uint8,uint8),(byte[32],byte[32],byte[32],byte[32],byte[32],byte[32]))"
+    swap
+    concat
+    log
+    // smart_contracts/proxy/trex_implementation_authority.py:123
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.init_from_factory[routing]() -> void:
+init_from_factory:
+    // smart_contracts/proxy/trex_implementation_authority.py:133
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 3
+    ==
+    assert // invalid number of bytes for smart_contracts.common.interfaces.Version
+    txna ApplicationArgs 2
+    dup
+    len
+    intc 4 // 192
+    ==
+    assert // invalid number of bytes for smart_contracts.common.interfaces.TREXContracts
+    // smart_contracts/proxy/trex_implementation_authority.py:137
+    // assert Txn.sender == Global.creator_address and self.reference.value == 0, err.ONLY_REFERENCE_IA_DEPLOYS
+    txn Sender
+    global CreatorAddress
+    ==
+    bz init_from_factory_bool_false@4
+    intc_0 // 0
+    bytec 4 // "reference"
+    app_global_get_ex
+    assert // check self.reference exists
+    bnz init_from_factory_bool_false@4
+    intc_1 // 1
+
+init_from_factory_bool_merge@5:
+    // smart_contracts/proxy/trex_implementation_authority.py:137
+    // assert Txn.sender == Global.creator_address and self.reference.value == 0, err.ONLY_REFERENCE_IA_DEPLOYS
+    assert // only reference IA can deploy
+    // smart_contracts/proxy/trex_implementation_authority.py:138
+    // assert self.current_version.value.length == 0, err.VERSION_FETCHED
+    intc_0 // 0
+    bytec 8 // "version"
+    app_global_get_ex
+    assert // check self.current_version exists
+    len
+    !
+    assert // version fetched already
+    // smart_contracts/proxy/trex_implementation_authority.py:139
+    // assert self._is_complete(trex), err.ZERO_ADDRESS
+    callsub _is_complete
+    swap
+    assert // invalid argument - zero address
+    // smart_contracts/proxy/trex_implementation_authority.py:140
+    // self.contracts[_vkey(version)] = trex.copy()
+    bytec 6 // 0x76
+    uncover 2
+    dup
+    cover 2
+    concat
+    dig 2
+    box_put
+    // smart_contracts/proxy/trex_implementation_authority.py:141
+    // arc4.emit("TREXVersionFetched((uint8,uint8,uint8),(byte[32],byte[32],byte[32],byte[32],byte[32],byte[32]))", version, trex)
+    dup
+    uncover 2
+    concat
+    bytec 21 // method "TREXVersionFetched((uint8,uint8,uint8),(byte[32],byte[32],byte[32],byte[32],byte[32],byte[32]))"
+    swap
+    concat
+    log
+    // smart_contracts/proxy/trex_implementation_authority.py:142
+    // self._use(version)
+    callsub _use
+    pop
+    // smart_contracts/proxy/trex_implementation_authority.py:133
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+init_from_factory_bool_false@4:
+    intc_0 // 0
+    b init_from_factory_bool_merge@5
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.change_implementation_authority[routing]() -> void:
+change_implementation_authority:
+    intc_0 // 0
+    bytec_2 // ""
+    dup
+    // smart_contracts/proxy/trex_implementation_authority.py:146
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    dup
+    cover 2
+    txna ApplicationArgs 2
+    dup
+    cover 2
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    dup
+    uncover 2
+    // smart_contracts/proxy/trex_implementation_authority.py:148
+    // assert token != 0, err.ZERO_ADDRESS
+    assert // invalid argument - zero address
+    // smart_contracts/proxy/trex_implementation_authority.py:150
+    // assert not (new_ia == 0 and self.reference.value == 0), err.ONLY_REFERENCE_DEPLOYS
+    bnz change_implementation_authority_bool_false@4
+    intc_0 // 0
+    bytec 4 // "reference"
+    app_global_get_ex
+    assert // check self.reference exists
+    bnz change_implementation_authority_bool_false@4
+    intc_1 // 1
+
+change_implementation_authority_bool_merge@5:
+    // smart_contracts/proxy/trex_implementation_authority.py:150
+    // assert not (new_ia == 0 and self.reference.value == 0), err.ONLY_REFERENCE_DEPLOYS
+    !
+    assert // only reference contract can deploy new IAs
+    // smart_contracts/proxy/trex_implementation_authority.py:151
+    // ir, _t1 = arc4.abi_call(IToken.identity_registry, app_id=token, fee=0)
+    itxn_begin
+    dig 3
+    dup
+    itxn_field ApplicationID
+    pushbytes 0x0ecd4597 // method "identity_registry()uint64"
+    itxn_field ApplicationArgs
+    intc_2 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    extract 4 0
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/proxy/trex_implementation_authority.py:152
+    // mc, _t2 = arc4.abi_call(IToken.compliance, app_id=token, fee=0)
+    itxn_begin
+    dig 1
+    itxn_field ApplicationID
+    pushbytes 0x09697e3c // method "compliance()uint64"
+    itxn_field ApplicationArgs
+    intc_2 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    extract 4 0
+    dup
+    cover 7
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/proxy/trex_implementation_authority.py:153
+    // irs = self._get_u64(ir.native, Bytes(b"irs"))
+    btoi
+    dup
+    cover 6
+    // smart_contracts/proxy/trex_implementation_authority.py:183
+    // value, exists = op.AppGlobal.get_ex_uint64(Application(app), key)
+    dup
+    // smart_contracts/proxy/trex_implementation_authority.py:153
+    // irs = self._get_u64(ir.native, Bytes(b"irs"))
+    pushbytes 0x697273
+    // smart_contracts/proxy/trex_implementation_authority.py:183
+    // value, exists = op.AppGlobal.get_ex_uint64(Application(app), key)
+    app_global_get_ex
+    // smart_contracts/proxy/trex_implementation_authority.py:184
+    // return value if exists else UInt64(0)
+    intc_0 // 0
+    cover 2
+    select
+    bury 10
+    // smart_contracts/proxy/trex_implementation_authority.py:183
+    // value, exists = op.AppGlobal.get_ex_uint64(Application(app), key)
+    dup
+    // smart_contracts/proxy/trex_implementation_authority.py:154
+    // ctr = self._get_u64(ir.native, Bytes(b"ctr"))
+    pushbytes 0x637472
+    // smart_contracts/proxy/trex_implementation_authority.py:183
+    // value, exists = op.AppGlobal.get_ex_uint64(Application(app), key)
+    app_global_get_ex
+    // smart_contracts/proxy/trex_implementation_authority.py:184
+    // return value if exists else UInt64(0)
+    intc_0 // 0
+    cover 2
+    select
+    cover 6
+    // smart_contracts/proxy/trex_implementation_authority.py:155
+    // tir = self._get_u64(ir.native, Bytes(b"tir"))
+    pushbytes 0x746972
+    // smart_contracts/proxy/trex_implementation_authority.py:183
+    // value, exists = op.AppGlobal.get_ex_uint64(Application(app), key)
+    app_global_get_ex
+    // smart_contracts/proxy/trex_implementation_authority.py:184
+    // return value if exists else UInt64(0)
+    intc_0 // 0
+    cover 2
+    select
+    cover 5
+    // smart_contracts/proxy/trex_implementation_authority.py:156
+    // caller = Txn.sender.bytes
+    txn Sender
+    dup
+    bury 13
+    // smart_contracts/proxy/trex_implementation_authority.py:77
+    // value, exists = op.AppGlobal.get_ex_bytes(Application(app), b"owner")
+    swap
+    bytec_1 // 0x6f776e6572
+    app_global_get_ex
+    // smart_contracts/proxy/trex_implementation_authority.py:78
+    // return value if exists else Bytes()
+    bytec_2 // 0x
+    cover 2
+    select
+    // smart_contracts/proxy/trex_implementation_authority.py:157
+    // assert (self._owner_of(token) == caller and self._owner_of(ir.native) == caller and self._owner_of(mc.native) == caller
+    ==
+    // smart_contracts/proxy/trex_implementation_authority.py:157-158
+    // assert (self._owner_of(token) == caller and self._owner_of(ir.native) == caller and self._owner_of(mc.native) == caller
+    //         and self._owner_of(irs) == caller and self._owner_of(ctr) == caller and self._owner_of(tir) == caller), err.NOT_OWNER_OF_ALL
+    bz change_implementation_authority_bool_false@14
+    // smart_contracts/proxy/trex_implementation_authority.py:77
+    // value, exists = op.AppGlobal.get_ex_bytes(Application(app), b"owner")
+    dig 6
+    bytec_1 // 0x6f776e6572
+    app_global_get_ex
+    // smart_contracts/proxy/trex_implementation_authority.py:78
+    // return value if exists else Bytes()
+    bytec_2 // 0x
+    cover 2
+    select
+    // smart_contracts/proxy/trex_implementation_authority.py:157
+    // assert (self._owner_of(token) == caller and self._owner_of(ir.native) == caller and self._owner_of(mc.native) == caller
+    dig 11
+    ==
+    // smart_contracts/proxy/trex_implementation_authority.py:157-158
+    // assert (self._owner_of(token) == caller and self._owner_of(ir.native) == caller and self._owner_of(mc.native) == caller
+    //         and self._owner_of(irs) == caller and self._owner_of(ctr) == caller and self._owner_of(tir) == caller), err.NOT_OWNER_OF_ALL
+    bz change_implementation_authority_bool_false@14
+    // smart_contracts/proxy/trex_implementation_authority.py:157
+    // assert (self._owner_of(token) == caller and self._owner_of(ir.native) == caller and self._owner_of(mc.native) == caller
+    dig 7
+    btoi
+    // smart_contracts/proxy/trex_implementation_authority.py:77
+    // value, exists = op.AppGlobal.get_ex_bytes(Application(app), b"owner")
+    bytec_1 // 0x6f776e6572
+    app_global_get_ex
+    // smart_contracts/proxy/trex_implementation_authority.py:78
+    // return value if exists else Bytes()
+    bytec_2 // 0x
+    cover 2
+    select
+    // smart_contracts/proxy/trex_implementation_authority.py:157
+    // assert (self._owner_of(token) == caller and self._owner_of(ir.native) == caller and self._owner_of(mc.native) == caller
+    dig 11
+    ==
+    // smart_contracts/proxy/trex_implementation_authority.py:157-158
+    // assert (self._owner_of(token) == caller and self._owner_of(ir.native) == caller and self._owner_of(mc.native) == caller
+    //         and self._owner_of(irs) == caller and self._owner_of(ctr) == caller and self._owner_of(tir) == caller), err.NOT_OWNER_OF_ALL
+    bz change_implementation_authority_bool_false@14
+    // smart_contracts/proxy/trex_implementation_authority.py:77
+    // value, exists = op.AppGlobal.get_ex_bytes(Application(app), b"owner")
+    dig 9
+    bytec_1 // 0x6f776e6572
+    app_global_get_ex
+    // smart_contracts/proxy/trex_implementation_authority.py:78
+    // return value if exists else Bytes()
+    bytec_2 // 0x
+    cover 2
+    select
+    // smart_contracts/proxy/trex_implementation_authority.py:158
+    // and self._owner_of(irs) == caller and self._owner_of(ctr) == caller and self._owner_of(tir) == caller), err.NOT_OWNER_OF_ALL
+    dig 11
+    ==
+    // smart_contracts/proxy/trex_implementation_authority.py:157-158
+    // assert (self._owner_of(token) == caller and self._owner_of(ir.native) == caller and self._owner_of(mc.native) == caller
+    //         and self._owner_of(irs) == caller and self._owner_of(ctr) == caller and self._owner_of(tir) == caller), err.NOT_OWNER_OF_ALL
+    bz change_implementation_authority_bool_false@14
+    // smart_contracts/proxy/trex_implementation_authority.py:77
+    // value, exists = op.AppGlobal.get_ex_bytes(Application(app), b"owner")
+    dig 5
+    bytec_1 // 0x6f776e6572
+    app_global_get_ex
+    // smart_contracts/proxy/trex_implementation_authority.py:78
+    // return value if exists else Bytes()
+    bytec_2 // 0x
+    cover 2
+    select
+    // smart_contracts/proxy/trex_implementation_authority.py:158
+    // and self._owner_of(irs) == caller and self._owner_of(ctr) == caller and self._owner_of(tir) == caller), err.NOT_OWNER_OF_ALL
+    dig 11
+    ==
+    // smart_contracts/proxy/trex_implementation_authority.py:157-158
+    // assert (self._owner_of(token) == caller and self._owner_of(ir.native) == caller and self._owner_of(mc.native) == caller
+    //         and self._owner_of(irs) == caller and self._owner_of(ctr) == caller and self._owner_of(tir) == caller), err.NOT_OWNER_OF_ALL
+    bz change_implementation_authority_bool_false@14
+    // smart_contracts/proxy/trex_implementation_authority.py:77
+    // value, exists = op.AppGlobal.get_ex_bytes(Application(app), b"owner")
+    dig 4
+    bytec_1 // 0x6f776e6572
+    app_global_get_ex
+    // smart_contracts/proxy/trex_implementation_authority.py:78
+    // return value if exists else Bytes()
+    bytec_2 // 0x
+    cover 2
+    select
+    // smart_contracts/proxy/trex_implementation_authority.py:158
+    // and self._owner_of(irs) == caller and self._owner_of(ctr) == caller and self._owner_of(tir) == caller), err.NOT_OWNER_OF_ALL
+    dig 11
+    ==
+    // smart_contracts/proxy/trex_implementation_authority.py:157-158
+    // assert (self._owner_of(token) == caller and self._owner_of(ir.native) == caller and self._owner_of(mc.native) == caller
+    //         and self._owner_of(irs) == caller and self._owner_of(ctr) == caller and self._owner_of(tir) == caller), err.NOT_OWNER_OF_ALL
+    bz change_implementation_authority_bool_false@14
+    intc_1 // 1
+
+change_implementation_authority_bool_merge@15:
+    // smart_contracts/proxy/trex_implementation_authority.py:157-158
+    // assert (self._owner_of(token) == caller and self._owner_of(ir.native) == caller and self._owner_of(mc.native) == caller
+    //         and self._owner_of(irs) == caller and self._owner_of(ctr) == caller and self._owner_of(tir) == caller), err.NOT_OWNER_OF_ALL
+    assert // caller NOT owner of all contracts impacted
+    // smart_contracts/proxy/trex_implementation_authority.py:159
+    // me = Global.current_application_id.id
+    global CurrentApplicationID
+    cover 8
+    // smart_contracts/proxy/trex_implementation_authority.py:160
+    // if new_ia == 0:
+    dup
+    bnz change_implementation_authority_else_body@18
+    popn 2
+    // smart_contracts/proxy/trex_implementation_authority.py:161
+    // version = self.get_current_version()
+    callsub smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.get_current_version
+    // smart_contracts/proxy/trex_implementation_authority.py:196
+    // return self.contracts.get(_vkey(version), default=TREXContracts(z.copy(), z.copy(), z.copy(), z.copy(), z.copy(), z.copy())).copy()
+    bytec 6 // 0x76
+    dig 1
+    concat
+    box_get
+    bytec 22 // 0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    cover 2
+    select
+    // smart_contracts/proxy/trex_implementation_authority.py:163
+    // created, _t3 = arc4.abi_call(IIAFactory.deploy_ia, arc4.UInt64(token), version, trex, app_id=self.ia_factory.value, fee=0)
+    itxn_begin
+    intc_0 // 0
+    bytec 7 // "ia_factory"
+    app_global_get_ex
+    assert // check self.ia_factory exists
+    itxn_field ApplicationID
+    pushbytes 0x4246ca7b // method "deploy_ia(uint64,(uint8,uint8,uint8),(byte[32],byte[32],byte[32],byte[32],byte[32],byte[32]))uint64"
+    itxn_field ApplicationArgs
+    dig 2
+    itxn_field ApplicationArgs
+    swap
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    intc_2 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    extract 4 0
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/proxy/trex_implementation_authority.py:164
+    // new_ia = created.native
+    btoi
+
+change_implementation_authority_after_if_else@30:
+    // smart_contracts/proxy/trex_implementation_authority.py:173
+    // arc4.abi_call(IProxy.set_implementation_authority, arc4.UInt64(new_ia), app_id=token, fee=0)
+    itxn_begin
+    itob
+    dup
+    uncover 3
+    itxn_field ApplicationID
+    bytec 9 // method "set_implementation_authority(uint64)void"
+    itxn_field ApplicationArgs
+    dup
+    itxn_field ApplicationArgs
+    intc_2 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/proxy/trex_implementation_authority.py:174
+    // arc4.abi_call(IProxy.set_implementation_authority, arc4.UInt64(new_ia), app_id=ir.native, fee=0)
+    itxn_begin
+    uncover 5
+    itxn_field ApplicationID
+    bytec 9 // method "set_implementation_authority(uint64)void"
+    itxn_field ApplicationArgs
+    dup
+    itxn_field ApplicationArgs
+    intc_2 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/proxy/trex_implementation_authority.py:175
+    // arc4.abi_call(IProxy.set_implementation_authority, arc4.UInt64(new_ia), app_id=mc.native, fee=0)
+    itxn_begin
+    uncover 5
+    btoi
+    itxn_field ApplicationID
+    bytec 9 // method "set_implementation_authority(uint64)void"
+    itxn_field ApplicationArgs
+    dup
+    itxn_field ApplicationArgs
+    intc_2 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/proxy/trex_implementation_authority.py:176
+    // arc4.abi_call(IProxy.set_implementation_authority, arc4.UInt64(new_ia), app_id=ctr, fee=0)
+    itxn_begin
+    uncover 4
+    itxn_field ApplicationID
+    bytec 9 // method "set_implementation_authority(uint64)void"
+    itxn_field ApplicationArgs
+    dup
+    itxn_field ApplicationArgs
+    intc_2 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/proxy/trex_implementation_authority.py:177
+    // arc4.abi_call(IProxy.set_implementation_authority, arc4.UInt64(new_ia), app_id=tir, fee=0)
+    itxn_begin
+    uncover 3
+    itxn_field ApplicationID
+    bytec 9 // method "set_implementation_authority(uint64)void"
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    intc_2 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/proxy/trex_implementation_authority.py:81
+    // ia, _t = arc4.abi_call(IProxy.get_implementation_authority, app_id=app, fee=0)
+    itxn_begin
+    dig 4
+    itxn_field ApplicationID
+    bytec 23 // method "get_implementation_authority()uint64"
+    itxn_field ApplicationArgs
+    intc_2 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    extract 4 0
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/proxy/trex_implementation_authority.py:82
+    // return ia.native
+    btoi
+    // smart_contracts/proxy/trex_implementation_authority.py:178
+    // if self._ia_of(irs) == me:
+    uncover 3
+    ==
+    bz change_implementation_authority_after_if_else@38
+    // smart_contracts/proxy/trex_implementation_authority.py:179
+    // arc4.abi_call(IProxy.set_implementation_authority, arc4.UInt64(new_ia), app_id=irs, fee=0)
+    itxn_begin
+    dig 3
+    itxn_field ApplicationID
+    bytec 9 // method "set_implementation_authority(uint64)void"
+    itxn_field ApplicationArgs
+    dup
+    itxn_field ApplicationArgs
+    intc_2 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+
+change_implementation_authority_after_if_else@38:
+    // smart_contracts/proxy/trex_implementation_authority.py:180
+    // arc4.emit("ImplementationAuthorityChanged(uint64,uint64)", arc4.UInt64(token), arc4.UInt64(new_ia))
+    concat
+    pushbytes 0xa6556423 // method "ImplementationAuthorityChanged(uint64,uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/proxy/trex_implementation_authority.py:146
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+change_implementation_authority_else_body@18:
+    // smart_contracts/proxy/trex_implementation_authority.py:166
+    // other_version, _t4 = arc4.abi_call(ITREXImplementationAuthority.get_current_version, app_id=new_ia, fee=0)
+    itxn_begin
+    dupn 2
+    itxn_field ApplicationID
+    bytec 17 // method "get_current_version()(uint8,uint8,uint8)"
+    itxn_field ApplicationArgs
+    intc_2 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    extract 4 0
+    dup
+    len
+    pushint 3
+    ==
+    assert // invalid number of bytes for smart_contracts.common.interfaces.Version
+    // smart_contracts/proxy/trex_implementation_authority.py:167
+    // assert other_version.bytes == self.current_version.value, err.IA_VERSION_MISMATCH
+    intc_0 // 0
+    bytec 8 // "version"
+    app_global_get_ex
+    assert // check self.current_version exists
+    ==
+    assert // version of new IA has to be the same as current IA
+    // smart_contracts/proxy/trex_implementation_authority.py:168
+    // other_ref, _t5 = arc4.abi_call(ITREXImplementationAuthority.is_reference_contract, app_id=new_ia, fee=0)
+    itxn_begin
+    itxn_field ApplicationID
+    bytec 19 // method "is_reference_contract()bool"
+    itxn_field ApplicationArgs
+    intc_2 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    extract 4 0
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    // smart_contracts/proxy/trex_implementation_authority.py:169
+    // reference = self._reference_of_factory(self.trex_factory.value)
+    intc_0 // 0
+    bytec 5 // "trex_factory"
+    app_global_get_ex
+    assert // check self.trex_factory exists
+    callsub _reference_of_factory
+    bury 11
+    // smart_contracts/proxy/trex_implementation_authority.py:170
+    // assert not (other_ref.native and new_ia != reference), err.IA_NOT_REFERENCE
+    intc_0 // 0
+    getbit
+    bz change_implementation_authority_bool_false@23
+    dup
+    dig 10
+    !=
+    bz change_implementation_authority_bool_false@23
+    intc_1 // 1
+
+change_implementation_authority_bool_merge@24:
+    // smart_contracts/proxy/trex_implementation_authority.py:170
+    // assert not (other_ref.native and new_ia != reference), err.IA_NOT_REFERENCE
+    !
+    assert // new IA is NOT reference contract
+    // smart_contracts/proxy/trex_implementation_authority.py:171
+    // by_factory, _t6 = arc4.abi_call(IIAFactory.deployed_by_factory, arc4.UInt64(new_ia), app_id=self.ia_factory.value, fee=0)
+    itxn_begin
+    intc_0 // 0
+    bytec 7 // "ia_factory"
+    app_global_get_ex
+    assert // check self.ia_factory exists
+    itxn_field ApplicationID
+    pushbytes 0x1aacad4d // method "deployed_by_factory(uint64)bool"
+    itxn_field ApplicationArgs
+    swap
+    itxn_field ApplicationArgs
+    intc_2 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    extract 4 0
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    // smart_contracts/proxy/trex_implementation_authority.py:172
+    // assert by_factory.native or new_ia == reference, err.IA_INVALID
+    intc_0 // 0
+    getbit
+    bnz change_implementation_authority_bool_true@27
+    dup
+    dig 9
+    ==
+    bz change_implementation_authority_bool_false@28
+
+change_implementation_authority_bool_true@27:
+    intc_1 // 1
+
+change_implementation_authority_bool_merge@29:
+    // smart_contracts/proxy/trex_implementation_authority.py:172
+    // assert by_factory.native or new_ia == reference, err.IA_INVALID
+    assert // invalid IA
+    b change_implementation_authority_after_if_else@30
+
+change_implementation_authority_bool_false@28:
+    intc_0 // 0
+    b change_implementation_authority_bool_merge@29
+
+change_implementation_authority_bool_false@23:
+    intc_0 // 0
+    b change_implementation_authority_bool_merge@24
+
+change_implementation_authority_bool_false@14:
+    intc_0 // 0
+    b change_implementation_authority_bool_merge@15
+
+change_implementation_authority_bool_false@4:
+    intc_0 // 0
+    b change_implementation_authority_bool_merge@5
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.get_current_version[routing]() -> void:
+get_current_version:
+    // smart_contracts/proxy/trex_implementation_authority.py:188
+    // @arc4.abimethod(readonly=True)
+    callsub smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.get_current_version
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.get_contracts[routing]() -> void:
+get_contracts:
+    // smart_contracts/proxy/trex_implementation_authority.py:193
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 3
+    ==
+    assert // invalid number of bytes for smart_contracts.common.interfaces.Version
+    // smart_contracts/proxy/trex_implementation_authority.py:196
+    // return self.contracts.get(_vkey(version), default=TREXContracts(z.copy(), z.copy(), z.copy(), z.copy(), z.copy(), z.copy())).copy()
+    bytec 6 // 0x76
+    swap
+    concat
+    box_get
+    bytec 22 // 0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    cover 2
+    select
+    // smart_contracts/proxy/trex_implementation_authority.py:193
+    // @arc4.abimethod(readonly=True)
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.get_token_implementation[routing]() -> void:
+get_token_implementation:
+    // smart_contracts/proxy/trex_implementation_authority.py:200
+    // return arc4.StaticArray[arc4.Byte, typing.Literal[32]].from_bytes(self.d_token.value if self.d_token.value.length == 32 else Bytes(ZERO32))
+    intc_0 // 0
+    bytec 10 // "d_TOKEN"
+    app_global_get_ex
+    assert // check self.d_token exists
+    len
+    pushint 32
+    ==
+    bz get_token_implementation_ternary_false@3
+    intc_0 // 0
+    bytec 10 // "d_TOKEN"
+    app_global_get_ex
+    assert // check self.d_token exists
+
+get_token_implementation_ternary_merge@4:
+    // smart_contracts/proxy/trex_implementation_authority.py:198
+    // @arc4.abimethod(readonly=True)
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+get_token_implementation_ternary_false@3:
+    // smart_contracts/proxy/trex_implementation_authority.py:200
+    // return arc4.StaticArray[arc4.Byte, typing.Literal[32]].from_bytes(self.d_token.value if self.d_token.value.length == 32 else Bytes(ZERO32))
+    bytec_3 // 0x0000000000000000000000000000000000000000000000000000000000000000
+    b get_token_implementation_ternary_merge@4
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.get_ctr_implementation[routing]() -> void:
+get_ctr_implementation:
+    // smart_contracts/proxy/trex_implementation_authority.py:204
+    // return arc4.StaticArray[arc4.Byte, typing.Literal[32]].from_bytes(self.d_ctr.value if self.d_ctr.value.length == 32 else Bytes(ZERO32))
+    intc_0 // 0
+    bytec 13 // "d_CTR"
+    app_global_get_ex
+    assert // check self.d_ctr exists
+    len
+    pushint 32
+    ==
+    bz get_ctr_implementation_ternary_false@3
+    intc_0 // 0
+    bytec 13 // "d_CTR"
+    app_global_get_ex
+    assert // check self.d_ctr exists
+
+get_ctr_implementation_ternary_merge@4:
+    // smart_contracts/proxy/trex_implementation_authority.py:202
+    // @arc4.abimethod(readonly=True)
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+get_ctr_implementation_ternary_false@3:
+    // smart_contracts/proxy/trex_implementation_authority.py:204
+    // return arc4.StaticArray[arc4.Byte, typing.Literal[32]].from_bytes(self.d_ctr.value if self.d_ctr.value.length == 32 else Bytes(ZERO32))
+    bytec_3 // 0x0000000000000000000000000000000000000000000000000000000000000000
+    b get_ctr_implementation_ternary_merge@4
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.get_ir_implementation[routing]() -> void:
+get_ir_implementation:
+    // smart_contracts/proxy/trex_implementation_authority.py:208
+    // return arc4.StaticArray[arc4.Byte, typing.Literal[32]].from_bytes(self.d_ir.value if self.d_ir.value.length == 32 else Bytes(ZERO32))
+    intc_0 // 0
+    bytec 11 // "d_IR"
+    app_global_get_ex
+    assert // check self.d_ir exists
+    len
+    pushint 32
+    ==
+    bz get_ir_implementation_ternary_false@3
+    intc_0 // 0
+    bytec 11 // "d_IR"
+    app_global_get_ex
+    assert // check self.d_ir exists
+
+get_ir_implementation_ternary_merge@4:
+    // smart_contracts/proxy/trex_implementation_authority.py:206
+    // @arc4.abimethod(readonly=True)
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+get_ir_implementation_ternary_false@3:
+    // smart_contracts/proxy/trex_implementation_authority.py:208
+    // return arc4.StaticArray[arc4.Byte, typing.Literal[32]].from_bytes(self.d_ir.value if self.d_ir.value.length == 32 else Bytes(ZERO32))
+    bytec_3 // 0x0000000000000000000000000000000000000000000000000000000000000000
+    b get_ir_implementation_ternary_merge@4
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.get_irs_implementation[routing]() -> void:
+get_irs_implementation:
+    // smart_contracts/proxy/trex_implementation_authority.py:212
+    // return arc4.StaticArray[arc4.Byte, typing.Literal[32]].from_bytes(self.d_irs.value if self.d_irs.value.length == 32 else Bytes(ZERO32))
+    intc_0 // 0
+    bytec 12 // "d_IRS"
+    app_global_get_ex
+    assert // check self.d_irs exists
+    len
+    pushint 32
+    ==
+    bz get_irs_implementation_ternary_false@3
+    intc_0 // 0
+    bytec 12 // "d_IRS"
+    app_global_get_ex
+    assert // check self.d_irs exists
+
+get_irs_implementation_ternary_merge@4:
+    // smart_contracts/proxy/trex_implementation_authority.py:210
+    // @arc4.abimethod(readonly=True)
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+get_irs_implementation_ternary_false@3:
+    // smart_contracts/proxy/trex_implementation_authority.py:212
+    // return arc4.StaticArray[arc4.Byte, typing.Literal[32]].from_bytes(self.d_irs.value if self.d_irs.value.length == 32 else Bytes(ZERO32))
+    bytec_3 // 0x0000000000000000000000000000000000000000000000000000000000000000
+    b get_irs_implementation_ternary_merge@4
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.get_tir_implementation[routing]() -> void:
+get_tir_implementation:
+    // smart_contracts/proxy/trex_implementation_authority.py:216
+    // return arc4.StaticArray[arc4.Byte, typing.Literal[32]].from_bytes(self.d_tir.value if self.d_tir.value.length == 32 else Bytes(ZERO32))
+    intc_0 // 0
+    bytec 14 // "d_TIR"
+    app_global_get_ex
+    assert // check self.d_tir exists
+    len
+    pushint 32
+    ==
+    bz get_tir_implementation_ternary_false@3
+    intc_0 // 0
+    bytec 14 // "d_TIR"
+    app_global_get_ex
+    assert // check self.d_tir exists
+
+get_tir_implementation_ternary_merge@4:
+    // smart_contracts/proxy/trex_implementation_authority.py:214
+    // @arc4.abimethod(readonly=True)
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+get_tir_implementation_ternary_false@3:
+    // smart_contracts/proxy/trex_implementation_authority.py:216
+    // return arc4.StaticArray[arc4.Byte, typing.Literal[32]].from_bytes(self.d_tir.value if self.d_tir.value.length == 32 else Bytes(ZERO32))
+    bytec_3 // 0x0000000000000000000000000000000000000000000000000000000000000000
+    b get_tir_implementation_ternary_merge@4
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.get_mc_implementation[routing]() -> void:
+get_mc_implementation:
+    // smart_contracts/proxy/trex_implementation_authority.py:220
+    // return arc4.StaticArray[arc4.Byte, typing.Literal[32]].from_bytes(self.d_mc.value if self.d_mc.value.length == 32 else Bytes(ZERO32))
+    intc_0 // 0
+    bytec 15 // "d_MC"
+    app_global_get_ex
+    assert // check self.d_mc exists
+    len
+    pushint 32
+    ==
+    bz get_mc_implementation_ternary_false@3
+    intc_0 // 0
+    bytec 15 // "d_MC"
+    app_global_get_ex
+    assert // check self.d_mc exists
+
+get_mc_implementation_ternary_merge@4:
+    // smart_contracts/proxy/trex_implementation_authority.py:218
+    // @arc4.abimethod(readonly=True)
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+get_mc_implementation_ternary_false@3:
+    // smart_contracts/proxy/trex_implementation_authority.py:220
+    // return arc4.StaticArray[arc4.Byte, typing.Literal[32]].from_bytes(self.d_mc.value if self.d_mc.value.length == 32 else Bytes(ZERO32))
+    bytec_3 // 0x0000000000000000000000000000000000000000000000000000000000000000
+    b get_mc_implementation_ternary_merge@4
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.get_trex_factory[routing]() -> void:
+get_trex_factory:
+    // smart_contracts/proxy/trex_implementation_authority.py:224
+    // return self.trex_factory.value
+    intc_0 // 0
+    bytec 5 // "trex_factory"
+    app_global_get_ex
+    assert // check self.trex_factory exists
+    // smart_contracts/proxy/trex_implementation_authority.py:222
+    // @arc4.abimethod(readonly=True)
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.get_ia_factory[routing]() -> void:
+get_ia_factory:
+    // smart_contracts/proxy/trex_implementation_authority.py:228
+    // return self.ia_factory.value
+    intc_0 // 0
+    bytec 7 // "ia_factory"
+    app_global_get_ex
+    assert // check self.ia_factory exists
+    // smart_contracts/proxy/trex_implementation_authority.py:226
+    // @arc4.abimethod(readonly=True)
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.is_reference_contract[routing]() -> void:
+is_reference_contract:
+    // smart_contracts/proxy/trex_implementation_authority.py:232
+    // return self.reference.value == 1
+    intc_0 // 0
+    bytec 4 // "reference"
+    app_global_get_ex
+    assert // check self.reference exists
+    intc_1 // 1
+    ==
+    // smart_contracts/proxy/trex_implementation_authority.py:230
+    // @arc4.abimethod(readonly=True)
+    pushbytes 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.get_reference_contract[routing]() -> void:
+get_reference_contract:
+    // smart_contracts/proxy/trex_implementation_authority.py:236
+    // return self._reference_of_factory(self.trex_factory.value)
+    intc_0 // 0
+    bytec 5 // "trex_factory"
+    app_global_get_ex
+    assert // check self.trex_factory exists
+    callsub _reference_of_factory
+    // smart_contracts/proxy/trex_implementation_authority.py:234
+    // @arc4.abimethod(readonly=True)
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.get_implementation[routing]() -> void:
+get_implementation:
+    // smart_contracts/proxy/trex_implementation_authority.py:238
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    // smart_contracts/proxy/trex_implementation_authority.py:241
+    // value, exists = op.AppGlobal.get_ex_bytes(Global.current_application_id, b"d_" + kind.native.bytes)
+    global CurrentApplicationID
+    swap
+    extract 2 0
+    pushbytes 0x645f
+    swap
+    concat
+    app_global_get_ex
+    // smart_contracts/proxy/trex_implementation_authority.py:242
+    // return arc4.StaticArray[arc4.Byte, typing.Literal[32]].from_bytes(value if exists and value.length == 32 else Bytes(ZERO32))
+    bz get_implementation_bool_false@4
+    dup
+    len
+    pushint 32
+    ==
+    bz get_implementation_bool_false@4
+    intc_1 // 1
+
+get_implementation_bool_merge@5:
+    // smart_contracts/proxy/trex_implementation_authority.py:242
+    // return arc4.StaticArray[arc4.Byte, typing.Literal[32]].from_bytes(value if exists and value.length == 32 else Bytes(ZERO32))
+    bytec_3 // 0x0000000000000000000000000000000000000000000000000000000000000000
+    cover 2
+    select
+    // smart_contracts/proxy/trex_implementation_authority.py:238
+    // @arc4.abimethod(readonly=True)
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+get_implementation_bool_false@4:
+    intc_0 // 0
+    b get_implementation_bool_merge@5
+
+
+// smart_contracts.common.roles.Ownable.get_owner[routing]() -> void:
+get_owner:
+    // smart_contracts/common/roles.py:36
+    // return arc4.Address(self.owner.value)
+    intc_0 // 0
+    bytec_1 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    // smart_contracts/common/roles.py:34
+    // @arc4.abimethod(readonly=True, name="owner")
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.Ownable.transfer_ownership[routing]() -> void:
+transfer_ownership:
+    // smart_contracts/common/roles.py:38
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/common/roles.py:40
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/common/roles.py:41
+    // assert new_owner.native != Global.zero_address, err.ZERO_ADDRESS
+    dup
+    global ZeroAddress
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/common/roles.py:42
+    // arc4.emit("OwnershipTransferred(address,address)", arc4.Address(self.owner.value), new_owner)
+    intc_0 // 0
+    bytec_1 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    dup
+    len
+    pushint 32
+    ==
+    assert // invalid size
+    dig 1
+    concat
+    bytec 16 // method "OwnershipTransferred(address,address)"
+    swap
+    concat
+    log
+    // smart_contracts/common/roles.py:43
+    // self.owner.value = new_owner.native
+    bytec_1 // "owner"
+    swap
+    app_global_put
+    // smart_contracts/common/roles.py:38
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.Ownable.renounce_ownership[routing]() -> void:
+renounce_ownership:
+    // smart_contracts/common/roles.py:47
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/common/roles.py:48
+    // arc4.emit("OwnershipTransferred(address,address)", arc4.Address(self.owner.value), arc4.Address(Global.zero_address))
+    intc_0 // 0
+    bytec_1 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    dup
+    len
+    pushint 32
+    ==
+    assert // invalid size
+    global ZeroAddress
+    concat
+    bytec 16 // method "OwnershipTransferred(address,address)"
+    swap
+    concat
+    log
+    // smart_contracts/common/roles.py:49
+    // self.owner.value = Global.zero_address
+    bytec_1 // "owner"
+    global ZeroAddress
+    app_global_put
+    // smart_contracts/common/roles.py:45
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority._reference_of_factory(factory: uint64) -> uint64:
+_reference_of_factory:
+    // smart_contracts/proxy/trex_implementation_authority.py:54
+    // def _reference_of_factory(self, factory: UInt64) -> UInt64:
+    proto 1 1
+    // smart_contracts/proxy/trex_implementation_authority.py:55
+    // if factory == 0:
+    frame_dig -1
+    bnz _reference_of_factory_after_if_else@2
+    // smart_contracts/proxy/trex_implementation_authority.py:56
+    // return UInt64(0)
+    intc_0 // 0
+    retsub
+
+_reference_of_factory_after_if_else@2:
+    // smart_contracts/proxy/trex_implementation_authority.py:57
+    // ia, _t = arc4.abi_call(ITREXFactory.get_implementation_authority, app_id=factory, fee=0)
+    itxn_begin
+    frame_dig -1
+    itxn_field ApplicationID
+    bytec 23 // method "get_implementation_authority()uint64"
+    itxn_field ApplicationArgs
+    intc_2 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    extract 4 0
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/proxy/trex_implementation_authority.py:58
+    // return ia.native
+    btoi
+    retsub
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority._is_complete(c: bytes) -> uint64, bytes:
+_is_complete:
+    // smart_contracts/proxy/trex_implementation_authority.py:60
+    // def _is_complete(self, c: TREXContracts) -> bool:
+    proto 1 2
+    // smart_contracts/proxy/trex_implementation_authority.py:62
+    // return (c.token_implementation.bytes != z and c.ctr_implementation.bytes != z and c.ir_implementation.bytes != z
+    frame_dig -1
+    extract 0 32
+    // smart_contracts/proxy/trex_implementation_authority.py:61
+    // z = Bytes(ZERO32)
+    bytec_3 // 0x0000000000000000000000000000000000000000000000000000000000000000
+    // smart_contracts/proxy/trex_implementation_authority.py:62
+    // return (c.token_implementation.bytes != z and c.ctr_implementation.bytes != z and c.ir_implementation.bytes != z
+    !=
+    // smart_contracts/proxy/trex_implementation_authority.py:62-63
+    // return (c.token_implementation.bytes != z and c.ctr_implementation.bytes != z and c.ir_implementation.bytes != z
+    //         and c.irs_implementation.bytes != z and c.tir_implementation.bytes != z and c.mc_implementation.bytes != z)
+    bz _is_complete_bool_false@7
+    // smart_contracts/proxy/trex_implementation_authority.py:62
+    // return (c.token_implementation.bytes != z and c.ctr_implementation.bytes != z and c.ir_implementation.bytes != z
+    frame_dig -1
+    extract 32 32
+    // smart_contracts/proxy/trex_implementation_authority.py:61
+    // z = Bytes(ZERO32)
+    bytec_3 // 0x0000000000000000000000000000000000000000000000000000000000000000
+    // smart_contracts/proxy/trex_implementation_authority.py:62
+    // return (c.token_implementation.bytes != z and c.ctr_implementation.bytes != z and c.ir_implementation.bytes != z
+    !=
+    // smart_contracts/proxy/trex_implementation_authority.py:62-63
+    // return (c.token_implementation.bytes != z and c.ctr_implementation.bytes != z and c.ir_implementation.bytes != z
+    //         and c.irs_implementation.bytes != z and c.tir_implementation.bytes != z and c.mc_implementation.bytes != z)
+    bz _is_complete_bool_false@7
+    // smart_contracts/proxy/trex_implementation_authority.py:62
+    // return (c.token_implementation.bytes != z and c.ctr_implementation.bytes != z and c.ir_implementation.bytes != z
+    frame_dig -1
+    extract 64 32
+    // smart_contracts/proxy/trex_implementation_authority.py:61
+    // z = Bytes(ZERO32)
+    bytec_3 // 0x0000000000000000000000000000000000000000000000000000000000000000
+    // smart_contracts/proxy/trex_implementation_authority.py:62
+    // return (c.token_implementation.bytes != z and c.ctr_implementation.bytes != z and c.ir_implementation.bytes != z
+    !=
+    // smart_contracts/proxy/trex_implementation_authority.py:62-63
+    // return (c.token_implementation.bytes != z and c.ctr_implementation.bytes != z and c.ir_implementation.bytes != z
+    //         and c.irs_implementation.bytes != z and c.tir_implementation.bytes != z and c.mc_implementation.bytes != z)
+    bz _is_complete_bool_false@7
+    // smart_contracts/proxy/trex_implementation_authority.py:63
+    // and c.irs_implementation.bytes != z and c.tir_implementation.bytes != z and c.mc_implementation.bytes != z)
+    frame_dig -1
+    extract 96 32
+    // smart_contracts/proxy/trex_implementation_authority.py:61
+    // z = Bytes(ZERO32)
+    bytec_3 // 0x0000000000000000000000000000000000000000000000000000000000000000
+    // smart_contracts/proxy/trex_implementation_authority.py:63
+    // and c.irs_implementation.bytes != z and c.tir_implementation.bytes != z and c.mc_implementation.bytes != z)
+    !=
+    // smart_contracts/proxy/trex_implementation_authority.py:62-63
+    // return (c.token_implementation.bytes != z and c.ctr_implementation.bytes != z and c.ir_implementation.bytes != z
+    //         and c.irs_implementation.bytes != z and c.tir_implementation.bytes != z and c.mc_implementation.bytes != z)
+    bz _is_complete_bool_false@7
+    // smart_contracts/proxy/trex_implementation_authority.py:63
+    // and c.irs_implementation.bytes != z and c.tir_implementation.bytes != z and c.mc_implementation.bytes != z)
+    frame_dig -1
+    extract 128 32
+    // smart_contracts/proxy/trex_implementation_authority.py:61
+    // z = Bytes(ZERO32)
+    bytec_3 // 0x0000000000000000000000000000000000000000000000000000000000000000
+    // smart_contracts/proxy/trex_implementation_authority.py:63
+    // and c.irs_implementation.bytes != z and c.tir_implementation.bytes != z and c.mc_implementation.bytes != z)
+    !=
+    // smart_contracts/proxy/trex_implementation_authority.py:62-63
+    // return (c.token_implementation.bytes != z and c.ctr_implementation.bytes != z and c.ir_implementation.bytes != z
+    //         and c.irs_implementation.bytes != z and c.tir_implementation.bytes != z and c.mc_implementation.bytes != z)
+    bz _is_complete_bool_false@7
+    // smart_contracts/proxy/trex_implementation_authority.py:63
+    // and c.irs_implementation.bytes != z and c.tir_implementation.bytes != z and c.mc_implementation.bytes != z)
+    frame_dig -1
+    extract 160 32
+    // smart_contracts/proxy/trex_implementation_authority.py:61
+    // z = Bytes(ZERO32)
+    bytec_3 // 0x0000000000000000000000000000000000000000000000000000000000000000
+    // smart_contracts/proxy/trex_implementation_authority.py:63
+    // and c.irs_implementation.bytes != z and c.tir_implementation.bytes != z and c.mc_implementation.bytes != z)
+    !=
+    // smart_contracts/proxy/trex_implementation_authority.py:62-63
+    // return (c.token_implementation.bytes != z and c.ctr_implementation.bytes != z and c.ir_implementation.bytes != z
+    //         and c.irs_implementation.bytes != z and c.tir_implementation.bytes != z and c.mc_implementation.bytes != z)
+    bz _is_complete_bool_false@7
+    intc_1 // 1
+
+_is_complete_bool_merge@8:
+    // smart_contracts/proxy/trex_implementation_authority.py:62-63
+    // return (c.token_implementation.bytes != z and c.ctr_implementation.bytes != z and c.ir_implementation.bytes != z
+    //         and c.irs_implementation.bytes != z and c.tir_implementation.bytes != z and c.mc_implementation.bytes != z)
+    frame_dig -1
+    retsub
+
+_is_complete_bool_false@7:
+    intc_0 // 0
+    b _is_complete_bool_merge@8
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority._use(version: bytes) -> bytes:
+_use:
+    // smart_contracts/proxy/trex_implementation_authority.py:65
+    // def _use(self, version: Version) -> None:
+    proto 1 1
+    // smart_contracts/proxy/trex_implementation_authority.py:66
+    // c = self.contracts[_vkey(version)].copy()
+    bytec 6 // 0x76
+    frame_dig -1
+    concat
+    box_get
+    assert // check self.contracts entry exists
+    // smart_contracts/proxy/trex_implementation_authority.py:67
+    // self.current_version.value = version.bytes
+    bytec 8 // "version"
+    frame_dig -1
+    app_global_put
+    // smart_contracts/proxy/trex_implementation_authority.py:68
+    // self.d_token.value = c.token_implementation.bytes
+    dup
+    extract 0 32
+    bytec 10 // "d_TOKEN"
+    swap
+    app_global_put
+    // smart_contracts/proxy/trex_implementation_authority.py:69
+    // self.d_ir.value = c.ir_implementation.bytes
+    dup
+    extract 64 32
+    bytec 11 // "d_IR"
+    swap
+    app_global_put
+    // smart_contracts/proxy/trex_implementation_authority.py:70
+    // self.d_irs.value = c.irs_implementation.bytes
+    dup
+    extract 96 32
+    bytec 12 // "d_IRS"
+    swap
+    app_global_put
+    // smart_contracts/proxy/trex_implementation_authority.py:71
+    // self.d_ctr.value = c.ctr_implementation.bytes
+    dup
+    extract 32 32
+    bytec 13 // "d_CTR"
+    swap
+    app_global_put
+    // smart_contracts/proxy/trex_implementation_authority.py:72
+    // self.d_tir.value = c.tir_implementation.bytes
+    dup
+    extract 128 32
+    bytec 14 // "d_TIR"
+    swap
+    app_global_put
+    // smart_contracts/proxy/trex_implementation_authority.py:73
+    // self.d_mc.value = c.mc_implementation.bytes
+    extract 160 32
+    bytec 15 // "d_MC"
+    swap
+    app_global_put
+    // smart_contracts/proxy/trex_implementation_authority.py:74
+    // arc4.emit("VersionUpdated((uint8,uint8,uint8))", version)
+    pushbytes 0xe8353ec5 // method "VersionUpdated((uint8,uint8,uint8))"
+    frame_dig -1
+    concat
+    log
+    frame_dig -1
+    retsub
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.add_trex_version(version: bytes, trex: bytes) -> bytes, bytes:
+smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.add_trex_version:
+    // smart_contracts/proxy/trex_implementation_authority.py:102-103
+    // @arc4.abimethod
+    // def add_trex_version(self, version: Version, trex: TREXContracts) -> None:
+    proto 2 2
+    // smart_contracts/proxy/trex_implementation_authority.py:104
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/proxy/trex_implementation_authority.py:105
+    // assert self.reference.value == 1, err.ONLY_REFERENCE_ADDS
+    intc_0 // 0
+    bytec 4 // "reference"
+    app_global_get_ex
+    assert // check self.reference exists
+    intc_1 // 1
+    ==
+    assert // ONLY reference contract can add versions
+    // smart_contracts/proxy/trex_implementation_authority.py:106
+    // assert _vkey(version) not in self.contracts, err.VERSION_EXISTS
+    bytec 6 // 0x76
+    frame_dig -2
+    concat
+    dup
+    box_len
+    bury 1
+    !
+    assert // version already exists
+    // smart_contracts/proxy/trex_implementation_authority.py:107
+    // assert self._is_complete(trex), err.ZERO_ADDRESS
+    frame_dig -1
+    callsub _is_complete
+    frame_bury -1
+    assert // invalid argument - zero address
+    // smart_contracts/proxy/trex_implementation_authority.py:108
+    // self.contracts[_vkey(version)] = trex.copy()
+    frame_dig -1
+    box_put
+    // smart_contracts/proxy/trex_implementation_authority.py:109
+    // arc4.emit("TREXVersionAdded((uint8,uint8,uint8),(byte[32],byte[32],byte[32],byte[32],byte[32],byte[32]))", version, trex)
+    frame_dig -2
+    frame_dig -1
+    concat
+    pushbytes 0x37c9192a // method "TREXVersionAdded((uint8,uint8,uint8),(byte[32],byte[32],byte[32],byte[32],byte[32],byte[32]))"
+    swap
+    concat
+    log
+    frame_dig -2
+    frame_dig -1
+    retsub
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.use_trex_version(version: bytes) -> bytes:
+smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.use_trex_version:
+    // smart_contracts/proxy/trex_implementation_authority.py:116-117
+    // @arc4.abimethod
+    // def use_trex_version(self, version: Version) -> None:
+    proto 1 1
+    // smart_contracts/proxy/trex_implementation_authority.py:118
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/proxy/trex_implementation_authority.py:119
+    // assert version.bytes != self.current_version.value, err.VERSION_IN_USE
+    intc_0 // 0
+    bytec 8 // "version"
+    app_global_get_ex
+    assert // check self.current_version exists
+    frame_dig -1
+    !=
+    assert // version already in use
+    // smart_contracts/proxy/trex_implementation_authority.py:120
+    // assert _vkey(version) in self.contracts, err.VERSION_UNKNOWN
+    bytec 6 // 0x76
+    frame_dig -1
+    concat
+    box_len
+    bury 1
+    assert // invalid version
+    // smart_contracts/proxy/trex_implementation_authority.py:121
+    // self._use(version)
+    frame_dig -1
+    callsub _use
+    dup
+    frame_bury -1
+    retsub
+
+
+// smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.get_current_version() -> bytes:
+smart_contracts.proxy.trex_implementation_authority.TREXImplementationAuthority.get_current_version:
+    // smart_contracts/proxy/trex_implementation_authority.py:190
+    // v = self.current_version.value
+    intc_0 // 0
+    bytec 8 // "version"
+    app_global_get_ex
+    assert // check self.current_version exists
+    // smart_contracts/proxy/trex_implementation_authority.py:191
+    // return Version.from_bytes(v if v.length == 3 else Bytes(b"\x00\x00\x00"))
+    dup
+    len
+    pushint 3
+    ==
+    pushbytes 0x000000
+    cover 2
+    select
+    retsub
+
+
+// smart_contracts.common.roles.Ownable.only_owner() -> void:
+only_owner:
+    // smart_contracts/common/roles.py:28
+    // assert Txn.sender == self.owner.value, err.NOT_OWNER
+    txn Sender
+    intc_0 // 0
+    bytec_1 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    ==
+    assert // Ownable: caller is not the owner
+    retsub

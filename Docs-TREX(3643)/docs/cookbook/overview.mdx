@@ -1,0 +1,106 @@
+---
+title: Cookbook overview
+sidebar_label: Overview
+sidebar_position: 1
+custom_edit_url: null
+---
+
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+
+# Cookbook
+
+Each recipe is one task with a tab per chain. The tabs remember your choice across pages. The code comes from each
+project's own demo scripts and tests, which run against a local network:
+
+| Chain | Code in the tabs | Runs as |
+|---|---|---|
+| Solidity · EVM | TypeScript, `Solidity-TREX(3643)/integration` (ethers v6) | `npm run demo` against `npm run node` |
+| Move · Aptos | TypeScript, `Move-TREX(3643)/integration` (@aptos-labs/ts-sdk) | `npm run demo` against an Aptos localnet |
+| Cairo · Starknet | TypeScript, `Cairo-TREX(3643)/integration` (starknet.js v10) | `npm run demo` against starknet-devnet |
+| Python · Algorand | Python, `Python-TREX(3643)/scripts/trex.py` (also available in TypeScript: `integration/`) | `python3 scripts/demo_local.py` against a local algod |
+
+## Before you start
+
+1. Start the chain's local network and deploy the infrastructure and a suite. See [Deploy a suite](./deploy-a-suite.mdx)
+   or the project's local-network guide.
+2. Set up the client as below. The recipes assume these variables.
+
+<Tabs groupId="chain" queryString>
+<TabItem value="solidity" label="Solidity">
+
+```ts
+// Solidity-TREX(3643)/integration/src: run with `npx tsx` after `npm run deploy:node` in the parent folder
+import { assertLocalChain, loadDeployment, localSigner, provider } from "./config.js";
+import { TrexClient } from "./trex-client.js";
+
+await assertLocalChain();                       // refuses anything but the local Hardhat node (31337)
+const record = loadDeployment();                // deployments/localhost.json written by the deploy script
+const [agent, kycProvider, alice] = (["agent", "kycProvider", "alice"] as const).map(localSigner);
+
+const view = new TrexClient(record.contracts, provider);   // read-only
+const asAgent = view.as(agent);                             // same client, sending as the agent
+```
+
+</TabItem>
+<TabItem value="move" label="Move">
+
+```ts
+// Move-TREX(3643)/integration/src
+import { aptos, assertLocalChain, loadDeployment, profileAccount } from "./config.js";
+import { AptosTrexClient, KYC_TOPIC } from "./trex-client.js";
+
+await assertLocalChain();
+const record = loadDeployment();                // ../deployments/local.json (or DEPLOYMENT_FILE) written by scripts/deploy.py
+const trex = new AptosTrexClient(aptos, record);
+const agent = profileAccount("agent");          // accounts come from Aptos CLI profiles
+const kyc = profileAccount("kyc");
+```
+
+</TabItem>
+<TabItem value="cairo" label="Cairo">
+
+```ts
+// Cairo-TREX(3643)/integration/src
+import { devnetAccounts, loadDeployment, provider } from "./config.js";
+import { StarknetTrexClient } from "./trex-client.js";
+
+const { record, suite } = loadDeployment();     // deployments/devnet.json written by scripts/deploy.py
+const trex = new StarknetTrexClient(provider, suite, record.contracts.idFactory);
+const [agent, alice, , investor, stranger] = await devnetAccounts();   // throws unless the node is starknet-devnet
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+# Python-TREX(3643)/scripts: same toolkit as the tests and scripts/demo_local.py
+import json
+from pathlib import Path
+from trex import KYC, Chain, TxError, addr_int, claim_details, token_details
+import eth_ref
+
+state = json.loads(Path("deployments/localnet.json").read_text())   # written by scripts/deploy.py
+A = state["apps"]
+c = Chain()                                     # AlgoKit LocalNet defaults: algod on :4001, kmd on :4002
+deployer = c.dispenser
+agent, kyc, alice, bob = (c.account(a) for a in (20, 20, 10, 10))   # funded test accounts
+
+# every call simulates first, places the resource references, pays exact fees, then sends:
+#   c.call(app_client, "method", [args], signer)   ·   c.view(app_client, "method", [args])
+```
+
+</TabItem>
+</Tabs>
+
+## Recipes
+
+| Recipe | You will |
+|---|---|
+| [Onboard an investor](./onboard-an-investor.mdx) | create an identity, store a signed KYC claim, register the wallet |
+| [Issue and transfer](./issue-and-transfer.mdx) | unpause, mint, check a transfer before sending it, transfer |
+| [Freeze and forced transfer](./freeze-and-forced-transfer.mdx) | freeze a wallet or an amount, pause, force a transfer |
+| [Recover a wallet](./recover-a-wallet.mdx) | move an investor's tokens from a lost wallet to a new one |
+| [Add a compliance module](./compliance-modules.mdx) | attach and configure the max-holders module |
+| [Deploy a suite](./deploy-a-suite.mdx) | deploy infrastructure and a token suite on a local network |
+| [Upgrade a suite](./upgrade-a-suite.mdx) | publish a new version and move contracts to it |

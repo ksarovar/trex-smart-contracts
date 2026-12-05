@@ -1,0 +1,1029 @@
+#pragma version 11
+#pragma typetrack false
+
+// algopy.arc4.ARC4Contract.approval_program() -> uint64:
+main:
+    intcblock 0 1 32 8
+    bytecblock "owner" "token" 0x151f7c75 "max" 0x6962 0x00 0x9a223efb 0x7461
+    txn ApplicationID
+    bnz main_after_if_else@2
+    // smart_contracts/common/roles.py:18
+    // self.owner = GlobalState(Account(), key="owner")
+    bytec_0 // "owner"
+    global ZeroAddress
+    app_global_put
+    // smart_contracts/compliance/legacy/basic_compliance.py:15
+    // self.token_bound_app = GlobalState(UInt64(0), key="token")
+    bytec_1 // "token"
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/compliance/legacy/max_balance.py:11
+    // self.max = GlobalState(UInt64(0), key="max")
+    bytec_3 // "max"
+    intc_0 // 0
+    app_global_put
+
+main_after_if_else@2:
+    // smart_contracts/compliance/legacy/max_balance.py:8
+    // class MaxBalanceCompliance(BasicCompliance):
+    txn NumAppArgs
+    bz main_pad@29
+    txn OnCompletion
+    !
+    assert
+    txn ApplicationID
+    bz main_create_NoOp@25
+    pushbytess 0x554b6355 0xa2619923 0xe08d93cf 0x72791f4e 0x93ff540a 0x33663d1c 0x172b7906 0x6579a9ac 0xad7e92e9 0x2ba10056 0x2dac96ef 0xc046d887 0x61903c4b 0xf0613c2f 0x40e236c7 0xb1bbb0a8 0x85264d7e 0xf25cb2ee // method "set_max_balance(uint64)void", method "max_balance()uint64", method "id_balance(uint64)uint64", method "transferred(address,address,uint64)void", method "created(address,uint64)void", method "destroyed(address,uint64)void", method "can_transfer(address,address,uint64)bool", method "compliance_check_on_max_balance(address,address,uint64)bool", method "add_token_agent(address)void", method "remove_token_agent(address)void", method "is_token_agent(address)bool", method "is_token_bound(uint64)bool", method "token_bound()uint64", method "bind_token(uint64)void", method "unbind_token(uint64)void", method "owner()address", method "transfer_ownership(address)void", method "renounce_ownership()void"
+    txna ApplicationArgs 0
+    match set_max_balance max_balance id_balance transferred created destroyed can_transfer compliance_check_on_max_balance add_token_agent remove_token_agent is_token_agent is_token_bound token_bound bind_token unbind_token get_owner transfer_ownership renounce_ownership
+    err
+
+main_create_NoOp@25:
+    // smart_contracts/compliance/legacy/max_balance.py:8
+    // class MaxBalanceCompliance(BasicCompliance):
+    pushbytes 0xcc694eaa // method "create(address)void"
+    txna ApplicationArgs 0
+    match create
+    err
+
+main_pad@29:
+    // smart_contracts/common/roles.py:30
+    // @arc4.baremethod(allow_actions=["NoOp"])
+    txn OnCompletion
+    !
+    txn ApplicationID
+    &&
+    return
+
+
+// smart_contracts.compliance.legacy.max_balance.MaxBalanceCompliance.create[routing]() -> void:
+create:
+    // smart_contracts/compliance/legacy/max_balance.py:17
+    // @arc4.abimethod(create="require")
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/common/roles.py:22
+    // assert owner != Global.zero_address, err.ZERO_ADDRESS
+    dup
+    global ZeroAddress
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/common/roles.py:23
+    // self.owner.value = owner
+    bytec_0 // "owner"
+    dig 1
+    app_global_put
+    // smart_contracts/common/roles.py:24
+    // arc4.emit("OwnershipTransferred(address,address)", arc4.Address(Global.zero_address), arc4.Address(owner))
+    global ZeroAddress
+    swap
+    concat
+    bytec 6 // method "OwnershipTransferred(address,address)"
+    swap
+    concat
+    log
+    // smart_contracts/compliance/legacy/max_balance.py:17
+    // @arc4.abimethod(create="require")
+    intc_1 // 1
+    return
+
+
+// smart_contracts.compliance.legacy.max_balance.MaxBalanceCompliance.set_max_balance[routing]() -> void:
+set_max_balance:
+    // smart_contracts/compliance/legacy/max_balance.py:21
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/compliance/legacy/max_balance.py:23
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/compliance/legacy/max_balance.py:24
+    // self.max.value = max.native
+    dup
+    btoi
+    bytec_3 // "max"
+    swap
+    app_global_put
+    // smart_contracts/compliance/legacy/max_balance.py:25
+    // arc4.emit("MaxBalanceSet(uint64)", max)
+    pushbytes 0x4ad1fff5 // method "MaxBalanceSet(uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/compliance/legacy/max_balance.py:21
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.compliance.legacy.max_balance.MaxBalanceCompliance.max_balance[routing]() -> void:
+max_balance:
+    // smart_contracts/compliance/legacy/max_balance.py:29
+    // return self.max.value
+    intc_0 // 0
+    bytec_3 // "max"
+    app_global_get_ex
+    assert // check self.max exists
+    // smart_contracts/compliance/legacy/max_balance.py:27
+    // @arc4.abimethod(readonly=True)
+    itob
+    bytec_2 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.compliance.legacy.max_balance.MaxBalanceCompliance.id_balance[routing]() -> void:
+id_balance:
+    // smart_contracts/compliance/legacy/max_balance.py:31
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/compliance/legacy/max_balance.py:33
+    // return self.id_balances.get(identity.native, default=UInt64(0))
+    btoi
+    itob
+    bytec 4 // 0x6962
+    swap
+    concat
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    // smart_contracts/compliance/legacy/max_balance.py:31
+    // @arc4.abimethod(readonly=True)
+    itob
+    bytec_2 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.compliance.legacy.max_balance.MaxBalanceCompliance.transferred[routing]() -> void:
+transferred:
+    // smart_contracts/compliance/legacy/max_balance.py:35
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 3
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/compliance/legacy/max_balance.py:37
+    // self.only_token()
+    callsub only_token
+    // smart_contracts/compliance/legacy/max_balance.py:38
+    // id_from = self.identity_of(from_.native)
+    uncover 2
+    callsub identity_of
+    // smart_contracts/compliance/legacy/max_balance.py:39
+    // id_to = self.identity_of(to.native)
+    uncover 2
+    callsub identity_of
+    // smart_contracts/compliance/legacy/max_balance.py:40
+    // self.id_balances[id_to] = self.id_balances.get(id_to, default=UInt64(0)) + amount.native
+    itob
+    bytec 4 // 0x6962
+    swap
+    concat
+    dup
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    uncover 3
+    btoi
+    swap
+    dig 1
+    +
+    itob
+    dig 2
+    swap
+    box_put
+    // smart_contracts/compliance/legacy/max_balance.py:41
+    // self.id_balances[id_from] = self.id_balances.get(id_from, default=UInt64(0)) - amount.native
+    uncover 2
+    itob
+    bytec 4 // 0x6962
+    swap
+    concat
+    dup
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    uncover 2
+    -
+    itob
+    box_put
+    // smart_contracts/compliance/legacy/max_balance.py:42
+    // assert self.id_balances[id_to] <= self.max.value, err.POST_TRANSFER_TOO_HIGH
+    box_get
+    pop
+    btoi
+    intc_0 // 0
+    bytec_3 // "max"
+    app_global_get_ex
+    assert // check self.max exists
+    <=
+    assert // Compliance not followed : post-transfer balance too high
+    // smart_contracts/compliance/legacy/max_balance.py:35
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.compliance.legacy.max_balance.MaxBalanceCompliance.created[routing]() -> void:
+created:
+    // smart_contracts/compliance/legacy/max_balance.py:44
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/compliance/legacy/max_balance.py:46
+    // self.only_token()
+    callsub only_token
+    // smart_contracts/compliance/legacy/max_balance.py:47
+    // id_to = self.identity_of(to.native)
+    swap
+    callsub identity_of
+    // smart_contracts/compliance/legacy/max_balance.py:48
+    // self.id_balances[id_to] = self.id_balances.get(id_to, default=UInt64(0)) + amount.native
+    itob
+    bytec 4 // 0x6962
+    swap
+    concat
+    dup
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    uncover 2
+    btoi
+    +
+    dup
+    itob
+    uncover 2
+    swap
+    box_put
+    // smart_contracts/compliance/legacy/max_balance.py:49
+    // assert self.id_balances[id_to] <= self.max.value, err.POST_MINT_TOO_HIGH
+    intc_0 // 0
+    bytec_3 // "max"
+    app_global_get_ex
+    assert // check self.max exists
+    <=
+    assert // Compliance not followed : post-minting balance too high
+    // smart_contracts/compliance/legacy/max_balance.py:44
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.compliance.legacy.max_balance.MaxBalanceCompliance.destroyed[routing]() -> void:
+destroyed:
+    // smart_contracts/compliance/legacy/max_balance.py:51
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/compliance/legacy/max_balance.py:53
+    // self.only_token()
+    callsub only_token
+    // smart_contracts/compliance/legacy/max_balance.py:54
+    // id_from = self.identity_of(from_.native)
+    swap
+    callsub identity_of
+    // smart_contracts/compliance/legacy/max_balance.py:55
+    // self.id_balances[id_from] = self.id_balances.get(id_from, default=UInt64(0)) - amount.native
+    itob
+    bytec 4 // 0x6962
+    swap
+    concat
+    dup
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    uncover 2
+    btoi
+    -
+    itob
+    box_put
+    // smart_contracts/compliance/legacy/max_balance.py:51
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.compliance.legacy.max_balance.MaxBalanceCompliance.can_transfer[routing]() -> void:
+can_transfer:
+    // smart_contracts/compliance/legacy/max_balance.py:57
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 3
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/compliance/legacy/max_balance.py:59
+    // return self.compliance_check_on_max_balance(from_, to, amount)
+    callsub smart_contracts.compliance.legacy.max_balance.MaxBalanceCompliance.compliance_check_on_max_balance
+    // smart_contracts/compliance/legacy/max_balance.py:57
+    // @arc4.abimethod(readonly=True)
+    bytec 5 // 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_2 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.compliance.legacy.max_balance.MaxBalanceCompliance.compliance_check_on_max_balance[routing]() -> void:
+compliance_check_on_max_balance:
+    // smart_contracts/compliance/legacy/max_balance.py:61
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 3
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    callsub smart_contracts.compliance.legacy.max_balance.MaxBalanceCompliance.compliance_check_on_max_balance
+    bytec 5 // 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_2 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.compliance.legacy.basic_compliance.BasicCompliance.add_token_agent[routing]() -> void:
+add_token_agent:
+    // smart_contracts/compliance/legacy/basic_compliance.py:71
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/compliance/legacy/basic_compliance.py:73
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/compliance/legacy/basic_compliance.py:74
+    // assert not self.token_agents.get(agent_address.native, default=False), err.AGENT_REGISTERED
+    bytec 7 // 0x7461
+    dig 1
+    concat
+    dup
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    !
+    assert // This Agent is already registered
+    // smart_contracts/compliance/legacy/basic_compliance.py:75
+    // self.token_agents[agent_address.native] = True
+    intc_1 // 1
+    itob
+    box_put
+    // smart_contracts/compliance/legacy/basic_compliance.py:76
+    // arc4.emit("TokenAgentAdded(address)", agent_address)
+    pushbytes 0x802d4f42 // method "TokenAgentAdded(address)"
+    swap
+    concat
+    log
+    // smart_contracts/compliance/legacy/basic_compliance.py:71
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.compliance.legacy.basic_compliance.BasicCompliance.remove_token_agent[routing]() -> void:
+remove_token_agent:
+    // smart_contracts/compliance/legacy/basic_compliance.py:78
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/compliance/legacy/basic_compliance.py:80
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/compliance/legacy/basic_compliance.py:81
+    // assert self.token_agents.get(agent_address.native, default=False), err.AGENT_NOT_REGISTERED
+    bytec 7 // 0x7461
+    dig 1
+    concat
+    dup
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    assert // This Agent is not registered yet
+    // smart_contracts/compliance/legacy/basic_compliance.py:82
+    // del self.token_agents[agent_address.native]
+    box_del
+    pop
+    // smart_contracts/compliance/legacy/basic_compliance.py:83
+    // arc4.emit("TokenAgentRemoved(address)", agent_address)
+    pushbytes 0xd5b739b6 // method "TokenAgentRemoved(address)"
+    swap
+    concat
+    log
+    // smart_contracts/compliance/legacy/basic_compliance.py:78
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.compliance.legacy.basic_compliance.BasicCompliance.is_token_agent[routing]() -> void:
+is_token_agent:
+    // smart_contracts/compliance/legacy/basic_compliance.py:85
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/compliance/legacy/basic_compliance.py:87
+    // return self.token_agents.get(agent_address.native, default=False)
+    bytec 7 // 0x7461
+    swap
+    concat
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    // smart_contracts/compliance/legacy/basic_compliance.py:85
+    // @arc4.abimethod(readonly=True)
+    bytec 5 // 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_2 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.compliance.legacy.basic_compliance.BasicCompliance.is_token_bound[routing]() -> void:
+is_token_bound:
+    // smart_contracts/compliance/legacy/basic_compliance.py:89
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/compliance/legacy/basic_compliance.py:91
+    // return token.native != 0 and token.native == self.token_bound_app.value
+    btoi
+    dup
+    bz is_token_bound_bool_false@4
+    intc_0 // 0
+    bytec_1 // "token"
+    app_global_get_ex
+    assert // check self.token_bound_app exists
+    dig 1
+    ==
+    bz is_token_bound_bool_false@4
+    intc_1 // 1
+
+is_token_bound_bool_merge@5:
+    // smart_contracts/compliance/legacy/basic_compliance.py:89
+    // @arc4.abimethod(readonly=True)
+    bytec 5 // 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_2 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+is_token_bound_bool_false@4:
+    intc_0 // 0
+    b is_token_bound_bool_merge@5
+
+
+// smart_contracts.compliance.legacy.basic_compliance.BasicCompliance.token_bound[routing]() -> void:
+token_bound:
+    // smart_contracts/compliance/legacy/basic_compliance.py:95
+    // return self.token_bound_app.value
+    intc_0 // 0
+    bytec_1 // "token"
+    app_global_get_ex
+    assert // check self.token_bound_app exists
+    // smart_contracts/compliance/legacy/basic_compliance.py:93
+    // @arc4.abimethod(readonly=True)
+    itob
+    bytec_2 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.compliance.legacy.basic_compliance.BasicCompliance.bind_token[routing]() -> void:
+bind_token:
+    pushbytes ""
+    // smart_contracts/compliance/legacy/basic_compliance.py:97
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/compliance/legacy/basic_compliance.py:99
+    // is_token = token.native != 0 and Global.caller_application_id == token.native
+    btoi
+    dup
+    bz bind_token_bool_false@4
+    global CallerApplicationID
+    dig 1
+    ==
+    bz bind_token_bool_false@4
+    intc_1 // 1
+    bury 3
+
+bind_token_bool_merge@5:
+    // smart_contracts/compliance/legacy/basic_compliance.py:100
+    // assert Txn.sender == self.owner.value or (self.token_bound_app.value == 0 and is_token), err.ONLY_OWNER_OR_TOKEN
+    txn Sender
+    intc_0 // 0
+    bytec_0 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    ==
+    bnz bind_token_bool_true@8
+    intc_0 // 0
+    bytec_1 // "token"
+    app_global_get_ex
+    assert // check self.token_bound_app exists
+    bnz bind_token_bool_false@9
+    dig 2
+    bz bind_token_bool_false@9
+
+bind_token_bool_true@8:
+    intc_1 // 1
+
+bind_token_bool_merge@10:
+    // smart_contracts/compliance/legacy/basic_compliance.py:100
+    // assert Txn.sender == self.owner.value or (self.token_bound_app.value == 0 and is_token), err.ONLY_OWNER_OR_TOKEN
+    assert // only owner or token can call
+    // smart_contracts/compliance/legacy/basic_compliance.py:101
+    // assert token.native != 0, err.ZERO_ADDRESS
+    dup
+    assert // invalid argument - zero address
+    // smart_contracts/compliance/legacy/basic_compliance.py:102
+    // self.token_bound_app.value = token.native
+    bytec_1 // "token"
+    swap
+    app_global_put
+    // smart_contracts/compliance/legacy/basic_compliance.py:103
+    // arc4.emit("TokenBound(uint64)", token)
+    pushbytes 0x635fb4cd // method "TokenBound(uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/compliance/legacy/basic_compliance.py:97
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+bind_token_bool_false@9:
+    intc_0 // 0
+    b bind_token_bool_merge@10
+
+bind_token_bool_false@4:
+    intc_0 // 0
+    bury 3
+    b bind_token_bool_merge@5
+
+
+// smart_contracts.compliance.legacy.basic_compliance.BasicCompliance.unbind_token[routing]() -> void:
+unbind_token:
+    // smart_contracts/compliance/legacy/basic_compliance.py:105
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/compliance/legacy/basic_compliance.py:107
+    // is_token = token.native != 0 and Global.caller_application_id == token.native
+    btoi
+    dup
+    bz unbind_token_bool_false@4
+    global CallerApplicationID
+    dig 1
+    ==
+    bz unbind_token_bool_false@4
+    intc_1 // 1
+
+unbind_token_bool_merge@5:
+    // smart_contracts/compliance/legacy/basic_compliance.py:108
+    // assert Txn.sender == self.owner.value or is_token, err.ONLY_OWNER_OR_TOKEN
+    txn Sender
+    intc_0 // 0
+    bytec_0 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    ==
+    ||
+    assert // only owner or token can call
+    // smart_contracts/compliance/legacy/basic_compliance.py:109
+    // assert token.native == self.token_bound_app.value, err.TOKEN_NOT_BOUND
+    intc_0 // 0
+    bytec_1 // "token"
+    app_global_get_ex
+    assert // check self.token_bound_app exists
+    ==
+    assert // This token is not bound
+    // smart_contracts/compliance/legacy/basic_compliance.py:110
+    // self.token_bound_app.value = UInt64(0)
+    bytec_1 // "token"
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/compliance/legacy/basic_compliance.py:111
+    // arc4.emit("TokenUnbound(uint64)", token)
+    pushbytes 0x5cb3003c // method "TokenUnbound(uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/compliance/legacy/basic_compliance.py:105
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+unbind_token_bool_false@4:
+    intc_0 // 0
+    b unbind_token_bool_merge@5
+
+
+// smart_contracts.common.roles.Ownable.get_owner[routing]() -> void:
+get_owner:
+    // smart_contracts/common/roles.py:36
+    // return arc4.Address(self.owner.value)
+    intc_0 // 0
+    bytec_0 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    // smart_contracts/common/roles.py:34
+    // @arc4.abimethod(readonly=True, name="owner")
+    bytec_2 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.Ownable.transfer_ownership[routing]() -> void:
+transfer_ownership:
+    // smart_contracts/common/roles.py:38
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/common/roles.py:40
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/common/roles.py:41
+    // assert new_owner.native != Global.zero_address, err.ZERO_ADDRESS
+    dup
+    global ZeroAddress
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/common/roles.py:42
+    // arc4.emit("OwnershipTransferred(address,address)", arc4.Address(self.owner.value), new_owner)
+    intc_0 // 0
+    bytec_0 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid size
+    dig 1
+    concat
+    bytec 6 // method "OwnershipTransferred(address,address)"
+    swap
+    concat
+    log
+    // smart_contracts/common/roles.py:43
+    // self.owner.value = new_owner.native
+    bytec_0 // "owner"
+    swap
+    app_global_put
+    // smart_contracts/common/roles.py:38
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.Ownable.renounce_ownership[routing]() -> void:
+renounce_ownership:
+    // smart_contracts/common/roles.py:47
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/common/roles.py:48
+    // arc4.emit("OwnershipTransferred(address,address)", arc4.Address(self.owner.value), arc4.Address(Global.zero_address))
+    intc_0 // 0
+    bytec_0 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid size
+    global ZeroAddress
+    concat
+    bytec 6 // method "OwnershipTransferred(address,address)"
+    swap
+    concat
+    log
+    // smart_contracts/common/roles.py:49
+    // self.owner.value = Global.zero_address
+    bytec_0 // "owner"
+    global ZeroAddress
+    app_global_put
+    // smart_contracts/common/roles.py:45
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.compliance.legacy.max_balance.MaxBalanceCompliance.compliance_check_on_max_balance(from_: bytes, to: bytes, amount: bytes) -> uint64:
+smart_contracts.compliance.legacy.max_balance.MaxBalanceCompliance.compliance_check_on_max_balance:
+    // smart_contracts/compliance/legacy/max_balance.py:61-62
+    // @arc4.abimethod(readonly=True)
+    // def compliance_check_on_max_balance(self, from_: arc4.Address, to: arc4.Address, amount: arc4.UInt64) -> bool:
+    proto 3 1
+    // smart_contracts/compliance/legacy/max_balance.py:63
+    // if amount.native > self.max.value:
+    frame_dig -1
+    btoi
+    dup
+    intc_0 // 0
+    bytec_3 // "max"
+    app_global_get_ex
+    assert // check self.max exists
+    >
+    bz smart_contracts.compliance.legacy.max_balance.MaxBalanceCompliance.compliance_check_on_max_balance_after_if_else@2
+    // smart_contracts/compliance/legacy/max_balance.py:64
+    // return False
+    intc_0 // 0
+    swap
+    retsub
+
+smart_contracts.compliance.legacy.max_balance.MaxBalanceCompliance.compliance_check_on_max_balance_after_if_else@2:
+    // smart_contracts/compliance/legacy/max_balance.py:65
+    // return self.id_balances.get(self.identity_of(to.native), default=UInt64(0)) + amount.native <= self.max.value
+    frame_dig -2
+    callsub identity_of
+    itob
+    bytec 4 // 0x6962
+    swap
+    concat
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    +
+    intc_0 // 0
+    bytec_3 // "max"
+    app_global_get_ex
+    assert // check self.max exists
+    <=
+    retsub
+
+
+// smart_contracts.compliance.legacy.basic_compliance.BasicCompliance.only_token() -> void:
+only_token:
+    // smart_contracts/compliance/legacy/basic_compliance.py:26
+    // assert self.token_bound_app.value != 0 and Global.caller_application_id == self.token_bound_app.value, err.NOT_BOUND_TOKEN
+    intc_0 // 0
+    bytec_1 // "token"
+    app_global_get_ex
+    assert // check self.token_bound_app exists
+    bz only_token_bool_false@3
+    global CallerApplicationID
+    intc_0 // 0
+    bytec_1 // "token"
+    app_global_get_ex
+    assert // check self.token_bound_app exists
+    ==
+    bz only_token_bool_false@3
+    intc_1 // 1
+
+only_token_bool_merge@4:
+    // smart_contracts/compliance/legacy/basic_compliance.py:26
+    // assert self.token_bound_app.value != 0 and Global.caller_application_id == self.token_bound_app.value, err.NOT_BOUND_TOKEN
+    assert // error : this address is not a token bound to the compliance contract
+    retsub
+
+only_token_bool_false@3:
+    intc_0 // 0
+    b only_token_bool_merge@4
+
+
+// smart_contracts.compliance.legacy.basic_compliance.BasicCompliance.identity_of(account: bytes) -> uint64:
+identity_of:
+    // smart_contracts/compliance/legacy/basic_compliance.py:55-56
+    // @subroutine
+    // def identity_of(self, account: Account) -> UInt64:
+    proto 1 1
+    // smart_contracts/compliance/legacy/basic_compliance.py:57
+    // if account == Global.zero_address:
+    frame_dig -1
+    global ZeroAddress
+    ==
+    bz identity_of_after_if_else@2
+    // smart_contracts/compliance/legacy/basic_compliance.py:58
+    // return UInt64(0)
+    intc_0 // 0
+    retsub
+
+identity_of_after_if_else@2:
+    // smart_contracts/compliance/legacy/basic_compliance.py:53
+    // return token_u64(self.token_bound_app.value, Bytes(b"ir"))
+    intc_0 // 0
+    bytec_1 // "token"
+    app_global_get_ex
+    assert // check self.token_bound_app exists
+    pushbytes 0x6972
+    // smart_contracts/common/token_state.py:13
+    // value, exists = op.AppGlobal.get_ex_uint64(Application(token), key)
+    app_global_get_ex
+    // smart_contracts/common/token_state.py:14
+    // return value if exists else UInt64(0)
+    intc_0 // 0
+    cover 2
+    select
+    // smart_contracts/compliance/legacy/basic_compliance.py:60
+    // res, _t = arc4.abi_call(IIdentityRegistry.identity, arc4.Address(account), app_id=registry, fee=0)
+    itxn_begin
+    itxn_field ApplicationID
+    pushbytes 0x95b01918 // method "identity(address)uint64"
+    itxn_field ApplicationArgs
+    frame_dig -1
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 0 4
+    bytec_2 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    extract 4 0
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/compliance/legacy/basic_compliance.py:61
+    // return res.native
+    btoi
+    retsub
+
+
+// smart_contracts.common.roles.Ownable.only_owner() -> void:
+only_owner:
+    // smart_contracts/common/roles.py:28
+    // assert Txn.sender == self.owner.value, err.NOT_OWNER
+    txn Sender
+    intc_0 // 0
+    bytec_0 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    ==
+    assert // Ownable: caller is not the owner
+    retsub

@@ -1,0 +1,22 @@
+{
+  "name": "trex-aptos-integration",
+  "version": "1.0.0",
+  "scripts": {
+    "status": "tsx src/status.ts",
+    "demo": "tsx src/demo.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "GPL-3.0",
+  "description": "TypeScript (@aptos-labs/ts-sdk) integration for the ERC-3643 / T-REX Move package on Aptos",
+  "dependencies": {
+    "@aptos-labs/ts-sdk": "^6.3.1",
+    "dotenv": "^18.0.10"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "private": true,
+  "type": "module"
+}

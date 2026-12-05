@@ -1,0 +1,2718 @@
+#pragma version 11
+#pragma typetrack false
+
+// algopy.arc4.ARC4Contract.approval_program() -> uint64:
+main:
+    intcblock 0 1 2 32 10000 500
+    bytecblock 0x151f7c75 "owner" "factory" "public" "fee_enabled" "fee" "fee_asset" "fee_collector" 0x64 0x63 0x00 0x9a223efb 0x6167 0x85264d7e 0x30313233343536373839616263646566 0x8d990335 0xcf057785 0x84c6522e 0xa6f2a826
+    txn ApplicationID
+    bnz main_after_if_else@2
+    // smart_contracts/common/roles.py:18
+    // self.owner = GlobalState(Account(), key="owner")
+    bytec_1 // "owner"
+    global ZeroAddress
+    app_global_put
+    // smart_contracts/factory/trex_gateway.py:18
+    // self.factory = GlobalState(UInt64(0), key="factory")
+    bytec_2 // "factory"
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/factory/trex_gateway.py:19
+    // self.public_deployment = GlobalState(UInt64(0), key="public")
+    bytec_3 // "public"
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/factory/trex_gateway.py:20
+    // self.fee_enabled = GlobalState(UInt64(0), key="fee_enabled")
+    bytec 4 // "fee_enabled"
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/factory/trex_gateway.py:21
+    // self.fee_amount = GlobalState(UInt64(0), key="fee")
+    bytec 5 // "fee"
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/factory/trex_gateway.py:22
+    // self.fee_asset = GlobalState(UInt64(0), key="fee_asset")
+    bytec 6 // "fee_asset"
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/factory/trex_gateway.py:23
+    // self.fee_collector = GlobalState(Account(), key="fee_collector")
+    bytec 7 // "fee_collector"
+    global ZeroAddress
+    app_global_put
+
+main_after_if_else@2:
+    // smart_contracts/factory/trex_gateway.py:15
+    // class TREXGateway(AgentRole):
+    txn NumAppArgs
+    bz main_pad@36
+    txn OnCompletion
+    !
+    assert
+    txn ApplicationID
+    bz main_create_NoOp@32
+    pushbytess 0x61728e09 0xad446416 0x91c16095 0xffbf09f3 0x5c845a5b 0x6e35a10f 0xe2be4fa3 0x14fe4186 0x19a82f49 0x65ae3b01 0x34e44e43 0xfa4e0f7e 0x1bb3a326 0x22af657c 0xc656e953 0x2d4214c9 0x509945d7 0x0cb49740 0x6b99a24b 0xfee7b3e0 0xf9664224 0x239e889b 0xb1bbb0a8 // method "set_factory(uint64)void", method "set_public_deployment_status(bool)void", method "transfer_factory_ownership(address)void", method "enable_deployment_fee(bool)void", method "set_deployment_fee(uint64,uint64,address)void", method "add_deployer(address)void", method "batch_add_deployer(address[])void", method "remove_deployer(address)void", method "batch_remove_deployer(address[])void", method "apply_fee_discount(address,uint64)void", method "batch_apply_fee_discount(address[],uint64[])void", method "deploy_trex_suite((address,string,string,uint8,uint64,uint64,address[],address[],uint64[],byte[][][]),(uint256[],uint64[],uint256[][]))uint64", method "batch_deploy_trex_suite((address,string,string,uint8,uint64,uint64,address[],address[],uint64[],byte[][][])[],(uint256[],uint64[],uint256[][])[])void", method "get_public_deployment_status()bool", method "get_factory()uint64", method "get_deployment_fee()(uint64,uint64,address)", method "is_deployment_fee_enabled()bool", method "is_deployer(address)bool", method "calculate_fee(address)uint64", method "add_agent(address)void", method "remove_agent(address)void", method "is_agent(address)bool", method "owner()address"
+    bytec 13 // method "transfer_ownership(address)void"
+    pushbytes 0xf25cb2ee // method "renounce_ownership()void"
+    txna ApplicationArgs 0
+    match set_factory set_public_deployment_status transfer_factory_ownership enable_deployment_fee set_deployment_fee add_deployer batch_add_deployer remove_deployer batch_remove_deployer apply_fee_discount batch_apply_fee_discount deploy_trex_suite batch_deploy_trex_suite get_public_deployment_status get_factory get_deployment_fee is_deployment_fee_enabled is_deployer calculate_fee add_agent remove_agent is_agent get_owner transfer_ownership renounce_ownership
+    err
+
+main_create_NoOp@32:
+    // smart_contracts/factory/trex_gateway.py:15
+    // class TREXGateway(AgentRole):
+    pushbytes 0x3736ea86 // method "create(uint64,bool,address)void"
+    txna ApplicationArgs 0
+    match create
+    err
+
+main_pad@36:
+    // smart_contracts/common/roles.py:30
+    // @arc4.baremethod(allow_actions=["NoOp"])
+    txn OnCompletion
+    !
+    txn ApplicationID
+    &&
+    return
+
+
+// _puya_lib.arc4.dynamic_array_read_dynamic_element(array: bytes, index: uint64) -> bytes:
+dynamic_array_read_dynamic_element:
+    proto 2 1
+    frame_dig -2
+    extract 2 0
+    frame_dig -2
+    intc_0 // 0
+    extract_uint16
+    frame_dig -1
+    intc_2 // 2
+    *
+    dig 2
+    swap
+    extract_uint16
+    dig 2
+    len
+    frame_dig -1
+    intc_1 // 1
+    +
+    dup
+    intc_2 // 2
+    *
+    dig 5
+    swap
+    extract_uint16
+    uncover 4
+    uncover 2
+    -
+    select
+    substring3
+    retsub
+
+
+// smart_contracts.common.encoding.hex_of(b: bytes) -> bytes:
+hex_of:
+    // smart_contracts/common/encoding.py:5-6
+    // @subroutine
+    // def hex_of(b: Bytes) -> Bytes:
+    proto 1 1
+    // smart_contracts/common/encoding.py:9
+    // out = Bytes(b"0x")
+    pushbytes 0x3078
+    // smart_contracts/common/encoding.py:10
+    // for i in urange(b.length):
+    frame_dig -1
+    len
+    swap
+    intc_0 // 0
+
+hex_of_for_header@1:
+    // smart_contracts/common/encoding.py:10
+    // for i in urange(b.length):
+    dup
+    dig 3
+    <
+    bz hex_of_after_for@4
+    // smart_contracts/common/encoding.py:11
+    // v = op.getbyte(b, i)
+    frame_dig -1
+    dig 1
+    getbyte
+    // smart_contracts/common/encoding.py:12
+    // out += digits[v // 16] + digits[v % 16]
+    dup
+    pushint 16
+    /
+    // smart_contracts/common/encoding.py:8
+    // digits = Bytes(b"0123456789abcdef")
+    bytec 14 // 0x30313233343536373839616263646566
+    // smart_contracts/common/encoding.py:12
+    // out += digits[v // 16] + digits[v % 16]
+    swap
+    intc_1 // 1
+    extract3
+    swap
+    pushint 16
+    %
+    // smart_contracts/common/encoding.py:8
+    // digits = Bytes(b"0123456789abcdef")
+    bytec 14 // 0x30313233343536373839616263646566
+    // smart_contracts/common/encoding.py:12
+    // out += digits[v // 16] + digits[v % 16]
+    swap
+    intc_1 // 1
+    extract3
+    concat
+    uncover 2
+    swap
+    concat
+    swap
+    // smart_contracts/common/encoding.py:10
+    // for i in urange(b.length):
+    intc_1 // 1
+    +
+    b hex_of_for_header@1
+
+hex_of_after_for@4:
+    pop
+    // smart_contracts/common/encoding.py:13
+    // return out
+    swap
+    retsub
+
+
+// smart_contracts.factory.trex_gateway.TREXGateway.create[routing]() -> void:
+create:
+    // smart_contracts/factory/trex_gateway.py:30
+    // @arc4.abimethod(create="require")
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    dup
+    btoi
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    dup
+    intc_0 // 0
+    getbit
+    txna ApplicationArgs 3
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/common/roles.py:22
+    // assert owner != Global.zero_address, err.ZERO_ADDRESS
+    dup
+    global ZeroAddress
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/common/roles.py:23
+    // self.owner.value = owner
+    bytec_1 // "owner"
+    dig 1
+    app_global_put
+    // smart_contracts/common/roles.py:24
+    // arc4.emit("OwnershipTransferred(address,address)", arc4.Address(Global.zero_address), arc4.Address(owner))
+    global ZeroAddress
+    swap
+    concat
+    bytec 11 // method "OwnershipTransferred(address,address)"
+    swap
+    concat
+    log
+    // smart_contracts/factory/trex_gateway.py:33
+    // self.factory.value = factory
+    bytec_2 // "factory"
+    uncover 3
+    app_global_put
+    // smart_contracts/factory/trex_gateway.py:34
+    // self.public_deployment.value = UInt64(1) if public_deployment_status else UInt64(0)
+    bytec_3 // "public"
+    swap
+    app_global_put
+    // smart_contracts/factory/trex_gateway.py:35
+    // arc4.emit("FactorySet(uint64)", arc4.UInt64(factory))
+    bytec 15 // method "FactorySet(uint64)"
+    uncover 2
+    concat
+    log
+    // smart_contracts/factory/trex_gateway.py:36
+    // arc4.emit("PublicDeploymentStatusSet(bool)", arc4.Bool(public_deployment_status))
+    bytec 16 // method "PublicDeploymentStatusSet(bool)"
+    swap
+    concat
+    log
+    // smart_contracts/factory/trex_gateway.py:30
+    // @arc4.abimethod(create="require")
+    intc_1 // 1
+    return
+
+
+// smart_contracts.factory.trex_gateway.TREXGateway.set_factory[routing]() -> void:
+set_factory:
+    // smart_contracts/factory/trex_gateway.py:44
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    dup
+    btoi
+    // smart_contracts/factory/trex_gateway.py:46
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/factory/trex_gateway.py:47
+    // assert factory != 0, err.ZERO_ADDRESS
+    dup
+    assert // invalid argument - zero address
+    // smart_contracts/factory/trex_gateway.py:48
+    // self.factory.value = factory
+    bytec_2 // "factory"
+    swap
+    app_global_put
+    // smart_contracts/factory/trex_gateway.py:49
+    // arc4.emit("FactorySet(uint64)", arc4.UInt64(factory))
+    bytec 15 // method "FactorySet(uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/factory/trex_gateway.py:44
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.factory.trex_gateway.TREXGateway.set_public_deployment_status[routing]() -> void:
+set_public_deployment_status:
+    // smart_contracts/factory/trex_gateway.py:51
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    intc_0 // 0
+    getbit
+    dup
+    // smart_contracts/factory/trex_gateway.py:53
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/factory/trex_gateway.py:54
+    // current = self.public_deployment.value == 1
+    intc_0 // 0
+    bytec_3 // "public"
+    app_global_get_ex
+    assert // check self.public_deployment exists
+    intc_1 // 1
+    ==
+    dup
+    cover 4
+    // smart_contracts/factory/trex_gateway.py:55
+    // assert not (is_enabled and current), err.PUBLIC_ENABLED
+    dig 1
+    &&
+    !
+    assert // PublicDeploymentAlreadyEnabled
+    // smart_contracts/factory/trex_gateway.py:56
+    // assert not (not is_enabled and not current), err.PUBLIC_DISABLED
+    bnz set_public_deployment_status_bool_false@4
+    dig 2
+    bnz set_public_deployment_status_bool_false@4
+    intc_1 // 1
+
+set_public_deployment_status_bool_merge@5:
+    // smart_contracts/factory/trex_gateway.py:56
+    // assert not (not is_enabled and not current), err.PUBLIC_DISABLED
+    !
+    assert // PublicDeploymentAlreadyDisabled
+    // smart_contracts/factory/trex_gateway.py:57
+    // self.public_deployment.value = UInt64(1) if is_enabled else UInt64(0)
+    bytec_3 // "public"
+    swap
+    app_global_put
+    // smart_contracts/factory/trex_gateway.py:58
+    // arc4.emit("PublicDeploymentStatusSet(bool)", arc4.Bool(is_enabled))
+    bytec 16 // method "PublicDeploymentStatusSet(bool)"
+    swap
+    concat
+    log
+    // smart_contracts/factory/trex_gateway.py:51
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+set_public_deployment_status_bool_false@4:
+    intc_0 // 0
+    b set_public_deployment_status_bool_merge@5
+
+
+// smart_contracts.factory.trex_gateway.TREXGateway.transfer_factory_ownership[routing]() -> void:
+transfer_factory_ownership:
+    // smart_contracts/factory/trex_gateway.py:60
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/factory/trex_gateway.py:62
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/factory/trex_gateway.py:63
+    // arc4.abi_call(IOwnable.transfer_ownership, new_owner, app_id=self.factory.value, fee=0)
+    itxn_begin
+    intc_0 // 0
+    bytec_2 // "factory"
+    app_global_get_ex
+    assert // check self.factory exists
+    itxn_field ApplicationID
+    bytec 13 // method "transfer_ownership(address)void"
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/factory/trex_gateway.py:60
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.factory.trex_gateway.TREXGateway.enable_deployment_fee[routing]() -> void:
+enable_deployment_fee:
+    // smart_contracts/factory/trex_gateway.py:65
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    intc_0 // 0
+    getbit
+    dup
+    // smart_contracts/factory/trex_gateway.py:67
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/factory/trex_gateway.py:68
+    // current = self.fee_enabled.value == 1
+    intc_0 // 0
+    bytec 4 // "fee_enabled"
+    app_global_get_ex
+    assert // check self.fee_enabled exists
+    intc_1 // 1
+    ==
+    dup
+    cover 4
+    // smart_contracts/factory/trex_gateway.py:69
+    // assert not (is_enabled and current), err.FEES_ENABLED
+    dig 1
+    &&
+    !
+    assert // DeploymentFeesAlreadyEnabled
+    // smart_contracts/factory/trex_gateway.py:70
+    // assert not (not is_enabled and not current), err.FEES_DISABLED
+    bnz enable_deployment_fee_bool_false@4
+    dig 2
+    bnz enable_deployment_fee_bool_false@4
+    intc_1 // 1
+
+enable_deployment_fee_bool_merge@5:
+    // smart_contracts/factory/trex_gateway.py:70
+    // assert not (not is_enabled and not current), err.FEES_DISABLED
+    !
+    assert // DeploymentFeesAlreadyDisabled
+    // smart_contracts/factory/trex_gateway.py:71
+    // self.fee_enabled.value = UInt64(1) if is_enabled else UInt64(0)
+    bytec 4 // "fee_enabled"
+    swap
+    app_global_put
+    // smart_contracts/factory/trex_gateway.py:72
+    // arc4.emit("DeploymentFeeEnabled(bool)", arc4.Bool(is_enabled))
+    pushbytes 0xf12882ba // method "DeploymentFeeEnabled(bool)"
+    swap
+    concat
+    log
+    // smart_contracts/factory/trex_gateway.py:65
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+enable_deployment_fee_bool_false@4:
+    intc_0 // 0
+    b enable_deployment_fee_bool_merge@5
+
+
+// smart_contracts.factory.trex_gateway.TREXGateway.set_deployment_fee[routing]() -> void:
+set_deployment_fee:
+    // smart_contracts/factory/trex_gateway.py:74
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    dup
+    btoi
+    txna ApplicationArgs 2
+    dup
+    len
+    pushint 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    dup
+    btoi
+    txna ApplicationArgs 3
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/factory/trex_gateway.py:77
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/factory/trex_gateway.py:78
+    // assert fee_collector.native != Global.zero_address, err.ZERO_ADDRESS
+    dup
+    global ZeroAddress
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/factory/trex_gateway.py:79
+    // self.fee_amount.value = fee
+    bytec 5 // "fee"
+    uncover 4
+    app_global_put
+    // smart_contracts/factory/trex_gateway.py:80
+    // self.fee_asset.value = fee_asset
+    bytec 6 // "fee_asset"
+    uncover 2
+    app_global_put
+    // smart_contracts/factory/trex_gateway.py:81
+    // self.fee_collector.value = fee_collector.native
+    bytec 7 // "fee_collector"
+    dig 1
+    app_global_put
+    // smart_contracts/factory/trex_gateway.py:82
+    // arc4.emit("DeploymentFeeSet(uint64,uint64,address)", arc4.UInt64(fee), arc4.UInt64(fee_asset), fee_collector)
+    cover 2
+    concat
+    swap
+    concat
+    pushbytes 0x4162d4a7 // method "DeploymentFeeSet(uint64,uint64,address)"
+    swap
+    concat
+    log
+    // smart_contracts/factory/trex_gateway.py:74
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.factory.trex_gateway.TREXGateway.add_deployer[routing]() -> void:
+add_deployer:
+    // smart_contracts/factory/trex_gateway.py:104
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/factory/trex_gateway.py:106
+    // self.only_admin()
+    callsub only_admin
+    // smart_contracts/factory/trex_gateway.py:107
+    // self._add_deployer(deployer.native)
+    callsub _add_deployer
+    // smart_contracts/factory/trex_gateway.py:104
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.factory.trex_gateway.TREXGateway.batch_add_deployer[routing]() -> void:
+batch_add_deployer:
+    // smart_contracts/factory/trex_gateway.py:109
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 2
+    dup
+    intc_3 // 32
+    *
+    intc_2 // 2
+    +
+    uncover 2
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.static_array<arc4.uint8, 32>>
+    // smart_contracts/factory/trex_gateway.py:111
+    // self.only_admin()
+    callsub only_admin
+    // smart_contracts/factory/trex_gateway.py:112
+    // assert deployers.length <= 500, err.BATCH_MAX
+    intc 5 // 500
+    <=
+    assert // BatchMaxLengthExceeded
+    // smart_contracts/factory/trex_gateway.py:113
+    // for i in urange(deployers.length):
+    intc_0 // 0
+
+batch_add_deployer_for_header@2:
+    // smart_contracts/factory/trex_gateway.py:113
+    // for i in urange(deployers.length):
+    dup
+    dig 2
+    <
+    bz batch_add_deployer_after_for@5
+    // smart_contracts/factory/trex_gateway.py:114
+    // self._add_deployer(deployers[i].native)
+    dig 2
+    extract 2 0
+    dig 1
+    intc_3 // 32
+    *
+    intc_3 // 32
+    extract3 // on error: index access is out of bounds
+    callsub _add_deployer
+    // smart_contracts/factory/trex_gateway.py:113
+    // for i in urange(deployers.length):
+    intc_1 // 1
+    +
+    b batch_add_deployer_for_header@2
+
+batch_add_deployer_after_for@5:
+    // smart_contracts/factory/trex_gateway.py:109
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.factory.trex_gateway.TREXGateway.remove_deployer[routing]() -> void:
+remove_deployer:
+    // smart_contracts/factory/trex_gateway.py:116
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/factory/trex_gateway.py:118
+    // self.only_admin()
+    callsub only_admin
+    // smart_contracts/factory/trex_gateway.py:119
+    // self._remove_deployer(deployer.native)
+    callsub _remove_deployer
+    // smart_contracts/factory/trex_gateway.py:116
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.factory.trex_gateway.TREXGateway.batch_remove_deployer[routing]() -> void:
+batch_remove_deployer:
+    // smart_contracts/factory/trex_gateway.py:121
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 2
+    dup
+    intc_3 // 32
+    *
+    intc_2 // 2
+    +
+    uncover 2
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.static_array<arc4.uint8, 32>>
+    // smart_contracts/factory/trex_gateway.py:123
+    // self.only_admin()
+    callsub only_admin
+    // smart_contracts/factory/trex_gateway.py:124
+    // assert deployers.length <= 500, err.BATCH_MAX
+    intc 5 // 500
+    <=
+    assert // BatchMaxLengthExceeded
+    // smart_contracts/factory/trex_gateway.py:125
+    // for i in urange(deployers.length):
+    intc_0 // 0
+
+batch_remove_deployer_for_header@2:
+    // smart_contracts/factory/trex_gateway.py:125
+    // for i in urange(deployers.length):
+    dup
+    dig 2
+    <
+    bz batch_remove_deployer_after_for@5
+    // smart_contracts/factory/trex_gateway.py:126
+    // self._remove_deployer(deployers[i].native)
+    dig 2
+    extract 2 0
+    dig 1
+    intc_3 // 32
+    *
+    intc_3 // 32
+    extract3 // on error: index access is out of bounds
+    callsub _remove_deployer
+    // smart_contracts/factory/trex_gateway.py:125
+    // for i in urange(deployers.length):
+    intc_1 // 1
+    +
+    b batch_remove_deployer_for_header@2
+
+batch_remove_deployer_after_for@5:
+    // smart_contracts/factory/trex_gateway.py:121
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.factory.trex_gateway.TREXGateway.apply_fee_discount[routing]() -> void:
+apply_fee_discount:
+    // smart_contracts/factory/trex_gateway.py:128
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    len
+    pushint 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/factory/trex_gateway.py:130
+    // self.only_admin()
+    callsub only_admin
+    // smart_contracts/factory/trex_gateway.py:131
+    // self._apply_discount(deployer.native, discount)
+    callsub _apply_discount
+    // smart_contracts/factory/trex_gateway.py:128
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.factory.trex_gateway.TREXGateway.batch_apply_fee_discount[routing]() -> void:
+batch_apply_fee_discount:
+    // smart_contracts/factory/trex_gateway.py:133
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 2
+    dup
+    intc_3 // 32
+    *
+    intc_2 // 2
+    +
+    uncover 2
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.static_array<arc4.uint8, 32>>
+    txna ApplicationArgs 2
+    dup
+    cover 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    pushint 8
+    *
+    intc_2 // 2
+    +
+    uncover 2
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint64>
+    // smart_contracts/factory/trex_gateway.py:135
+    // self.only_admin()
+    callsub only_admin
+    // smart_contracts/factory/trex_gateway.py:136
+    // assert deployers.length <= 500, err.BATCH_MAX
+    dig 1
+    intc 5 // 500
+    <=
+    assert // BatchMaxLengthExceeded
+    // smart_contracts/factory/trex_gateway.py:137
+    // assert deployers.length == discounts.length, err.LENGTH_MISMATCH
+    ==
+    assert // array lengths differ
+    // smart_contracts/factory/trex_gateway.py:138
+    // for i in urange(deployers.length):
+    intc_0 // 0
+
+batch_apply_fee_discount_for_header@2:
+    // smart_contracts/factory/trex_gateway.py:138
+    // for i in urange(deployers.length):
+    dup
+    dig 3
+    <
+    bz batch_apply_fee_discount_after_for@5
+    // smart_contracts/factory/trex_gateway.py:139
+    // self._apply_discount(deployers[i].native, discounts[i].native)
+    dig 3
+    extract 2 0
+    dig 1
+    intc_3 // 32
+    *
+    intc_3 // 32
+    extract3 // on error: index access is out of bounds
+    dig 2
+    extract 2 0
+    dig 2
+    pushint 8
+    *
+    extract_uint64
+    callsub _apply_discount
+    // smart_contracts/factory/trex_gateway.py:138
+    // for i in urange(deployers.length):
+    intc_1 // 1
+    +
+    b batch_apply_fee_discount_for_header@2
+
+batch_apply_fee_discount_after_for@5:
+    // smart_contracts/factory/trex_gateway.py:133
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.factory.trex_gateway.TREXGateway.deploy_trex_suite[routing]() -> void:
+deploy_trex_suite:
+    pushbytes ""
+    dupn 2
+    // smart_contracts/factory/trex_gateway.py:143
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    len
+    dup
+    cover 2
+    cover 3
+    dup
+    intc_3 // 32
+    extract_uint16 // on error: invalid tuple encoding
+    dup
+    cover 4
+    dup
+    pushint 61
+    ==
+    assert // invalid tail pointer at index 1 of (uint8[32],(len+utf8[]),(len+utf8[]),uint8,uint64,uint64,(len+uint8[32][]),(len+uint8[32][]),(len+uint64[]),(len+(len+(len+uint8[])[])[]))
+    dig 1
+    swap
+    dig 3
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 63
+    +
+    dig 1
+    pushint 34
+    extract_uint16 // on error: invalid tuple encoding
+    dup
+    cover 5
+    dup
+    dig 2
+    ==
+    assert // invalid tail pointer at index 2 of (uint8[32],(len+utf8[]),(len+utf8[]),uint8,uint64,uint64,(len+uint8[32][]),(len+uint8[32][]),(len+uint64[]),(len+(len+(len+uint8[])[])[]))
+    dig 2
+    swap
+    dig 4
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    +
+    dig 1
+    pushint 53
+    extract_uint16 // on error: invalid tuple encoding
+    dup
+    dig 2
+    ==
+    assert // invalid tail pointer at index 6 of (uint8[32],(len+utf8[]),(len+utf8[]),uint8,uint64,uint64,(len+uint8[32][]),(len+uint8[32][]),(len+uint64[]),(len+(len+(len+uint8[])[])[]))
+    dig 2
+    swap
+    dig 4
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_3 // 32
+    *
+    intc_2 // 2
+    +
+    +
+    dig 1
+    pushint 55
+    extract_uint16 // on error: invalid tuple encoding
+    dup
+    dig 2
+    ==
+    assert // invalid tail pointer at index 7 of (uint8[32],(len+utf8[]),(len+utf8[]),uint8,uint64,uint64,(len+uint8[32][]),(len+uint8[32][]),(len+uint64[]),(len+(len+(len+uint8[])[])[]))
+    dig 2
+    swap
+    dig 4
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_3 // 32
+    *
+    intc_2 // 2
+    +
+    +
+    dig 1
+    pushint 57
+    extract_uint16 // on error: invalid tuple encoding
+    dup
+    dig 2
+    ==
+    assert // invalid tail pointer at index 8 of (uint8[32],(len+utf8[]),(len+utf8[]),uint8,uint64,uint64,(len+uint8[32][]),(len+uint8[32][]),(len+uint64[]),(len+(len+(len+uint8[])[])[]))
+    dig 2
+    swap
+    dig 4
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 8
+    *
+    intc_2 // 2
+    +
+    +
+    dup
+    cover 4
+    dig 1
+    pushint 59
+    extract_uint16 // on error: invalid tuple encoding
+    dup
+    uncover 2
+    ==
+    assert // invalid tail pointer at index 9 of (uint8[32],(len+utf8[]),(len+utf8[]),uint8,uint64,uint64,(len+uint8[32][]),(len+uint8[32][]),(len+uint64[]),(len+(len+(len+uint8[])[])[]))
+    uncover 2
+    substring3
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 3
+    intc_2 // 2
+    *
+    swap
+    extract 2 0
+    cover 2
+    intc_0 // 0
+
+deploy_trex_suite_for_header@1:
+    // smart_contracts/factory/trex_gateway.py:143
+    // @arc4.abimethod
+    dup
+    dig 5
+    <
+    bz deploy_trex_suite_after_for@8
+    dup
+    intc_2 // 2
+    *
+    dig 4
+    dup
+    uncover 2
+    extract_uint16 // on error: invalid array encoding
+    dup
+    dig 4
+    ==
+    assert // invalid tail pointer for (len+(len+(len+uint8[])[])[])
+    dig 1
+    len
+    substring3
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    bury 14
+    intc_2 // 2
+    *
+    cover 3
+    extract 2 0
+    swap
+    intc_0 // 0
+
+deploy_trex_suite_for_header@3:
+    // smart_contracts/factory/trex_gateway.py:143
+    // @arc4.abimethod
+    dup
+    dig 15
+    <
+    bz deploy_trex_suite_after_for@6
+    dup
+    intc_2 // 2
+    *
+    dig 3
+    dup
+    uncover 2
+    extract_uint16 // on error: invalid array encoding
+    dup
+    uncover 7
+    dup
+    cover 4
+    ==
+    assert // invalid tail pointer for (len+(len+uint8[])[])
+    dig 1
+    len
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    +
+    cover 4
+    intc_1 // 1
+    +
+    b deploy_trex_suite_for_header@3
+
+deploy_trex_suite_after_for@6:
+    pop
+    bury 1
+    // smart_contracts/factory/trex_gateway.py:143
+    // @arc4.abimethod
+    uncover 2
+    intc_2 // 2
+    +
+    uncover 2
+    +
+    swap
+    intc_1 // 1
+    +
+    b deploy_trex_suite_for_header@1
+
+deploy_trex_suite_after_for@8:
+    pop
+    // smart_contracts/factory/trex_gateway.py:143
+    // @arc4.abimethod
+    intc_2 // 2
+    +
+    dig 4
+    +
+    dig 7
+    ==
+    assert // invalid number of bytes for smart_contracts.common.interfaces.TokenDetails
+    txna ApplicationArgs 2
+    dup
+    cover 2
+    dup
+    len
+    dup
+    cover 2
+    cover 3
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid tuple encoding
+    dup
+    pushint 6
+    ==
+    assert // invalid tail pointer at index 0 of ((len+uint256[]),(len+uint64[]),(len+(len+uint256[])[]))
+    dig 1
+    swap
+    dig 3
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_3 // 32
+    *
+    pushint 8
+    +
+    dig 1
+    intc_2 // 2
+    extract_uint16 // on error: invalid tuple encoding
+    dup
+    dig 2
+    ==
+    assert // invalid tail pointer at index 1 of ((len+uint256[]),(len+uint64[]),(len+(len+uint256[])[]))
+    dig 2
+    swap
+    dig 4
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 8
+    *
+    intc_2 // 2
+    +
+    +
+    dup
+    cover 3
+    dig 1
+    pushint 4
+    extract_uint16 // on error: invalid tuple encoding
+    dup
+    uncover 2
+    ==
+    assert // invalid tail pointer at index 2 of ((len+uint256[]),(len+uint64[]),(len+(len+uint256[])[]))
+    uncover 2
+    substring3
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 2
+    intc_2 // 2
+    *
+    swap
+    extract 2 0
+    intc_0 // 0
+
+deploy_trex_suite_for_header@9:
+    // smart_contracts/factory/trex_gateway.py:143
+    // @arc4.abimethod
+    dup
+    dig 4
+    <
+    bz deploy_trex_suite_after_for@12
+    dup
+    intc_2 // 2
+    *
+    dig 2
+    dup
+    uncover 2
+    extract_uint16 // on error: invalid array encoding
+    dup
+    uncover 5
+    dup
+    cover 4
+    ==
+    assert // invalid tail pointer for (len+(len+uint256[])[])
+    dig 1
+    len
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_3 // 32
+    *
+    intc_2 // 2
+    +
+    +
+    cover 2
+    intc_1 // 1
+    +
+    b deploy_trex_suite_for_header@9
+
+deploy_trex_suite_after_for@12:
+    popn 2
+    bury 1
+    // smart_contracts/factory/trex_gateway.py:143
+    // @arc4.abimethod
+    intc_2 // 2
+    +
+    +
+    uncover 2
+    ==
+    assert // invalid number of bytes for smart_contracts.common.interfaces.ClaimDetails
+    // smart_contracts/factory/trex_gateway.py:145
+    // caller = Txn.sender
+    txn Sender
+    dup
+    // smart_contracts/factory/trex_gateway.py:146
+    // public = self.public_deployment.value == 1
+    intc_0 // 0
+    bytec_3 // "public"
+    app_global_get_ex
+    assert // check self.public_deployment exists
+    intc_1 // 1
+    ==
+    // smart_contracts/factory/trex_gateway.py:147
+    // is_deployer = self.deployers.get(caller, default=False)
+    bytec 8 // 0x64
+    uncover 2
+    concat
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    dup
+    bury 12
+    // smart_contracts/factory/trex_gateway.py:148
+    // assert public or is_deployer, err.PUBLIC_NOT_ALLOWED
+    dig 1
+    ||
+    assert // PublicDeploymentsNotAllowed
+    // smart_contracts/factory/trex_gateway.py:149
+    // assert not public or caller == token_details.owner.native or is_deployer, err.CANNOT_DEPLOY_ON_BEHALF
+    bz deploy_trex_suite_bool_true@16
+    dig 1
+    extract 0 32
+    dig 1
+    ==
+    bnz deploy_trex_suite_bool_true@16
+    dig 9
+    bz deploy_trex_suite_bool_false@17
+
+deploy_trex_suite_bool_true@16:
+    intc_1 // 1
+
+deploy_trex_suite_bool_merge@18:
+    // smart_contracts/factory/trex_gateway.py:149
+    // assert not public or caller == token_details.owner.native or is_deployer, err.CANNOT_DEPLOY_ON_BEHALF
+    assert // PublicCannotDeployOnBehalf
+    // smart_contracts/factory/trex_gateway.py:150
+    // fee_applied = UInt64(0)
+    intc_0 // 0
+    bury 11
+    // smart_contracts/factory/trex_gateway.py:151
+    // if self.fee_enabled.value == 1 and self.fee_amount.value > 0 and self.discounts.get(caller, default=UInt64(0)) < 10_000:
+    intc_0 // 0
+    bytec 4 // "fee_enabled"
+    app_global_get_ex
+    assert // check self.fee_enabled exists
+    intc_1 // 1
+    ==
+    bz deploy_trex_suite_after_if_else@22
+    intc_0 // 0
+    bytec 5 // "fee"
+    app_global_get_ex
+    assert // check self.fee_amount exists
+    bz deploy_trex_suite_after_if_else@22
+    bytec 9 // 0x63
+    dig 1
+    concat
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    intc 4 // 10000
+    <
+    bz deploy_trex_suite_after_if_else@22
+    // smart_contracts/factory/trex_gateway.py:152
+    // fee_applied = self.calculate_fee(arc4.Address(caller))
+    dupn 2
+    callsub smart_contracts.factory.trex_gateway.TREXGateway.calculate_fee
+    dup
+    bury 13
+    // smart_contracts/factory/trex_gateway.py:153
+    // self._assert_fee_paid(caller, fee_applied)
+    callsub _assert_fee_paid
+
+deploy_trex_suite_after_if_else@22:
+    // smart_contracts/factory/trex_gateway.py:154
+    // salt = arc4.String.from_bytes(arc4.UInt16(66 + token_details.name.native.bytes.length).bytes
+    swap
+    dup
+    dig 8
+    dig 8
+    substring3
+    extract 2 0
+    dup
+    len
+    pushint 66
+    +
+    itob
+    dup
+    bitlen
+    pushint 16
+    <=
+    assert // overflow
+    extract 6 2
+    // smart_contracts/factory/trex_gateway.py:155
+    // + hex_of(token_details.owner.bytes) + token_details.name.native.bytes)
+    dig 2
+    extract 0 32
+    dup
+    callsub hex_of
+    // smart_contracts/factory/trex_gateway.py:154-155
+    // salt = arc4.String.from_bytes(arc4.UInt16(66 + token_details.name.native.bytes.length).bytes
+    //                               + hex_of(token_details.owner.bytes) + token_details.name.native.bytes)
+    uncover 2
+    swap
+    concat
+    uncover 2
+    concat
+    // smart_contracts/factory/trex_gateway.py:156-157
+    // token, _t = arc4.abi_call(ITREXFactoryDeploy.deploy_trex_suite, salt, token_details, claim_details,
+    //                           app_id=self.factory.value, fee=0)
+    itxn_begin
+    // smart_contracts/factory/trex_gateway.py:157
+    // app_id=self.factory.value, fee=0)
+    intc_0 // 0
+    bytec_2 // "factory"
+    app_global_get_ex
+    assert // check self.factory exists
+    itxn_field ApplicationID
+    // smart_contracts/factory/trex_gateway.py:156
+    // token, _t = arc4.abi_call(ITREXFactoryDeploy.deploy_trex_suite, salt, token_details, claim_details,
+    bytec 17 // method "deploy_trex_suite(string,(address,string,string,uint8,uint64,uint64,address[],address[],uint64[],byte[][][]),(uint256[],uint64[],uint256[][]))uint64"
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    swap
+    itxn_field ApplicationArgs
+    uncover 2
+    itxn_field ApplicationArgs
+    // smart_contracts/factory/trex_gateway.py:156-157
+    // token, _t = arc4.abi_call(ITREXFactoryDeploy.deploy_trex_suite, salt, token_details, claim_details,
+    //                           app_id=self.factory.value, fee=0)
+    pushint 6 // appl
+    itxn_field TypeEnum
+    // smart_contracts/factory/trex_gateway.py:157
+    // app_id=self.factory.value, fee=0)
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/factory/trex_gateway.py:156-157
+    // token, _t = arc4.abi_call(ITREXFactoryDeploy.deploy_trex_suite, salt, token_details, claim_details,
+    //                           app_id=self.factory.value, fee=0)
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    extract 4 0
+    dup
+    len
+    pushint 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/factory/trex_gateway.py:159
+    // arc4.UInt64(fee_applied))
+    dig 10
+    itob
+    // smart_contracts/factory/trex_gateway.py:158-159
+    // arc4.emit("GatewaySuiteDeploymentProcessed(address,address,uint64)", arc4.Address(caller), token_details.owner,
+    //           arc4.UInt64(fee_applied))
+    uncover 3
+    uncover 3
+    concat
+    swap
+    concat
+    bytec 18 // method "GatewaySuiteDeploymentProcessed(address,address,uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/factory/trex_gateway.py:143
+    // @arc4.abimethod
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+deploy_trex_suite_bool_false@17:
+    intc_0 // 0
+    b deploy_trex_suite_bool_merge@18
+
+
+// smart_contracts.factory.trex_gateway.TREXGateway.batch_deploy_trex_suite[routing]() -> void:
+batch_deploy_trex_suite:
+    intc_0 // 0
+    dupn 2
+    pushbytes ""
+    dupn 5
+    // smart_contracts/factory/trex_gateway.py:162
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 3
+    intc_2 // 2
+    *
+    swap
+    dup
+    len
+    cover 4
+    extract 2 0
+    cover 3
+    intc_0 // 0
+
+batch_deploy_trex_suite_for_header@1:
+    // smart_contracts/factory/trex_gateway.py:162
+    // @arc4.abimethod
+    dup
+    dig 4
+    <
+    bz batch_deploy_trex_suite_after_for@12
+    dup
+    intc_2 // 2
+    *
+    dig 5
+    dup
+    uncover 2
+    extract_uint16 // on error: invalid array encoding
+    dup
+    dig 4
+    ==
+    assert // invalid tail pointer for (len+(uint8[32],(len+utf8[]),(len+utf8[]),uint8,uint64,uint64,(len+uint8[32][]),(len+uint8[32][]),(len+uint64[]),(len+(len+(len+uint8[])[])[]))[])
+    dig 1
+    len
+    substring3
+    dup
+    len
+    dig 1
+    intc_3 // 32
+    extract_uint16 // on error: invalid tuple encoding
+    dup
+    pushint 61
+    ==
+    assert // invalid tail pointer at index 1 of (uint8[32],(len+utf8[]),(len+utf8[]),uint8,uint64,uint64,(len+uint8[32][]),(len+uint8[32][]),(len+uint64[]),(len+(len+(len+uint8[])[])[]))
+    dig 2
+    swap
+    dig 2
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 63
+    +
+    dig 2
+    pushint 34
+    extract_uint16 // on error: invalid tuple encoding
+    dup
+    dig 2
+    ==
+    assert // invalid tail pointer at index 2 of (uint8[32],(len+utf8[]),(len+utf8[]),uint8,uint64,uint64,(len+uint8[32][]),(len+uint8[32][]),(len+uint64[]),(len+(len+(len+uint8[])[])[]))
+    dig 3
+    swap
+    dig 3
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    +
+    dig 2
+    pushint 53
+    extract_uint16 // on error: invalid tuple encoding
+    dup
+    dig 2
+    ==
+    assert // invalid tail pointer at index 6 of (uint8[32],(len+utf8[]),(len+utf8[]),uint8,uint64,uint64,(len+uint8[32][]),(len+uint8[32][]),(len+uint64[]),(len+(len+(len+uint8[])[])[]))
+    dig 3
+    swap
+    dig 3
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_3 // 32
+    *
+    intc_2 // 2
+    +
+    +
+    dig 2
+    pushint 55
+    extract_uint16 // on error: invalid tuple encoding
+    dup
+    dig 2
+    ==
+    assert // invalid tail pointer at index 7 of (uint8[32],(len+utf8[]),(len+utf8[]),uint8,uint64,uint64,(len+uint8[32][]),(len+uint8[32][]),(len+uint64[]),(len+(len+(len+uint8[])[])[]))
+    dig 3
+    swap
+    dig 3
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_3 // 32
+    *
+    intc_2 // 2
+    +
+    +
+    dig 2
+    pushint 57
+    extract_uint16 // on error: invalid tuple encoding
+    dup
+    dig 2
+    ==
+    assert // invalid tail pointer at index 8 of (uint8[32],(len+utf8[]),(len+utf8[]),uint8,uint64,uint64,(len+uint8[32][]),(len+uint8[32][]),(len+uint64[]),(len+(len+(len+uint8[])[])[]))
+    dig 3
+    swap
+    dig 3
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 8
+    *
+    intc_2 // 2
+    +
+    +
+    dup
+    bury 15
+    dig 2
+    pushint 59
+    extract_uint16 // on error: invalid tuple encoding
+    dup
+    uncover 2
+    ==
+    assert // invalid tail pointer at index 9 of (uint8[32],(len+utf8[]),(len+utf8[]),uint8,uint64,uint64,(len+uint8[32][]),(len+uint8[32][]),(len+uint64[]),(len+(len+(len+uint8[])[])[]))
+    swap
+    substring3
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    bury 12
+    intc_2 // 2
+    *
+    cover 2
+    extract 2 0
+    bury 16
+    intc_0 // 0
+
+batch_deploy_trex_suite_for_header@3:
+    // smart_contracts/factory/trex_gateway.py:162
+    // @arc4.abimethod
+    dup
+    dig 12
+    <
+    bz batch_deploy_trex_suite_after_for@10
+    dup
+    intc_2 // 2
+    *
+    dig 17
+    dup
+    uncover 2
+    extract_uint16 // on error: invalid array encoding
+    dup
+    dig 5
+    ==
+    assert // invalid tail pointer for (len+(len+(len+uint8[])[])[])
+    dig 1
+    len
+    substring3
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    bury 13
+    intc_2 // 2
+    *
+    cover 4
+    extract 2 0
+    cover 2
+    intc_0 // 0
+
+batch_deploy_trex_suite_for_header@5:
+    // smart_contracts/factory/trex_gateway.py:162
+    // @arc4.abimethod
+    dup
+    dig 14
+    <
+    bz batch_deploy_trex_suite_after_for@8
+    dup
+    intc_2 // 2
+    *
+    dig 4
+    dup
+    uncover 2
+    extract_uint16 // on error: invalid array encoding
+    dup
+    uncover 8
+    dup
+    cover 4
+    ==
+    assert // invalid tail pointer for (len+(len+uint8[])[])
+    dig 1
+    len
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    +
+    cover 5
+    intc_1 // 1
+    +
+    b batch_deploy_trex_suite_for_header@5
+
+batch_deploy_trex_suite_after_for@8:
+    pop
+    uncover 2
+    pop
+    // smart_contracts/factory/trex_gateway.py:162
+    // @arc4.abimethod
+    uncover 3
+    intc_2 // 2
+    +
+    uncover 3
+    +
+    cover 2
+    intc_1 // 1
+    +
+    b batch_deploy_trex_suite_for_header@3
+
+batch_deploy_trex_suite_after_for@10:
+    pop
+    // smart_contracts/factory/trex_gateway.py:162
+    // @arc4.abimethod
+    swap
+    intc_2 // 2
+    +
+    dig 12
+    +
+    uncover 2
+    +
+    swap
+    intc_1 // 1
+    +
+    b batch_deploy_trex_suite_for_header@1
+
+batch_deploy_trex_suite_after_for@12:
+    pop
+    // smart_contracts/factory/trex_gateway.py:162
+    // @arc4.abimethod
+    intc_2 // 2
+    +
+    dig 4
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<smart_contracts.common.interfaces.TokenDetails>
+    txna ApplicationArgs 2
+    dup
+    bury 12
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 4
+    intc_2 // 2
+    *
+    swap
+    dup
+    len
+    bury 8
+    extract 2 0
+    bury 14
+    intc_0 // 0
+
+batch_deploy_trex_suite_for_header@13:
+    // smart_contracts/factory/trex_gateway.py:162
+    // @arc4.abimethod
+    dup
+    dig 5
+    <
+    bz batch_deploy_trex_suite_after_for@20
+    dup
+    intc_2 // 2
+    *
+    dig 15
+    dup
+    uncover 2
+    extract_uint16 // on error: invalid array encoding
+    dup
+    dig 4
+    ==
+    assert // invalid tail pointer for (len+((len+uint256[]),(len+uint64[]),(len+(len+uint256[])[]))[])
+    dig 1
+    len
+    substring3
+    dup
+    len
+    dig 1
+    intc_0 // 0
+    extract_uint16 // on error: invalid tuple encoding
+    dup
+    pushint 6
+    ==
+    assert // invalid tail pointer at index 0 of ((len+uint256[]),(len+uint64[]),(len+(len+uint256[])[]))
+    dig 2
+    swap
+    dig 2
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_3 // 32
+    *
+    pushint 8
+    +
+    dig 2
+    intc_2 // 2
+    extract_uint16 // on error: invalid tuple encoding
+    dup
+    dig 2
+    ==
+    assert // invalid tail pointer at index 1 of ((len+uint256[]),(len+uint64[]),(len+(len+uint256[])[]))
+    dig 3
+    swap
+    dig 3
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 8
+    *
+    intc_2 // 2
+    +
+    +
+    dup
+    cover 7
+    dig 2
+    pushint 4
+    extract_uint16 // on error: invalid tuple encoding
+    dup
+    uncover 2
+    ==
+    assert // invalid tail pointer at index 2 of ((len+uint256[]),(len+uint64[]),(len+(len+uint256[])[]))
+    swap
+    substring3
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    bury 15
+    intc_2 // 2
+    *
+    cover 2
+    extract 2 0
+    swap
+    intc_0 // 0
+
+batch_deploy_trex_suite_for_header@15:
+    // smart_contracts/factory/trex_gateway.py:162
+    // @arc4.abimethod
+    dup
+    dig 16
+    <
+    bz batch_deploy_trex_suite_after_for@18
+    dup
+    intc_2 // 2
+    *
+    dig 3
+    dup
+    uncover 2
+    extract_uint16 // on error: invalid array encoding
+    dup
+    uncover 6
+    dup
+    cover 4
+    ==
+    assert // invalid tail pointer for (len+(len+uint256[])[])
+    dig 1
+    len
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_3 // 32
+    *
+    intc_2 // 2
+    +
+    +
+    cover 3
+    intc_1 // 1
+    +
+    b batch_deploy_trex_suite_for_header@15
+
+batch_deploy_trex_suite_after_for@18:
+    pop
+    bury 1
+    // smart_contracts/factory/trex_gateway.py:162
+    // @arc4.abimethod
+    swap
+    intc_2 // 2
+    +
+    uncover 5
+    +
+    uncover 2
+    +
+    swap
+    intc_1 // 1
+    +
+    b batch_deploy_trex_suite_for_header@13
+
+batch_deploy_trex_suite_after_for@20:
+    pop
+    // smart_contracts/factory/trex_gateway.py:162
+    // @arc4.abimethod
+    intc_2 // 2
+    +
+    dig 6
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<smart_contracts.common.interfaces.ClaimDetails>
+    // smart_contracts/factory/trex_gateway.py:165
+    // assert token_details.length <= 5, err.BATCH_MAX
+    dig 1
+    dup
+    pushint 5
+    <=
+    assert // BatchMaxLengthExceeded
+    // smart_contracts/factory/trex_gateway.py:166
+    // assert token_details.length == claim_details.length, err.LENGTH_MISMATCH
+    uncover 3
+    ==
+    assert // array lengths differ
+    // smart_contracts/factory/trex_gateway.py:167
+    // caller = Txn.sender
+    txn Sender
+    dup
+    // smart_contracts/factory/trex_gateway.py:168
+    // public = self.public_deployment.value == 1
+    intc_0 // 0
+    bytec_3 // "public"
+    app_global_get_ex
+    assert // check self.public_deployment exists
+    intc_1 // 1
+    ==
+    dup
+    uncover 2
+    // smart_contracts/factory/trex_gateway.py:169
+    // is_deployer = self.deployers.get(caller, default=False)
+    bytec 8 // 0x64
+    swap
+    concat
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    dup
+    cover 2
+    // smart_contracts/factory/trex_gateway.py:170
+    // assert public or is_deployer, err.PUBLIC_NOT_ALLOWED
+    ||
+    assert // PublicDeploymentsNotAllowed
+    // smart_contracts/factory/trex_gateway.py:171
+    // total_fee = UInt64(0)
+    intc_0 // 0
+    bury 9
+    // smart_contracts/factory/trex_gateway.py:172
+    // for i in urange(token_details.length):
+    intc_0 // 0
+
+batch_deploy_trex_suite_for_header@22:
+    // smart_contracts/factory/trex_gateway.py:172
+    // for i in urange(token_details.length):
+    dup
+    dig 6
+    <
+    bz batch_deploy_trex_suite_after_for@34
+    // smart_contracts/factory/trex_gateway.py:174
+    // assert not public or caller == details.owner.native or is_deployer, err.CANNOT_DEPLOY_ON_BEHALF
+    dig 2
+    bz batch_deploy_trex_suite_bool_true@26
+    // smart_contracts/factory/trex_gateway.py:173-174
+    // details = token_details[i].copy()
+    // assert not public or caller == details.owner.native or is_deployer, err.CANNOT_DEPLOY_ON_BEHALF
+    dig 4
+    dig 1
+    callsub dynamic_array_read_dynamic_element
+    extract 0 32
+    // smart_contracts/factory/trex_gateway.py:174
+    // assert not public or caller == details.owner.native or is_deployer, err.CANNOT_DEPLOY_ON_BEHALF
+    dig 4
+    ==
+    bnz batch_deploy_trex_suite_bool_true@26
+    dig 1
+    bz batch_deploy_trex_suite_bool_false@27
+
+batch_deploy_trex_suite_bool_true@26:
+    intc_1 // 1
+
+batch_deploy_trex_suite_bool_merge@28:
+    // smart_contracts/factory/trex_gateway.py:174
+    // assert not public or caller == details.owner.native or is_deployer, err.CANNOT_DEPLOY_ON_BEHALF
+    assert // PublicCannotDeployOnBehalf
+    // smart_contracts/factory/trex_gateway.py:175
+    // if self.fee_enabled.value == 1 and self.fee_amount.value > 0 and self.discounts.get(caller, default=UInt64(0)) < 10_000:
+    intc_0 // 0
+    bytec 4 // "fee_enabled"
+    app_global_get_ex
+    assert // check self.fee_enabled exists
+    intc_1 // 1
+    ==
+    bz batch_deploy_trex_suite_after_if_else@32
+    intc_0 // 0
+    bytec 5 // "fee"
+    app_global_get_ex
+    assert // check self.fee_amount exists
+    bz batch_deploy_trex_suite_after_if_else@32
+    bytec 9 // 0x63
+    dig 4
+    concat
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    intc 4 // 10000
+    <
+    bz batch_deploy_trex_suite_after_if_else@32
+    // smart_contracts/factory/trex_gateway.py:176
+    // total_fee += self.calculate_fee(arc4.Address(caller))
+    dig 3
+    callsub smart_contracts.factory.trex_gateway.TREXGateway.calculate_fee
+    dig 10
+    +
+    bury 10
+
+batch_deploy_trex_suite_after_if_else@32:
+    // smart_contracts/factory/trex_gateway.py:172
+    // for i in urange(token_details.length):
+    intc_1 // 1
+    +
+    b batch_deploy_trex_suite_for_header@22
+
+batch_deploy_trex_suite_bool_false@27:
+    intc_0 // 0
+    b batch_deploy_trex_suite_bool_merge@28
+
+batch_deploy_trex_suite_after_for@34:
+    popn 3
+    // smart_contracts/factory/trex_gateway.py:177
+    // if total_fee > 0:
+    dig 6
+    bz batch_deploy_trex_suite_after_if_else@36
+    // smart_contracts/factory/trex_gateway.py:178
+    // self._assert_fee_paid(caller, total_fee)
+    dup
+    dig 7
+    callsub _assert_fee_paid
+
+batch_deploy_trex_suite_after_if_else@36:
+    // smart_contracts/factory/trex_gateway.py:179
+    // for i in urange(token_details.length):
+    intc_0 // 0
+
+batch_deploy_trex_suite_for_header@37:
+    // smart_contracts/factory/trex_gateway.py:179
+    // for i in urange(token_details.length):
+    dup
+    dig 4
+    <
+    bz batch_deploy_trex_suite_after_for@41
+    // smart_contracts/factory/trex_gateway.py:180
+    // details = token_details[i].copy()
+    dig 2
+    dup
+    dig 2
+    callsub dynamic_array_read_dynamic_element
+    // smart_contracts/factory/trex_gateway.py:180-181
+    // details = token_details[i].copy()
+    // salt = arc4.String.from_bytes(arc4.UInt16(66 + details.name.native.bytes.length).bytes + hex_of(details.owner.bytes)
+    dig 1
+    dig 3
+    callsub dynamic_array_read_dynamic_element
+    dup
+    intc_3 // 32
+    extract_uint16
+    dig 1
+    pushint 34
+    extract_uint16
+    substring3
+    // smart_contracts/factory/trex_gateway.py:181
+    // salt = arc4.String.from_bytes(arc4.UInt16(66 + details.name.native.bytes.length).bytes + hex_of(details.owner.bytes)
+    extract 2 0
+    dup
+    len
+    pushint 66
+    +
+    itob
+    dup
+    bitlen
+    pushint 16
+    <=
+    assert // overflow
+    extract 6 2
+    // smart_contracts/factory/trex_gateway.py:180-181
+    // details = token_details[i].copy()
+    // salt = arc4.String.from_bytes(arc4.UInt16(66 + details.name.native.bytes.length).bytes + hex_of(details.owner.bytes)
+    uncover 3
+    dig 4
+    callsub dynamic_array_read_dynamic_element
+    extract 0 32
+    // smart_contracts/factory/trex_gateway.py:181
+    // salt = arc4.String.from_bytes(arc4.UInt16(66 + details.name.native.bytes.length).bytes + hex_of(details.owner.bytes)
+    dup
+    callsub hex_of
+    uncover 2
+    swap
+    concat
+    // smart_contracts/factory/trex_gateway.py:181-182
+    // salt = arc4.String.from_bytes(arc4.UInt16(66 + details.name.native.bytes.length).bytes + hex_of(details.owner.bytes)
+    //                               + details.name.native.bytes)
+    uncover 2
+    concat
+    // smart_contracts/factory/trex_gateway.py:183
+    // arc4.abi_call(ITREXFactoryDeploy.deploy_trex_suite, salt, details, claim_details[i].copy(), app_id=self.factory.value, fee=0)
+    itxn_begin
+    dig 15
+    dig 4
+    callsub dynamic_array_read_dynamic_element
+    intc_0 // 0
+    bytec_2 // "factory"
+    app_global_get_ex
+    assert // check self.factory exists
+    itxn_field ApplicationID
+    bytec 17 // method "deploy_trex_suite(string,(address,string,string,uint8,uint64,uint64,address[],address[],uint64[],byte[][][]),(uint256[],uint64[],uint256[][]))uint64"
+    itxn_field ApplicationArgs
+    swap
+    itxn_field ApplicationArgs
+    uncover 2
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    extract 4 0
+    len
+    pushint 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/factory/trex_gateway.py:184
+    // arc4.emit("GatewaySuiteDeploymentProcessed(address,address,uint64)", arc4.Address(caller), details.owner, arc4.UInt64(0))
+    intc_0 // 0
+    itob
+    dig 3
+    uncover 2
+    concat
+    swap
+    concat
+    bytec 18 // method "GatewaySuiteDeploymentProcessed(address,address,uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/factory/trex_gateway.py:179
+    // for i in urange(token_details.length):
+    intc_1 // 1
+    +
+    b batch_deploy_trex_suite_for_header@37
+
+batch_deploy_trex_suite_after_for@41:
+    // smart_contracts/factory/trex_gateway.py:162
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.factory.trex_gateway.TREXGateway.get_public_deployment_status[routing]() -> void:
+get_public_deployment_status:
+    // smart_contracts/factory/trex_gateway.py:202
+    // return self.public_deployment.value == 1
+    intc_0 // 0
+    bytec_3 // "public"
+    app_global_get_ex
+    assert // check self.public_deployment exists
+    intc_1 // 1
+    ==
+    // smart_contracts/factory/trex_gateway.py:200
+    // @arc4.abimethod(readonly=True)
+    bytec 10 // 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.factory.trex_gateway.TREXGateway.get_factory[routing]() -> void:
+get_factory:
+    // smart_contracts/factory/trex_gateway.py:206
+    // return self.factory.value
+    intc_0 // 0
+    bytec_2 // "factory"
+    app_global_get_ex
+    assert // check self.factory exists
+    // smart_contracts/factory/trex_gateway.py:204
+    // @arc4.abimethod(readonly=True)
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.factory.trex_gateway.TREXGateway.get_deployment_fee[routing]() -> void:
+get_deployment_fee:
+    // smart_contracts/factory/trex_gateway.py:210
+    // return arc4.Tuple((arc4.UInt64(self.fee_amount.value), arc4.UInt64(self.fee_asset.value), arc4.Address(self.fee_collector.value)))
+    intc_0 // 0
+    bytec 5 // "fee"
+    app_global_get_ex
+    assert // check self.fee_amount exists
+    itob
+    intc_0 // 0
+    bytec 6 // "fee_asset"
+    app_global_get_ex
+    assert // check self.fee_asset exists
+    itob
+    intc_0 // 0
+    bytec 7 // "fee_collector"
+    app_global_get_ex
+    assert // check self.fee_collector exists
+    cover 2
+    concat
+    swap
+    concat
+    // smart_contracts/factory/trex_gateway.py:208
+    // @arc4.abimethod(readonly=True)
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.factory.trex_gateway.TREXGateway.is_deployment_fee_enabled[routing]() -> void:
+is_deployment_fee_enabled:
+    // smart_contracts/factory/trex_gateway.py:214
+    // return self.fee_enabled.value == 1
+    intc_0 // 0
+    bytec 4 // "fee_enabled"
+    app_global_get_ex
+    assert // check self.fee_enabled exists
+    intc_1 // 1
+    ==
+    // smart_contracts/factory/trex_gateway.py:212
+    // @arc4.abimethod(readonly=True)
+    bytec 10 // 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.factory.trex_gateway.TREXGateway.is_deployer[routing]() -> void:
+is_deployer:
+    // smart_contracts/factory/trex_gateway.py:216
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/factory/trex_gateway.py:218
+    // return self.deployers.get(deployer.native, default=False)
+    bytec 8 // 0x64
+    swap
+    concat
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    // smart_contracts/factory/trex_gateway.py:216
+    // @arc4.abimethod(readonly=True)
+    bytec 10 // 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.factory.trex_gateway.TREXGateway.calculate_fee[routing]() -> void:
+calculate_fee:
+    // smart_contracts/factory/trex_gateway.py:220
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    callsub smart_contracts.factory.trex_gateway.TREXGateway.calculate_fee
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.AgentRole.add_agent[routing]() -> void:
+add_agent:
+    // smart_contracts/common/roles.py:72
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/common/roles.py:74
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/common/roles.py:67
+    // assert agent != Global.zero_address, err.ZERO_ADDRESS
+    dup
+    global ZeroAddress
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/common/roles.py:68
+    // assert not self._is_agent(agent), err.ALREADY_AGENT
+    dup
+    callsub _is_agent
+    !
+    assert // Roles: account already has role
+    // smart_contracts/common/roles.py:69
+    // self.agents[agent] = True
+    bytec 12 // 0x6167
+    dig 1
+    concat
+    intc_1 // 1
+    itob
+    box_put
+    // smart_contracts/common/roles.py:70
+    // arc4.emit("AgentAdded(address)", arc4.Address(agent))
+    pushbytes 0x6a3d337c // method "AgentAdded(address)"
+    swap
+    concat
+    log
+    // smart_contracts/common/roles.py:72
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.AgentRole.remove_agent[routing]() -> void:
+remove_agent:
+    // smart_contracts/common/roles.py:77
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/common/roles.py:79
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/common/roles.py:80
+    // assert agent.native != Global.zero_address, err.ZERO_ADDRESS
+    dup
+    global ZeroAddress
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/common/roles.py:81
+    // assert self._is_agent(agent.native), err.NOT_AN_AGENT
+    dup
+    callsub _is_agent
+    assert // Roles: account does not have role
+    // smart_contracts/common/roles.py:82
+    // del self.agents[agent.native]
+    bytec 12 // 0x6167
+    dig 1
+    concat
+    box_del
+    pop
+    // smart_contracts/common/roles.py:83
+    // arc4.emit("AgentRemoved(address)", agent)
+    pushbytes 0x5b54642f // method "AgentRemoved(address)"
+    swap
+    concat
+    log
+    // smart_contracts/common/roles.py:77
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.AgentRole.is_agent[routing]() -> void:
+is_agent:
+    // smart_contracts/common/roles.py:85
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/common/roles.py:87
+    // return self._is_agent(agent.native)
+    callsub _is_agent
+    // smart_contracts/common/roles.py:85
+    // @arc4.abimethod(readonly=True)
+    bytec 10 // 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.Ownable.get_owner[routing]() -> void:
+get_owner:
+    // smart_contracts/common/roles.py:36
+    // return arc4.Address(self.owner.value)
+    intc_0 // 0
+    bytec_1 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    // smart_contracts/common/roles.py:34
+    // @arc4.abimethod(readonly=True, name="owner")
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.Ownable.transfer_ownership[routing]() -> void:
+transfer_ownership:
+    // smart_contracts/common/roles.py:38
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/common/roles.py:40
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/common/roles.py:41
+    // assert new_owner.native != Global.zero_address, err.ZERO_ADDRESS
+    dup
+    global ZeroAddress
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/common/roles.py:42
+    // arc4.emit("OwnershipTransferred(address,address)", arc4.Address(self.owner.value), new_owner)
+    intc_0 // 0
+    bytec_1 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid size
+    dig 1
+    concat
+    bytec 11 // method "OwnershipTransferred(address,address)"
+    swap
+    concat
+    log
+    // smart_contracts/common/roles.py:43
+    // self.owner.value = new_owner.native
+    bytec_1 // "owner"
+    swap
+    app_global_put
+    // smart_contracts/common/roles.py:38
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.Ownable.renounce_ownership[routing]() -> void:
+renounce_ownership:
+    // smart_contracts/common/roles.py:47
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/common/roles.py:48
+    // arc4.emit("OwnershipTransferred(address,address)", arc4.Address(self.owner.value), arc4.Address(Global.zero_address))
+    intc_0 // 0
+    bytec_1 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid size
+    global ZeroAddress
+    concat
+    bytec 11 // method "OwnershipTransferred(address,address)"
+    swap
+    concat
+    log
+    // smart_contracts/common/roles.py:49
+    // self.owner.value = Global.zero_address
+    bytec_1 // "owner"
+    global ZeroAddress
+    app_global_put
+    // smart_contracts/common/roles.py:45
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.factory.trex_gateway.TREXGateway.only_admin() -> void:
+only_admin:
+    // smart_contracts/factory/trex_gateway.py:40
+    // assert self._is_agent(Txn.sender) or Txn.sender == self.owner.value, err.ONLY_ADMIN
+    txn Sender
+    callsub _is_agent
+    bnz only_admin_bool_true@2
+    txn Sender
+    intc_0 // 0
+    bytec_1 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    ==
+    bz only_admin_bool_false@3
+
+only_admin_bool_true@2:
+    intc_1 // 1
+
+only_admin_bool_merge@4:
+    // smart_contracts/factory/trex_gateway.py:40
+    // assert self._is_agent(Txn.sender) or Txn.sender == self.owner.value, err.ONLY_ADMIN
+    assert // OnlyAdminCall
+    retsub
+
+only_admin_bool_false@3:
+    intc_0 // 0
+    b only_admin_bool_merge@4
+
+
+// smart_contracts.factory.trex_gateway.TREXGateway._add_deployer(deployer: bytes) -> void:
+_add_deployer:
+    // smart_contracts/factory/trex_gateway.py:86-87
+    // @subroutine
+    // def _add_deployer(self, deployer: Account) -> None:
+    proto 1 0
+    // smart_contracts/factory/trex_gateway.py:88
+    // assert not self.deployers.get(deployer, default=False), err.DEPLOYER_EXISTS
+    bytec 8 // 0x64
+    frame_dig -1
+    concat
+    dup
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    !
+    assert // DeployerAlreadyExists
+    // smart_contracts/factory/trex_gateway.py:89
+    // self.deployers[deployer] = True
+    intc_1 // 1
+    itob
+    box_put
+    // smart_contracts/factory/trex_gateway.py:90
+    // arc4.emit("DeployerAdded(address)", arc4.Address(deployer))
+    pushbytes 0x97a5f512 // method "DeployerAdded(address)"
+    frame_dig -1
+    concat
+    log
+    retsub
+
+
+// smart_contracts.factory.trex_gateway.TREXGateway._remove_deployer(deployer: bytes) -> void:
+_remove_deployer:
+    // smart_contracts/factory/trex_gateway.py:92-93
+    // @subroutine
+    // def _remove_deployer(self, deployer: Account) -> None:
+    proto 1 0
+    // smart_contracts/factory/trex_gateway.py:94
+    // assert self.deployers.get(deployer, default=False), err.DEPLOYER_NOT_EXISTS
+    bytec 8 // 0x64
+    frame_dig -1
+    concat
+    dup
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    assert // DeployerDoesNotExist
+    // smart_contracts/factory/trex_gateway.py:95
+    // del self.deployers[deployer]
+    box_del
+    pop
+    // smart_contracts/factory/trex_gateway.py:96
+    // arc4.emit("DeployerRemoved(address)", arc4.Address(deployer))
+    pushbytes 0xe56fc561 // method "DeployerRemoved(address)"
+    frame_dig -1
+    concat
+    log
+    retsub
+
+
+// smart_contracts.factory.trex_gateway.TREXGateway._apply_discount(deployer: bytes, discount: uint64) -> void:
+_apply_discount:
+    // smart_contracts/factory/trex_gateway.py:98-99
+    // @subroutine
+    // def _apply_discount(self, deployer: Account, discount: UInt64) -> None:
+    proto 2 0
+    // smart_contracts/factory/trex_gateway.py:100
+    // assert discount <= 10_000, err.DISCOUNT_RANGE
+    frame_dig -1
+    intc 4 // 10000
+    <=
+    assert // DiscountOutOfRange
+    // smart_contracts/factory/trex_gateway.py:101
+    // self.discounts[deployer] = discount
+    bytec 9 // 0x63
+    frame_dig -2
+    concat
+    frame_dig -1
+    itob
+    swap
+    dig 1
+    box_put
+    // smart_contracts/factory/trex_gateway.py:102
+    // arc4.emit("FeeDiscountApplied(address,uint64)", arc4.Address(deployer), arc4.UInt64(discount))
+    frame_dig -2
+    swap
+    concat
+    pushbytes 0x5dbb7576 // method "FeeDiscountApplied(address,uint64)"
+    swap
+    concat
+    log
+    retsub
+
+
+// smart_contracts.factory.trex_gateway.TREXGateway._assert_fee_paid(payer: bytes, amount: uint64) -> void:
+_assert_fee_paid:
+    // smart_contracts/factory/trex_gateway.py:186-187
+    // @subroutine
+    // def _assert_fee_paid(self, payer: Account, amount: UInt64) -> None:
+    proto 2 0
+    // smart_contracts/factory/trex_gateway.py:188
+    // assert Txn.group_index > 0, err.FEE_NOT_PAID
+    txn GroupIndex
+    assert // deployment fee payment missing
+    // smart_contracts/factory/trex_gateway.py:189
+    // idx = Txn.group_index - 1
+    txn GroupIndex
+    intc_1 // 1
+    -
+    // smart_contracts/factory/trex_gateway.py:190
+    // if self.fee_asset.value == 0:
+    intc_0 // 0
+    bytec 6 // "fee_asset"
+    app_global_get_ex
+    assert // check self.fee_asset exists
+    bnz _assert_fee_paid_else_body@7
+    // smart_contracts/factory/trex_gateway.py:191
+    // pay = gtxn.PaymentTransaction(idx)
+    frame_dig 0
+    dup
+    gtxns TypeEnum
+    intc_1 // pay
+    ==
+    assert // transaction type is pay
+    // smart_contracts/factory/trex_gateway.py:192
+    // assert pay.sender == payer and pay.receiver == self.fee_collector.value and pay.amount >= amount, err.FEE_NOT_PAID
+    gtxns Sender
+    frame_dig -2
+    ==
+    bz _assert_fee_paid_bool_false@5
+    frame_dig 0
+    gtxns Receiver
+    intc_0 // 0
+    bytec 7 // "fee_collector"
+    app_global_get_ex
+    assert // check self.fee_collector exists
+    ==
+    bz _assert_fee_paid_bool_false@5
+    frame_dig 0
+    gtxns Amount
+    frame_dig -1
+    >=
+    bz _assert_fee_paid_bool_false@5
+    intc_1 // 1
+
+_assert_fee_paid_bool_merge@6:
+    // smart_contracts/factory/trex_gateway.py:192
+    // assert pay.sender == payer and pay.receiver == self.fee_collector.value and pay.amount >= amount, err.FEE_NOT_PAID
+    assert // deployment fee payment missing
+    retsub
+
+_assert_fee_paid_bool_false@5:
+    intc_0 // 0
+    b _assert_fee_paid_bool_merge@6
+
+_assert_fee_paid_else_body@7:
+    // smart_contracts/factory/trex_gateway.py:194
+    // axfer = gtxn.AssetTransferTransaction(idx)
+    frame_dig 0
+    dup
+    gtxns TypeEnum
+    pushint 4 // axfer
+    ==
+    assert // transaction type is axfer
+    // smart_contracts/factory/trex_gateway.py:195
+    // assert (axfer.sender == payer and axfer.asset_receiver == self.fee_collector.value and axfer.asset_amount >= amount
+    gtxns Sender
+    frame_dig -2
+    ==
+    // smart_contracts/factory/trex_gateway.py:195-196
+    // assert (axfer.sender == payer and axfer.asset_receiver == self.fee_collector.value and axfer.asset_amount >= amount
+    //         and axfer.xfer_asset.id == self.fee_asset.value), err.FEE_NOT_PAID
+    bz _assert_fee_paid_bool_false@12
+    // smart_contracts/factory/trex_gateway.py:195
+    // assert (axfer.sender == payer and axfer.asset_receiver == self.fee_collector.value and axfer.asset_amount >= amount
+    frame_dig 0
+    gtxns AssetReceiver
+    intc_0 // 0
+    bytec 7 // "fee_collector"
+    app_global_get_ex
+    assert // check self.fee_collector exists
+    ==
+    // smart_contracts/factory/trex_gateway.py:195-196
+    // assert (axfer.sender == payer and axfer.asset_receiver == self.fee_collector.value and axfer.asset_amount >= amount
+    //         and axfer.xfer_asset.id == self.fee_asset.value), err.FEE_NOT_PAID
+    bz _assert_fee_paid_bool_false@12
+    // smart_contracts/factory/trex_gateway.py:195
+    // assert (axfer.sender == payer and axfer.asset_receiver == self.fee_collector.value and axfer.asset_amount >= amount
+    frame_dig 0
+    gtxns AssetAmount
+    frame_dig -1
+    >=
+    // smart_contracts/factory/trex_gateway.py:195-196
+    // assert (axfer.sender == payer and axfer.asset_receiver == self.fee_collector.value and axfer.asset_amount >= amount
+    //         and axfer.xfer_asset.id == self.fee_asset.value), err.FEE_NOT_PAID
+    bz _assert_fee_paid_bool_false@12
+    // smart_contracts/factory/trex_gateway.py:196
+    // and axfer.xfer_asset.id == self.fee_asset.value), err.FEE_NOT_PAID
+    frame_dig 0
+    gtxns XferAsset
+    intc_0 // 0
+    bytec 6 // "fee_asset"
+    app_global_get_ex
+    assert // check self.fee_asset exists
+    ==
+    // smart_contracts/factory/trex_gateway.py:195-196
+    // assert (axfer.sender == payer and axfer.asset_receiver == self.fee_collector.value and axfer.asset_amount >= amount
+    //         and axfer.xfer_asset.id == self.fee_asset.value), err.FEE_NOT_PAID
+    bz _assert_fee_paid_bool_false@12
+    intc_1 // 1
+
+_assert_fee_paid_bool_merge@13:
+    // smart_contracts/factory/trex_gateway.py:195-196
+    // assert (axfer.sender == payer and axfer.asset_receiver == self.fee_collector.value and axfer.asset_amount >= amount
+    //         and axfer.xfer_asset.id == self.fee_asset.value), err.FEE_NOT_PAID
+    assert // deployment fee payment missing
+    retsub
+
+_assert_fee_paid_bool_false@12:
+    intc_0 // 0
+    b _assert_fee_paid_bool_merge@13
+
+
+// smart_contracts.factory.trex_gateway.TREXGateway.calculate_fee(deployer: bytes) -> uint64:
+smart_contracts.factory.trex_gateway.TREXGateway.calculate_fee:
+    // smart_contracts/factory/trex_gateway.py:220-221
+    // @arc4.abimethod(readonly=True)
+    // def calculate_fee(self, deployer: arc4.Address) -> UInt64:
+    proto 1 1
+    // smart_contracts/factory/trex_gateway.py:222
+    // fee = self.fee_amount.value
+    intc_0 // 0
+    bytec 5 // "fee"
+    app_global_get_ex
+    assert // check self.fee_amount exists
+    // smart_contracts/factory/trex_gateway.py:223
+    // discount = self.discounts.get(deployer.native, default=UInt64(0))
+    bytec 9 // 0x63
+    frame_dig -1
+    concat
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    // smart_contracts/factory/trex_gateway.py:224
+    // return fee - (discount * fee) // 10_000
+    dig 1
+    *
+    intc 4 // 10000
+    /
+    -
+    retsub
+
+
+// smart_contracts.common.roles.AgentRole._is_agent(account: bytes) -> uint64:
+_is_agent:
+    // smart_contracts/common/roles.py:61-62
+    // @subroutine
+    // def _is_agent(self, account: Account) -> bool:
+    proto 1 1
+    // smart_contracts/common/roles.py:63
+    // return self.agents.get(account, default=False)
+    bytec 12 // 0x6167
+    frame_dig -1
+    concat
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    retsub
+
+
+// smart_contracts.common.roles.Ownable.only_owner() -> void:
+only_owner:
+    // smart_contracts/common/roles.py:28
+    // assert Txn.sender == self.owner.value, err.NOT_OWNER
+    txn Sender
+    intc_0 // 0
+    bytec_1 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    ==
+    assert // Ownable: caller is not the owner
+    retsub

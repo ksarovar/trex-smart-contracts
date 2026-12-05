@@ -1,0 +1,12 @@
+pub mod helpers;
+mod test_smoke;
+mod test_token;
+mod test_admin_recovery;
+mod test_identity;
+mod test_compliance;
+mod test_legacy_compliance;
+mod test_onchainid;
+mod test_factory;
+mod test_security;
+mod test_adversarial;
+mod test_e2e;

@@ -1,0 +1,1404 @@
+#pragma version 11
+#pragma typetrack false
+
+// algopy.arc4.ARC4Contract.approval_program() -> uint64:
+main:
+    intcblock 0 1 32 2
+    bytecblock 0x151f7c75 "owner" "id_factory" 0x67 0x72 0x9a223efb 0x85264d7e 0x417574686f72697a65204f4e434841494e4944206465706c6f796d656e74 0x4d11c6dd 0x30313233343536373839616263646566
+    txn ApplicationID
+    bnz main_after_if_else@2
+    // smart_contracts/common/roles.py:18
+    // self.owner = GlobalState(Account(), key="owner")
+    bytec_1 // "owner"
+    global ZeroAddress
+    app_global_put
+    // smart_contracts/onchainid/gateway.py:24
+    // self.id_factory_app = GlobalState(UInt64(0), key="id_factory")
+    bytec_2 // "id_factory"
+    intc_0 // 0
+    app_global_put
+
+main_after_if_else@2:
+    // smart_contracts/onchainid/gateway.py:21
+    // class Gateway(Ownable):
+    txn NumAppArgs
+    bz main_pad@26
+    txn OnCompletion
+    !
+    assert
+    txn ApplicationID
+    bz main_create_NoOp@22
+    pushbytess 0x0f23fe87 0x7c205582 0xf8e8590e 0x6c708b3d 0xb4ad050a 0xea4b688d 0x2926bd07 0x91c16095 0x863b1287 0x0daf1f4e 0x12a3380f 0x2fa511f8 0xb1bbb0a8 // method "approve_signer(byte[20])void", method "revoke_signer(byte[20])void", method "revoke_signature(byte[])void", method "approve_signature(byte[])void", method "deploy_identity_with_salt(address,string,uint256,byte[])uint64", method "deploy_identity_with_salt_and_management_keys(address,string,byte[32][],uint256,byte[])uint64", method "deploy_identity_for_wallet(address)uint64", method "transfer_factory_ownership(address)void", method "call_factory(byte[][])void", method "id_factory()uint64", method "approved_signers(byte[20])bool", method "revoked_signatures(byte[])bool", method "owner()address"
+    bytec 6 // method "transfer_ownership(address)void"
+    pushbytes 0xf25cb2ee // method "renounce_ownership()void"
+    txna ApplicationArgs 0
+    match approve_signer revoke_signer revoke_signature approve_signature deploy_identity_with_salt deploy_identity_with_salt_and_management_keys deploy_identity_for_wallet transfer_factory_ownership call_factory id_factory approved_signers revoked_signatures get_owner transfer_ownership renounce_ownership
+    err
+
+main_create_NoOp@22:
+    // smart_contracts/onchainid/gateway.py:21
+    // class Gateway(Ownable):
+    pushbytes 0x905c1c26 // method "create(uint64,address)void"
+    txna ApplicationArgs 0
+    match create
+    err
+
+main_pad@26:
+    // smart_contracts/common/roles.py:30
+    // @arc4.baremethod(allow_actions=["NoOp"])
+    txn OnCompletion
+    !
+    txn ApplicationID
+    &&
+    return
+
+
+// smart_contracts.common.encoding.abi_string_tail(s: bytes) -> bytes:
+abi_string_tail:
+    // smart_contracts/common/encoding.py:16-17
+    // @subroutine
+    // def abi_string_tail(s: Bytes) -> Bytes:
+    proto 1 1
+    // smart_contracts/common/encoding.py:19
+    // pad = (32 - s.length % 32) % 32
+    frame_dig -1
+    len
+    dup
+    intc_2 // 32
+    %
+    intc_2 // 32
+    swap
+    -
+    intc_2 // 32
+    %
+    // smart_contracts/common/encoding.py:20
+    // return op.bzero(24) + op.itob(s.length) + s + op.bzero(pad)
+    pushint 24
+    bzero
+    uncover 2
+    itob
+    concat
+    frame_dig -1
+    concat
+    swap
+    bzero
+    concat
+    retsub
+
+
+// smart_contracts.onchainid.gateway.Gateway.create[routing]() -> void:
+create:
+    // smart_contracts/onchainid/gateway.py:31
+    // @arc4.abimethod(create="require")
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/onchainid/gateway.py:33
+    // assert id_factory != 0, err.ZERO_ADDRESS
+    dig 1
+    assert // invalid argument - zero address
+    // smart_contracts/common/roles.py:22
+    // assert owner != Global.zero_address, err.ZERO_ADDRESS
+    dup
+    global ZeroAddress
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/common/roles.py:23
+    // self.owner.value = owner
+    bytec_1 // "owner"
+    dig 1
+    app_global_put
+    // smart_contracts/common/roles.py:24
+    // arc4.emit("OwnershipTransferred(address,address)", arc4.Address(Global.zero_address), arc4.Address(owner))
+    global ZeroAddress
+    swap
+    concat
+    bytec 5 // method "OwnershipTransferred(address,address)"
+    swap
+    concat
+    log
+    // smart_contracts/onchainid/gateway.py:35
+    // self.id_factory_app.value = id_factory
+    bytec_2 // "id_factory"
+    swap
+    app_global_put
+    // smart_contracts/onchainid/gateway.py:31
+    // @arc4.abimethod(create="require")
+    intc_1 // 1
+    return
+
+
+// smart_contracts.onchainid.gateway.Gateway.approve_signer[routing]() -> void:
+approve_signer:
+    // smart_contracts/onchainid/gateway.py:46
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 20
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 20>
+    // smart_contracts/onchainid/gateway.py:48
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/onchainid/gateway.py:49
+    // assert signer.bytes != op.bzero(20), err.ZERO_ADDRESS
+    pushint 20
+    bzero
+    dig 1
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/onchainid/gateway.py:50
+    // assert not self.signers.get(signer.bytes, default=False), err.SIGNER_APPROVED
+    bytec_3 // 0x67
+    dig 1
+    concat
+    dup
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    !
+    assert // SignerAlreadyApproved
+    // smart_contracts/onchainid/gateway.py:51
+    // self.signers[signer.bytes] = True
+    intc_1 // 1
+    itob
+    box_put
+    // smart_contracts/onchainid/gateway.py:52
+    // arc4.emit("SignerApproved(byte[20])", signer)
+    pushbytes 0xc6ede245 // method "SignerApproved(byte[20])"
+    swap
+    concat
+    log
+    // smart_contracts/onchainid/gateway.py:46
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.onchainid.gateway.Gateway.revoke_signer[routing]() -> void:
+revoke_signer:
+    // smart_contracts/onchainid/gateway.py:54
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 20
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 20>
+    // smart_contracts/onchainid/gateway.py:56
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/onchainid/gateway.py:57
+    // assert signer.bytes != op.bzero(20), err.ZERO_ADDRESS
+    pushint 20
+    bzero
+    dig 1
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/onchainid/gateway.py:58
+    // assert self.signers.get(signer.bytes, default=False), err.SIGNER_NOT_APPROVED
+    bytec_3 // 0x67
+    dig 1
+    concat
+    dup
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    assert // SignerAlreadyNotApproved
+    // smart_contracts/onchainid/gateway.py:59
+    // del self.signers[signer.bytes]
+    box_del
+    pop
+    // smart_contracts/onchainid/gateway.py:60
+    // arc4.emit("SignerRevoked(byte[20])", signer)
+    pushbytes 0xd266a20f // method "SignerRevoked(byte[20])"
+    swap
+    concat
+    log
+    // smart_contracts/onchainid/gateway.py:54
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.onchainid.gateway.Gateway.revoke_signature[routing]() -> void:
+revoke_signature:
+    // smart_contracts/onchainid/gateway.py:62
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_3 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    // smart_contracts/onchainid/gateway.py:64
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/onchainid/gateway.py:65
+    // k = op.sha256(signature.native)
+    dup
+    extract 2 0
+    sha256
+    // smart_contracts/onchainid/gateway.py:66
+    // assert not self.revoked.get(k, default=False), err.SIGNATURE_REVOKED
+    bytec 4 // 0x72
+    swap
+    concat
+    dup
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    !
+    assert // SignatureAlreadyRevoked
+    // smart_contracts/onchainid/gateway.py:67
+    // self.revoked[k] = True
+    intc_1 // 1
+    itob
+    box_put
+    // smart_contracts/onchainid/gateway.py:68
+    // arc4.emit("SignatureRevoked(byte[])", signature)
+    pushbytes 0xf5f6d6170002
+    swap
+    concat
+    log
+    // smart_contracts/onchainid/gateway.py:62
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.onchainid.gateway.Gateway.approve_signature[routing]() -> void:
+approve_signature:
+    // smart_contracts/onchainid/gateway.py:70
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_3 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    // smart_contracts/onchainid/gateway.py:72
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/onchainid/gateway.py:73
+    // k = op.sha256(signature.native)
+    dup
+    extract 2 0
+    sha256
+    // smart_contracts/onchainid/gateway.py:74
+    // assert self.revoked.get(k, default=False), err.SIGNATURE_NOT_REVOKED
+    bytec 4 // 0x72
+    swap
+    concat
+    dup
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    assert // SignatureNotRevoked
+    // smart_contracts/onchainid/gateway.py:75
+    // del self.revoked[k]
+    box_del
+    pop
+    // smart_contracts/onchainid/gateway.py:76
+    // arc4.emit("SignatureApproved(byte[])", signature)
+    pushbytes 0xd770f83d0002
+    swap
+    concat
+    log
+    // smart_contracts/onchainid/gateway.py:70
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.onchainid.gateway.Gateway.deploy_identity_with_salt[routing]() -> void:
+deploy_identity_with_salt:
+    // smart_contracts/onchainid/gateway.py:80
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_3 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    txna ApplicationArgs 3
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.uint256
+    txna ApplicationArgs 4
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_3 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    // smart_contracts/onchainid/gateway.py:83
+    // assert identity_owner.native != Global.zero_address, err.ZERO_ADDRESS
+    dig 3
+    global ZeroAddress
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/onchainid/gateway.py:84
+    // salt_b = salt.native.bytes
+    dig 2
+    extract 2 0
+    // smart_contracts/common/encoding.py:25
+    // return op.bzero(24) + op.itob(v)
+    pushbytes 0x0000000000000000000000000000000000000000000000000000000000000080
+    // smart_contracts/onchainid/gateway.py:85
+    // head = abi_word(UInt64(128)) + identity_owner.bytes + abi_word(UInt64(128 + 64)) + signature_expiry.bytes
+    dig 5
+    concat
+    // smart_contracts/common/encoding.py:25
+    // return op.bzero(24) + op.itob(v)
+    pushbytes 0x00000000000000000000000000000000000000000000000000000000000000c0
+    // smart_contracts/onchainid/gateway.py:85
+    // head = abi_word(UInt64(128)) + identity_owner.bytes + abi_word(UInt64(128 + 64)) + signature_expiry.bytes
+    concat
+    dig 3
+    concat
+    // smart_contracts/onchainid/gateway.py:86
+    // digest = op.keccak256(head + abi_string_tail(Bytes(AUTHORIZE)) + abi_string_tail(salt_b))
+    bytec 7 // 0x417574686f72697a65204f4e434841494e4944206465706c6f796d656e74
+    callsub abi_string_tail
+    concat
+    swap
+    callsub abi_string_tail
+    concat
+    keccak256
+    // smart_contracts/onchainid/gateway.py:87
+    // self._check(digest, signature_expiry, signature.native)
+    swap
+    extract 2 0
+    swap
+    cover 2
+    callsub _check
+    // smart_contracts/onchainid/gateway.py:88
+    // identity, _t = arc4.abi_call(IIdFactory.create_identity, identity_owner, salt, app_id=self.id_factory_app.value, fee=0)
+    itxn_begin
+    intc_0 // 0
+    bytec_2 // "id_factory"
+    app_global_get_ex
+    assert // check self.id_factory_app exists
+    itxn_field ApplicationID
+    bytec 8 // method "create_identity(address,string)uint64"
+    itxn_field ApplicationArgs
+    swap
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    extract 4 0
+    dup
+    len
+    pushint 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/onchainid/gateway.py:80
+    // @arc4.abimethod
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.onchainid.gateway.Gateway.deploy_identity_with_salt_and_management_keys[routing]() -> void:
+deploy_identity_with_salt_and_management_keys:
+    // smart_contracts/onchainid/gateway.py:91
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    cover 3
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_3 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    txna ApplicationArgs 3
+    dup
+    cover 4
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 4
+    dup
+    intc_2 // 32
+    *
+    intc_3 // 2
+    +
+    uncover 2
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.static_array<arc4.uint8, 32>>
+    txna ApplicationArgs 4
+    dup
+    cover 5
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.uint256
+    txna ApplicationArgs 5
+    dup
+    cover 6
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_3 // 2
+    +
+    swap
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    // smart_contracts/onchainid/gateway.py:95
+    // assert identity_owner.native != Global.zero_address, err.ZERO_ADDRESS
+    global ZeroAddress
+    uncover 3
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/onchainid/gateway.py:96
+    // salt_b = salt.native.bytes
+    swap
+    extract 2 0
+    // smart_contracts/onchainid/gateway.py:97
+    // salt_tail = abi_string_tail(salt_b)
+    callsub abi_string_tail
+    swap
+    // smart_contracts/common/encoding.py:25
+    // return op.bzero(24) + op.itob(v)
+    pushint 24
+    bzero
+    dup
+    uncover 2
+    itob
+    concat
+    // smart_contracts/onchainid/gateway.py:99
+    // for i in urange(management_keys.length):
+    intc_0 // 0
+
+deploy_identity_with_salt_and_management_keys_for_header@2:
+    // smart_contracts/onchainid/gateway.py:99
+    // for i in urange(management_keys.length):
+    dup
+    dig 5
+    <
+    bz deploy_identity_with_salt_and_management_keys_after_for@5
+    // smart_contracts/onchainid/gateway.py:100
+    // keys += management_keys[i].bytes
+    dig 8
+    extract 2 0
+    dig 1
+    intc_2 // 32
+    *
+    intc_2 // 32
+    extract3 // on error: index access is out of bounds
+    uncover 2
+    swap
+    concat
+    swap
+    // smart_contracts/onchainid/gateway.py:99
+    // for i in urange(management_keys.length):
+    intc_1 // 1
+    +
+    b deploy_identity_with_salt_and_management_keys_for_header@2
+
+deploy_identity_with_salt_and_management_keys_after_for@5:
+    pop
+    uncover 3
+    pop
+    // smart_contracts/common/encoding.py:25
+    // return op.bzero(24) + op.itob(v)
+    pushbytes 0x00000000000000000000000000000000000000000000000000000000000000a0
+    // smart_contracts/onchainid/gateway.py:102
+    // head = (abi_word(UInt64(160)) + identity_owner.bytes + abi_word(off2) + abi_word(off2 + salt_tail.length)
+    uncover 6
+    dup
+    cover 2
+    concat
+    // smart_contracts/common/encoding.py:25
+    // return op.bzero(24) + op.itob(v)
+    pushbytes 0x00000000000000000000000000000000000000000000000000000000000000e0
+    // smart_contracts/onchainid/gateway.py:102
+    // head = (abi_word(UInt64(160)) + identity_owner.bytes + abi_word(off2) + abi_word(off2 + salt_tail.length)
+    concat
+    uncover 4
+    dup
+    cover 2
+    len
+    // smart_contracts/onchainid/gateway.py:101
+    // off2 = UInt64(160 + 64)
+    pushint 224
+    // smart_contracts/onchainid/gateway.py:102
+    // head = (abi_word(UInt64(160)) + identity_owner.bytes + abi_word(off2) + abi_word(off2 + salt_tail.length)
+    +
+    // smart_contracts/common/encoding.py:25
+    // return op.bzero(24) + op.itob(v)
+    itob
+    uncover 5
+    swap
+    concat
+    // smart_contracts/onchainid/gateway.py:102
+    // head = (abi_word(UInt64(160)) + identity_owner.bytes + abi_word(off2) + abi_word(off2 + salt_tail.length)
+    concat
+    // smart_contracts/onchainid/gateway.py:102-103
+    // head = (abi_word(UInt64(160)) + identity_owner.bytes + abi_word(off2) + abi_word(off2 + salt_tail.length)
+    //         + signature_expiry.bytes)
+    uncover 4
+    dup
+    cover 2
+    concat
+    // smart_contracts/onchainid/gateway.py:104
+    // digest = op.keccak256(head + abi_string_tail(Bytes(AUTHORIZE)) + salt_tail + keys)
+    bytec 7 // 0x417574686f72697a65204f4e434841494e4944206465706c6f796d656e74
+    callsub abi_string_tail
+    concat
+    uncover 2
+    concat
+    uncover 3
+    concat
+    keccak256
+    // smart_contracts/onchainid/gateway.py:105
+    // self._check(digest, signature_expiry, signature.native)
+    uncover 3
+    extract 2 0
+    swap
+    cover 2
+    callsub _check
+    // smart_contracts/onchainid/gateway.py:106-107
+    // identity, _t = arc4.abi_call(IIdFactory.create_identity_with_management_keys, identity_owner, salt, management_keys,
+    //                              app_id=self.id_factory_app.value, fee=0)
+    itxn_begin
+    // smart_contracts/onchainid/gateway.py:107
+    // app_id=self.id_factory_app.value, fee=0)
+    intc_0 // 0
+    bytec_2 // "id_factory"
+    app_global_get_ex
+    assert // check self.id_factory_app exists
+    itxn_field ApplicationID
+    // smart_contracts/onchainid/gateway.py:106
+    // identity, _t = arc4.abi_call(IIdFactory.create_identity_with_management_keys, identity_owner, salt, management_keys,
+    pushbytes 0x0d5c355c // method "create_identity_with_management_keys(address,string,byte[32][])uint64"
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    swap
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    // smart_contracts/onchainid/gateway.py:106-107
+    // identity, _t = arc4.abi_call(IIdFactory.create_identity_with_management_keys, identity_owner, salt, management_keys,
+    //                              app_id=self.id_factory_app.value, fee=0)
+    pushint 6 // appl
+    itxn_field TypeEnum
+    // smart_contracts/onchainid/gateway.py:107
+    // app_id=self.id_factory_app.value, fee=0)
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/onchainid/gateway.py:106-107
+    // identity, _t = arc4.abi_call(IIdFactory.create_identity_with_management_keys, identity_owner, salt, management_keys,
+    //                              app_id=self.id_factory_app.value, fee=0)
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    extract 4 0
+    dup
+    len
+    pushint 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/onchainid/gateway.py:91
+    // @arc4.abimethod
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.onchainid.gateway.Gateway.deploy_identity_for_wallet[routing]() -> void:
+deploy_identity_for_wallet:
+    // smart_contracts/onchainid/gateway.py:110
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    len
+    dup
+    cover 3
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/onchainid/gateway.py:113
+    // assert identity_owner.native != Global.zero_address, err.ZERO_ADDRESS
+    global ZeroAddress
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/common/encoding.py:9
+    // out = Bytes(b"0x")
+    pushbytes 0x3078
+    // smart_contracts/common/encoding.py:10
+    // for i in urange(b.length):
+    intc_0 // 0
+
+deploy_identity_for_wallet_for_header@2:
+    // smart_contracts/common/encoding.py:10
+    // for i in urange(b.length):
+    dup
+    dig 4
+    <
+    bz deploy_identity_for_wallet_after_for@4
+    // smart_contracts/common/encoding.py:11
+    // v = op.getbyte(b, i)
+    dig 2
+    dig 1
+    getbyte
+    // smart_contracts/common/encoding.py:12
+    // out += digits[v // 16] + digits[v % 16]
+    dup
+    pushint 16
+    /
+    // smart_contracts/common/encoding.py:8
+    // digits = Bytes(b"0123456789abcdef")
+    bytec 9 // 0x30313233343536373839616263646566
+    // smart_contracts/common/encoding.py:12
+    // out += digits[v // 16] + digits[v % 16]
+    swap
+    intc_1 // 1
+    extract3
+    swap
+    pushint 16
+    %
+    // smart_contracts/common/encoding.py:8
+    // digits = Bytes(b"0123456789abcdef")
+    bytec 9 // 0x30313233343536373839616263646566
+    // smart_contracts/common/encoding.py:12
+    // out += digits[v // 16] + digits[v % 16]
+    swap
+    intc_1 // 1
+    extract3
+    concat
+    uncover 2
+    swap
+    concat
+    swap
+    // smart_contracts/common/encoding.py:10
+    // for i in urange(b.length):
+    intc_1 // 1
+    +
+    b deploy_identity_for_wallet_for_header@2
+
+deploy_identity_for_wallet_after_for@4:
+    pop
+    // smart_contracts/onchainid/gateway.py:114
+    // salt = arc4.String.from_bytes(arc4.UInt16(66).bytes + hex_of(identity_owner.bytes))
+    pushbytes 0x0042
+    swap
+    concat
+    // smart_contracts/onchainid/gateway.py:115
+    // identity, _t = arc4.abi_call(IIdFactory.create_identity, identity_owner, salt, app_id=self.id_factory_app.value, fee=0)
+    itxn_begin
+    intc_0 // 0
+    bytec_2 // "id_factory"
+    app_global_get_ex
+    assert // check self.id_factory_app exists
+    itxn_field ApplicationID
+    bytec 8 // method "create_identity(address,string)uint64"
+    itxn_field ApplicationArgs
+    swap
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    extract 4 0
+    dup
+    len
+    pushint 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/onchainid/gateway.py:110
+    // @arc4.abimethod
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.onchainid.gateway.Gateway.transfer_factory_ownership[routing]() -> void:
+transfer_factory_ownership:
+    // smart_contracts/onchainid/gateway.py:120
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/onchainid/gateway.py:122
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/onchainid/gateway.py:123
+    // arc4.abi_call(IOwnable.transfer_ownership, new_owner, app_id=self.id_factory_app.value, fee=0)
+    itxn_begin
+    intc_0 // 0
+    bytec_2 // "id_factory"
+    app_global_get_ex
+    assert // check self.id_factory_app exists
+    itxn_field ApplicationID
+    bytec 6 // method "transfer_ownership(address)void"
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/onchainid/gateway.py:120
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.onchainid.gateway.Gateway.call_factory[routing]() -> void:
+call_factory:
+    // smart_contracts/onchainid/gateway.py:125
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 2
+    intc_3 // 2
+    *
+    swap
+    dup
+    len
+    cover 2
+    extract 2 0
+    intc_0 // 0
+
+call_factory_for_header@1:
+    // smart_contracts/onchainid/gateway.py:125
+    // @arc4.abimethod
+    dup
+    dig 5
+    <
+    bz call_factory_after_for@4
+    dup
+    intc_3 // 2
+    *
+    dig 2
+    dup
+    uncover 2
+    extract_uint16 // on error: invalid array encoding
+    dup
+    uncover 5
+    dup
+    cover 4
+    ==
+    assert // invalid tail pointer for (len+(len+uint8[])[])
+    dig 1
+    len
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_3 // 2
+    +
+    +
+    cover 2
+    intc_1 // 1
+    +
+    b call_factory_for_header@1
+
+call_factory_after_for@4:
+    pop
+    // smart_contracts/onchainid/gateway.py:125
+    // @arc4.abimethod
+    swap
+    intc_3 // 2
+    +
+    uncover 2
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.dynamic_array<arc4.uint8>>
+    // smart_contracts/onchainid/gateway.py:128
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/onchainid/gateway.py:129
+    // op.ITxnCreate.begin()
+    itxn_begin
+    // smart_contracts/onchainid/gateway.py:130
+    // op.ITxnCreate.set_type_enum(TransactionType.ApplicationCall)
+    pushint 6 // appl
+    itxn_field TypeEnum
+    // smart_contracts/onchainid/gateway.py:131
+    // op.ITxnCreate.set_application_id(self.id_factory_app.value)
+    intc_0 // 0
+    bytec_2 // "id_factory"
+    app_global_get_ex
+    assert // check self.id_factory_app exists
+    itxn_field ApplicationID
+    // smart_contracts/onchainid/gateway.py:132
+    // for i in urange(app_args.length):
+    intc_0 // 0
+
+call_factory_for_header@6:
+    // smart_contracts/onchainid/gateway.py:132
+    // for i in urange(app_args.length):
+    dup
+    dig 3
+    <
+    dup
+    bz call_factory_after_for@9
+    assert // index out of bounds
+    dup
+    intc_3 // 2
+    *
+    dig 2
+    dup
+    uncover 2
+    extract_uint16
+    dup2
+    extract_uint16
+    intc_3 // 2
+    +
+    extract3
+    // smart_contracts/onchainid/gateway.py:133
+    // op.ITxnCreate.set_application_args(app_args[i].native)
+    extract 2 0
+    itxn_field ApplicationArgs
+    // smart_contracts/onchainid/gateway.py:132
+    // for i in urange(app_args.length):
+    intc_1 // 1
+    +
+    b call_factory_for_header@6
+
+call_factory_after_for@9:
+    // smart_contracts/onchainid/gateway.py:134
+    // op.ITxnCreate.set_fee(0)
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/onchainid/gateway.py:135
+    // op.ITxnCreate.submit()
+    itxn_submit
+    // smart_contracts/onchainid/gateway.py:125
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.onchainid.gateway.Gateway.id_factory[routing]() -> void:
+id_factory:
+    // smart_contracts/onchainid/gateway.py:139
+    // return self.id_factory_app.value
+    intc_0 // 0
+    bytec_2 // "id_factory"
+    app_global_get_ex
+    assert // check self.id_factory_app exists
+    // smart_contracts/onchainid/gateway.py:137
+    // @arc4.abimethod(readonly=True)
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.onchainid.gateway.Gateway.approved_signers[routing]() -> void:
+approved_signers:
+    // smart_contracts/onchainid/gateway.py:141
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 20
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 20>
+    // smart_contracts/onchainid/gateway.py:143
+    // return self.signers.get(signer.bytes, default=False)
+    bytec_3 // 0x67
+    swap
+    concat
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    // smart_contracts/onchainid/gateway.py:141
+    // @arc4.abimethod(readonly=True)
+    pushbytes 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.onchainid.gateway.Gateway.revoked_signatures[routing]() -> void:
+revoked_signatures:
+    // smart_contracts/onchainid/gateway.py:145
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_3 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    // smart_contracts/onchainid/gateway.py:147
+    // return self.revoked.get(op.sha256(signature.native), default=False)
+    extract 2 0
+    sha256
+    bytec 4 // 0x72
+    swap
+    concat
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    // smart_contracts/onchainid/gateway.py:145
+    // @arc4.abimethod(readonly=True)
+    pushbytes 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.Ownable.get_owner[routing]() -> void:
+get_owner:
+    // smart_contracts/common/roles.py:36
+    // return arc4.Address(self.owner.value)
+    intc_0 // 0
+    bytec_1 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    // smart_contracts/common/roles.py:34
+    // @arc4.abimethod(readonly=True, name="owner")
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.Ownable.transfer_ownership[routing]() -> void:
+transfer_ownership:
+    // smart_contracts/common/roles.py:38
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/common/roles.py:40
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/common/roles.py:41
+    // assert new_owner.native != Global.zero_address, err.ZERO_ADDRESS
+    dup
+    global ZeroAddress
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/common/roles.py:42
+    // arc4.emit("OwnershipTransferred(address,address)", arc4.Address(self.owner.value), new_owner)
+    intc_0 // 0
+    bytec_1 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid size
+    dig 1
+    concat
+    bytec 5 // method "OwnershipTransferred(address,address)"
+    swap
+    concat
+    log
+    // smart_contracts/common/roles.py:43
+    // self.owner.value = new_owner.native
+    bytec_1 // "owner"
+    swap
+    app_global_put
+    // smart_contracts/common/roles.py:38
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.Ownable.renounce_ownership[routing]() -> void:
+renounce_ownership:
+    // smart_contracts/common/roles.py:47
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/common/roles.py:48
+    // arc4.emit("OwnershipTransferred(address,address)", arc4.Address(self.owner.value), arc4.Address(Global.zero_address))
+    intc_0 // 0
+    bytec_1 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid size
+    global ZeroAddress
+    concat
+    bytec 5 // method "OwnershipTransferred(address,address)"
+    swap
+    concat
+    log
+    // smart_contracts/common/roles.py:49
+    // self.owner.value = Global.zero_address
+    bytec_1 // "owner"
+    global ZeroAddress
+    app_global_put
+    // smart_contracts/common/roles.py:45
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.onchainid.gateway.Gateway._check(digest: bytes, expiry: bytes, signature: bytes) -> void:
+_check:
+    // smart_contracts/onchainid/gateway.py:37
+    // def _check(self, digest: Bytes, expiry: arc4.UInt256, signature: Bytes) -> None:
+    proto 3 0
+    intc_0 // 0
+    dup
+    pushbytes ""
+    dup
+    // smart_contracts/onchainid/gateway.py:38
+    // exp = op.btoi(expiry.bytes[24:32])
+    frame_dig -2
+    len
+    pushint 24
+    dig 1
+    >=
+    pushint 24
+    dig 2
+    uncover 2
+    select
+    intc_2 // 32
+    dig 2
+    >=
+    intc_2 // 32
+    uncover 3
+    uncover 2
+    select
+    frame_dig -2
+    cover 2
+    substring3
+    btoi
+    dup
+    // smart_contracts/onchainid/gateway.py:39
+    // assert exp == 0 or exp >= Global.latest_timestamp, err.EXPIRED_SIGNATURE
+    bz _check_bool_true@2
+    frame_dig 4
+    global LatestTimestamp
+    >=
+    bz _check_bool_false@3
+
+_check_bool_true@2:
+    intc_1 // 1
+
+_check_bool_merge@4:
+    // smart_contracts/onchainid/gateway.py:39
+    // assert exp == 0 or exp >= Global.latest_timestamp, err.EXPIRED_SIGNATURE
+    assert // ExpiredSignature
+    // smart_contracts/common/crypto.py:41
+    // return op.keccak256(Bytes(b"\x19Ethereum Signed Message:\n32") + h)
+    pushbytes 0x19457468657265756d205369676e6564204d6573736167653a0a3332
+    frame_dig -3
+    concat
+    keccak256
+    frame_bury 0
+    // smart_contracts/common/crypto.py:47
+    // if sig.length != 65:
+    frame_dig -1
+    len
+    dup
+    pushint 65
+    !=
+    bz _check_after_if_else@13
+    pop
+    // smart_contracts/common/crypto.py:48
+    // return Bytes()
+    pushbytes 0x
+    frame_bury 1
+
+_check_after_inlined_smart_contracts.common.crypto.recover_signer@21:
+    // smart_contracts/onchainid/gateway.py:41
+    // assert signer.length == 20 and self.signers.get(signer, default=False), err.UNAPPROVED_SIGNER
+    frame_dig 1
+    len
+    pushint 20
+    ==
+    bz _check_bool_false@7
+    bytec_3 // 0x67
+    frame_dig 1
+    concat
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    bz _check_bool_false@7
+    intc_1 // 1
+
+_check_bool_merge@8:
+    // smart_contracts/onchainid/gateway.py:41
+    // assert signer.length == 20 and self.signers.get(signer, default=False), err.UNAPPROVED_SIGNER
+    assert // UnapprovedSigner
+    // smart_contracts/onchainid/gateway.py:42
+    // assert not self.revoked.get(op.sha256(signature), default=False), err.REVOKED_SIGNATURE
+    frame_dig -1
+    sha256
+    bytec 4 // 0x72
+    swap
+    concat
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    !
+    assert // RevokedSignature
+    retsub
+
+_check_bool_false@7:
+    intc_0 // 0
+    b _check_bool_merge@8
+
+_check_after_if_else@13:
+    // smart_contracts/common/crypto.py:49
+    // v = op.btoi(sig[64:65])
+    pushint 64
+    dig 1
+    dup
+    cover 2
+    >=
+    pushint 64
+    dig 2
+    uncover 2
+    select
+    dup
+    cover 2
+    cover 3
+    pushint 65
+    dig 1
+    >=
+    pushint 65
+    cover 2
+    select
+    frame_dig -1
+    cover 2
+    substring3
+    btoi
+    dup
+    frame_bury 3
+    // smart_contracts/common/crypto.py:50
+    // rec_id = UInt64(0)
+    intc_0 // 0
+    frame_bury 2
+    // smart_contracts/common/crypto.py:51
+    // if v == 28 or v == 1:
+    pushint 28
+    ==
+    bnz _check_if_body@15
+    frame_dig 3
+    intc_1 // 1
+    ==
+    bz _check_else_body@16
+
+_check_if_body@15:
+    // smart_contracts/common/crypto.py:52
+    // rec_id = UInt64(1)
+    intc_1 // 1
+    frame_bury 2
+
+_check_after_if_else@20:
+    // smart_contracts/common/crypto.py:55
+    // x, y = op.ecdsa_pk_recover(op.ECDSA.Secp256k1, h, rec_id, sig[0:32], sig[32:64])
+    intc_0 // 0
+    dig 1
+    >=
+    intc_0 // 0
+    dig 2
+    uncover 2
+    select
+    intc_2 // 32
+    dig 2
+    >=
+    intc_2 // 32
+    uncover 3
+    uncover 2
+    select
+    frame_dig -1
+    uncover 2
+    dig 2
+    substring3
+    frame_dig -1
+    uncover 2
+    uncover 3
+    substring3
+    frame_dig 0
+    frame_dig 2
+    uncover 3
+    uncover 3
+    ecdsa_pk_recover Secp256k1
+    // smart_contracts/common/crypto.py:56
+    // return op.keccak256(x + y)[12:32]
+    concat
+    keccak256
+    substring 12 32
+    frame_bury 1
+    // smart_contracts/onchainid/gateway.py:40
+    // signer = recover_signer(signature, eth_signed_hash(digest))
+    b _check_after_inlined_smart_contracts.common.crypto.recover_signer@21
+
+_check_else_body@16:
+    // smart_contracts/common/crypto.py:53
+    // elif v != 27 and v != 0:
+    frame_dig 3
+    pushint 27
+    !=
+    bz _check_after_if_else@20
+    frame_dig 3
+    bz _check_after_if_else@20
+    popn 2
+    // smart_contracts/common/crypto.py:54
+    // return Bytes()
+    pushbytes 0x
+    frame_bury 1
+    // smart_contracts/onchainid/gateway.py:40
+    // signer = recover_signer(signature, eth_signed_hash(digest))
+    b _check_after_inlined_smart_contracts.common.crypto.recover_signer@21
+
+_check_bool_false@3:
+    intc_0 // 0
+    b _check_bool_merge@4
+
+
+// smart_contracts.common.roles.Ownable.only_owner() -> void:
+only_owner:
+    // smart_contracts/common/roles.py:28
+    // assert Txn.sender == self.owner.value, err.NOT_OWNER
+    txn Sender
+    intc_0 // 0
+    bytec_1 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    ==
+    assert // Ownable: caller is not the owner
+    retsub

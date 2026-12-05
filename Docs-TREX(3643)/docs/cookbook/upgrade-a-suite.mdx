@@ -1,0 +1,106 @@
+---
+title: Upgrade a suite
+sidebar_position: 8
+custom_edit_url: null
+---
+
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+
+# Upgrade a suite
+
+Goal: move token suites to new contract code while keeping balances, roles and registrations. The implementation
+authority's owner decides the version. Background: [Upgrades](../concepts/upgrades.md).
+
+<Tabs groupId="chain" queryString>
+<TabItem value="solidity" label="Solidity">
+
+1. Deploy the new implementation contracts (Token, IR, IRS, CTR, TIR, MC).
+2. The IA owner publishes and activates the version. Every proxy that follows this IA runs the new code from its next
+   call:
+
+```ts
+const version = { major: 4, minor: 2, patch: 0 };
+const contracts = {
+  tokenImplementation, ctrImplementation, irImplementation,
+  irsImplementation, tirImplementation, mcImplementation,
+};
+await implementationAuthority.connect(iaOwner).addAndUseTREXVersion(version, contracts);
+
+// roll back: await implementationAuthority.connect(iaOwner).useTREXVersion(previousVersion);
+```
+
+A token that must not follow shared upgrades gets its own IA: `changeImplementationAuthority(token, ZeroAddress)` on the
+reference IA deploys a private one through the IAFactory.
+
+</TabItem>
+<TabItem value="move" label="Move">
+
+There is no implementation authority. The package is upgraded in place, and every suite object uses the new code at
+once:
+
+```bash
+# from the account that published the package (scripts/deploy.py publishes at the deployer's address);
+# same package, same named address: must be a compatible upgrade (upgrade_policy = "compatible")
+aptos move publish --profile <publishing account> --named-addresses trex=<publishing account address> --chunked-publish
+```
+
+Compatible means existing public functions keep their signatures and existing structs keep their layout. Add new
+functions, modules and resources instead. Only the publishing account can upgrade the package, so protect that key
+as carefully as the suite owners.
+
+</TabItem>
+<TabItem value="cairo" label="Cairo">
+
+1. Declare the new classes (`sncast declare`) and note their class hashes.
+2. The IA owner publishes and activates the version:
+
+```rust
+ia.add_and_use_trex_version(
+    Version { major: 4, minor: 2, patch: 0 },
+    TREXContracts {
+        token_implementation: token_hash, ctr_implementation: ctr_hash, ir_implementation: ir_hash,
+        irs_implementation: irs_hash, tir_implementation: tir_hash, mc_implementation: mc_hash,
+    },
+);
+```
+
+3. Anyone (a keeper, the issuer, a script) asks each contract to follow. It runs `replace_class` to the IA's class hash
+   and does nothing if already current:
+
+```rust
+token.upgrade_to_authority_implementation();
+```
+
+The functions are in the [API reference](../cairo/api/factory-and-upgrades.md). The
+[upgrades guide](../cairo/guides/13-upgrades.md) covers rollback and private IAs.
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+1. Build the new programs (`python3 scripts/build.py`) and compute their digests (`program_digest`).
+2. The IA owner publishes and activates the version with the six digests (`add_and_use_trex_version`).
+3. Anyone installs the published program on each contract. The contract accepts the `UpdateApplication` only if the
+   program's digest equals the IA's digest for its kind:
+
+```python
+# Python-TREX(3643)/tests/test_factory.py
+from trex import program_digest
+
+approval = c.program("Token")[0]                           # the new approval program, as algod compiles it
+print(program_digest(approval).hex())                      # must equal the IA's d_TOKEN
+c.update_app(token_app_id, anyone, approval, upgrade_method, [ia_app_id])
+```
+
+The [upgrades guide](../python/guides/13-upgrades.md) has the digest definition, rollback and private IAs.
+
+</TabItem>
+</Tabs>
+
+## Checklist
+
+- Test the new version against a copy of the live state on a local network (every project has an upgrade test).
+- Keep storage layouts compatible: new code must read the old storage (EVM implementations, Cairo classes, Algorand
+  global and box keys, Move structs).
+- Publish the new version from a multisig, then upgrade the contracts that need it. On Starknet and Algorand, check
+  each contract has moved: `get_implementation_authority` and the version views.

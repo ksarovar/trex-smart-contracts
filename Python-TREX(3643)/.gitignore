@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# outputs
+coverage/
+deployments/
+
+# real deployment configs (the *.example.json templates are tracked)
+deploy-config/testnet.json
+deploy-config/mainnet.json
+
+# secrets
+.env
+*.mnemonic
+
+# integration package
+integration/node_modules/
+integration/.env
+
+# OS / editor
+.DS_Store

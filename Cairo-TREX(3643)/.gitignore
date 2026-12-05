@@ -1,0 +1,29 @@
+# build output
+target/
+.snfoundry_cache/
+coverage/
+snfoundry_trace/
+
+# deployment state and local accounts (devnet keys, addresses)
+deployments/
+*.accounts.json
+accounts.json
+
+# real deployment configs (the *.example.json templates are tracked)
+deploy-config/sepolia.json
+deploy-config/mainnet.json
+
+# secrets
+.env
+*.keystore.json
+keystore.json
+
+# OS / editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+__pycache__/
+
+# integration package
+integration/node_modules/
+integration/.env

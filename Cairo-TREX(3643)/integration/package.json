@@ -1,0 +1,23 @@
+{
+  "name": "trex-starknet-integration",
+  "version": "1.0.0",
+  "scripts": {
+    "status": "tsx src/status.ts",
+    "demo": "tsx src/demo.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "GPL-3.0",
+  "description": "TypeScript (starknet.js v10) integration for the ERC-3643 / T-REX Cairo contracts on Starknet",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "ethers": "^6.17.0",
+    "starknet": "^10.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "private": true,
+  "type": "module"
+}

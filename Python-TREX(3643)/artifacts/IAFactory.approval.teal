@@ -1,0 +1,313 @@
+#pragma version 11
+#pragma typetrack false
+
+// algopy.arc4.ARC4Contract.approval_program() -> uint64:
+main:
+    intcblock 0 1 8 6
+    bytecblock "trex_factory" 0x151f7c75 0x00 0x64
+    txn ApplicationID
+    bnz main_after_if_else@2
+    // smart_contracts/proxy/ia_factory.py:15
+    // self.trex_factory = GlobalState(UInt64(0), key="trex_factory")
+    bytec_0 // "trex_factory"
+    intc_0 // 0
+    app_global_put
+
+main_after_if_else@2:
+    // smart_contracts/proxy/ia_factory.py:13
+    // class IAFactory(arc4.ARC4Contract):
+    txn NumAppArgs
+    bz main_pad@13
+    txn OnCompletion
+    !
+    assert
+    txn ApplicationID
+    bz main_create_NoOp@9
+    pushbytess 0x4246ca7b 0x1aacad4d // method "deploy_ia(uint64,(uint8,uint8,uint8),(byte[32],byte[32],byte[32],byte[32],byte[32],byte[32]))uint64", method "deployed_by_factory(uint64)bool"
+    txna ApplicationArgs 0
+    match deploy_ia deployed_by_factory
+    err
+
+main_create_NoOp@9:
+    // smart_contracts/proxy/ia_factory.py:13
+    // class IAFactory(arc4.ARC4Contract):
+    pushbytes 0x240d2f67 // method "create(uint64)void"
+    txna ApplicationArgs 0
+    match create
+    err
+
+main_pad@13:
+    // smart_contracts/proxy/ia_factory.py:22
+    // @arc4.baremethod(allow_actions=["NoOp"])
+    txn OnCompletion
+    !
+    txn ApplicationID
+    &&
+    return
+
+
+// smart_contracts.proxy.ia_factory.IAFactory.create[routing]() -> void:
+create:
+    // smart_contracts/proxy/ia_factory.py:18
+    // @arc4.abimethod(create="require")
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/proxy/ia_factory.py:20
+    // self.trex_factory.value = trex_factory
+    bytec_0 // "trex_factory"
+    swap
+    app_global_put
+    // smart_contracts/proxy/ia_factory.py:18
+    // @arc4.abimethod(create="require")
+    intc_1 // 1
+    return
+
+
+// smart_contracts.proxy.ia_factory.IAFactory.deploy_ia[routing]() -> void:
+deploy_ia:
+    // smart_contracts/proxy/ia_factory.py:26
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    txna ApplicationArgs 2
+    dup
+    len
+    pushint 3
+    ==
+    assert // invalid number of bytes for smart_contracts.common.interfaces.Version
+    txna ApplicationArgs 3
+    dup
+    len
+    pushint 192
+    ==
+    assert // invalid number of bytes for smart_contracts.common.interfaces.TREXContracts
+    // smart_contracts/proxy/ia_factory.py:29
+    // reference, _t = arc4.abi_call(ITREXFactory.get_implementation_authority, app_id=self.trex_factory.value, fee=0)
+    itxn_begin
+    intc_0 // 0
+    bytec_0 // "trex_factory"
+    app_global_get_ex
+    assert // check self.trex_factory exists
+    itxn_field ApplicationID
+    pushbytes 0x2c51bfda // method "get_implementation_authority()uint64"
+    itxn_field ApplicationArgs
+    intc_3 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 0 4
+    bytec_1 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    extract 4 0
+    dup
+    cover 4
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/proxy/ia_factory.py:30
+    // assert Global.caller_application_id != 0 and Global.caller_application_id == reference.native, err.ONLY_REFERENCE_IA_DEPLOYS
+    global CallerApplicationID
+    bz deploy_ia_bool_false@5
+    global CallerApplicationID
+    dig 4
+    btoi
+    ==
+    bz deploy_ia_bool_false@5
+    intc_1 // 1
+
+deploy_ia_bool_merge@6:
+    // smart_contracts/proxy/ia_factory.py:30
+    // assert Global.caller_application_id != 0 and Global.caller_application_id == reference.native, err.ONLY_REFERENCE_IA_DEPLOYS
+    assert // only reference IA can deploy
+    // smart_contracts/proxy/ia_factory.py:31
+    // me = Global.current_application_address
+    global CurrentApplicationAddress
+    // smart_contracts/proxy/ia_factory.py:32-35
+    // create_txn = arc4.arc4_create(
+    //     TREXImplementationAuthority.create, False, self.trex_factory.value, Global.current_application_id.id, arc4.Address(me),
+    //     compiled=compile_contract(TREXImplementationAuthority), fee=0,
+    // )
+    itxn_begin
+    // smart_contracts/proxy/ia_factory.py:33
+    // TREXImplementationAuthority.create, False, self.trex_factory.value, Global.current_application_id.id, arc4.Address(me),
+    intc_0 // 0
+    bytec_0 // "trex_factory"
+    app_global_get_ex
+    assert // check self.trex_factory exists
+    itob
+    global CurrentApplicationID
+    itob
+    // smart_contracts/proxy/ia_factory.py:34
+    // compiled=compile_contract(TREXImplementationAuthority), fee=0,
+    pushint 3
+    itxn_field GlobalNumUint
+    intc_2 // 8
+    itxn_field GlobalNumByteSlice
+    intc_1 // 1
+    itxn_field ExtraProgramPages
+    pushbytes base64(C4EBQw==)
+    itxn_field ClearStateProgramPages
+    pushbytes base64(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)
+    itxn_field ApprovalProgramPages
+    // smart_contracts/proxy/ia_factory.py:33
+    // TREXImplementationAuthority.create, False, self.trex_factory.value, Global.current_application_id.id, arc4.Address(me),
+    pushbytes 0x5ababf7e // method "create(bool,uint64,uint64,address)void"
+    itxn_field ApplicationArgs
+    bytec_2 // 0x00
+    itxn_field ApplicationArgs
+    swap
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    // smart_contracts/proxy/ia_factory.py:32-35
+    // create_txn = arc4.arc4_create(
+    //     TREXImplementationAuthority.create, False, self.trex_factory.value, Global.current_application_id.id, arc4.Address(me),
+    //     compiled=compile_contract(TREXImplementationAuthority), fee=0,
+    // )
+    intc_3 // appl
+    itxn_field TypeEnum
+    // smart_contracts/proxy/ia_factory.py:34
+    // compiled=compile_contract(TREXImplementationAuthority), fee=0,
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/proxy/ia_factory.py:32-35
+    // create_txn = arc4.arc4_create(
+    //     TREXImplementationAuthority.create, False, self.trex_factory.value, Global.current_application_id.id, arc4.Address(me),
+    //     compiled=compile_contract(TREXImplementationAuthority), fee=0,
+    // )
+    itxn_submit
+    itxn CreatedApplicationID
+    // smart_contracts/proxy/ia_factory.py:37
+    // itxn.Payment(receiver=new_ia.address, amount=IA_FUNDING, fee=0).submit()
+    itxn_begin
+    dup
+    app_params_get AppAddress
+    assert // application exists
+    pushint 300000
+    itxn_field Amount
+    itxn_field Receiver
+    intc_1 // pay
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/proxy/ia_factory.py:38
+    // arc4.abi_call(ITREXImplementationAuthority.init_from_factory, version, trex, app_id=new_ia, fee=0)
+    itxn_begin
+    dup
+    itxn_field ApplicationID
+    pushbytes 0x12885053 // method "init_from_factory((uint8,uint8,uint8),(byte[32],byte[32],byte[32],byte[32],byte[32],byte[32]))void"
+    itxn_field ApplicationArgs
+    uncover 2
+    itxn_field ApplicationArgs
+    swap
+    itxn_field ApplicationArgs
+    intc_3 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/proxy/ia_factory.py:39
+    // owner, _exists = op.AppGlobal.get_ex_bytes(Application(token.native), b"owner")
+    swap
+    btoi
+    pushbytes 0x6f776e6572
+    app_global_get_ex
+    pop
+    // smart_contracts/proxy/ia_factory.py:40
+    // arc4.abi_call(IOwnable.transfer_ownership, arc4.Address(owner), app_id=new_ia, fee=0)
+    itxn_begin
+    dup
+    len
+    pushint 32
+    ==
+    assert // Address length is 32 bytes
+    dig 1
+    itxn_field ApplicationID
+    pushbytes 0x85264d7e // method "transfer_ownership(address)void"
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    intc_3 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/proxy/ia_factory.py:41
+    // self.deployed[new_ia.id] = True
+    itob
+    bytec_3 // 0x64
+    dig 1
+    concat
+    intc_1 // 1
+    itob
+    box_put
+    // smart_contracts/proxy/ia_factory.py:42
+    // arc4.emit("ImplementationAuthorityDeployed(uint64)", arc4.UInt64(new_ia.id))
+    pushbytes 0x1d3ada9e // method "ImplementationAuthorityDeployed(uint64)"
+    dig 1
+    concat
+    log
+    // smart_contracts/proxy/ia_factory.py:26
+    // @arc4.abimethod
+    bytec_1 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+deploy_ia_bool_false@5:
+    intc_0 // 0
+    b deploy_ia_bool_merge@6
+
+
+// smart_contracts.proxy.ia_factory.IAFactory.deployed_by_factory[routing]() -> void:
+deployed_by_factory:
+    // smart_contracts/proxy/ia_factory.py:45
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/proxy/ia_factory.py:47
+    // return self.deployed.get(ia.native, default=False)
+    btoi
+    itob
+    bytec_3 // 0x64
+    swap
+    concat
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    // smart_contracts/proxy/ia_factory.py:45
+    // @arc4.abimethod(readonly=True)
+    bytec_2 // 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_1 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return

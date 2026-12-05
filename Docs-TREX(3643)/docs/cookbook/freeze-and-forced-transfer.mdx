@@ -1,0 +1,145 @@
+---
+title: Freeze and forced transfer
+sidebar_position: 4
+custom_edit_url: null
+---
+
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+
+# Freeze, pause and forced transfer
+
+Goal: use the agent's enforcement tools. Freezing a whole wallet blocks sending and receiving. Freezing an amount locks
+part of a balance. Pausing stops all investor transfers. A forced transfer moves tokens without the holder's
+signature. Background: [Recovery and administration](../concepts/recovery-and-admin.md).
+
+## Freeze a wallet or an amount
+
+<Tabs groupId="chain" queryString>
+<TabItem value="solidity" label="Solidity">
+
+```ts
+await asAgent.setFrozen(wallet, true);                     // Token.setAddressFrozen(wallet, true)
+await asAgent.setFrozen(wallet, false);
+
+await asAgent.freezePartial(wallet, 250n);                 // Token.freezePartialTokens
+await asAgent.unfreezePartial(wallet, 250n);
+console.log((await view.investor(wallet)).frozenTokens);
+```
+
+</TabItem>
+<TabItem value="move" label="Move">
+
+```ts
+await trex.setFrozen(agent, wallet, true);                 // token::set_address_frozen
+await trex.setFrozen(agent, wallet, false);
+
+await trex.freezePartial(agent, wallet, 250n);             // token::freeze_partial_tokens
+await trex.unfreezePartial(agent, wallet, 250n);
+console.log((await trex.investor(wallet)).frozenTokens);
+```
+
+</TabItem>
+<TabItem value="cairo" label="Cairo">
+
+```ts
+await trex.setFrozen(agent, wallet, true);                 // set_address_frozen
+await trex.setFrozen(agent, wallet, false);
+
+await trex.freezePartial(agent, wallet, 250n);             // freeze_partial_tokens
+await trex.unfreezePartial(agent, wallet, 250n);
+console.log((await trex.investor(wallet)).frozenTokens);
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+c.call(token, "set_address_frozen", [alice.address, True], agent)
+c.call(token, "set_address_frozen", [alice.address, False], agent)
+
+c.call(token, "freeze_partial_tokens", [alice.address, 250], agent)
+c.call(token, "unfreeze_partial_tokens", [alice.address, 250], agent)
+print(c.view(token, "is_frozen", [alice.address]), c.view(token, "get_frozen_tokens", [alice.address]))
+```
+
+</TabItem>
+</Tabs>
+
+## Pause the token
+
+<Tabs groupId="chain" queryString>
+<TabItem value="solidity" label="Solidity">
+
+```ts
+await asAgent.pause();
+await asAgent.unpause();
+```
+
+</TabItem>
+<TabItem value="move" label="Move">
+
+```ts
+await trex.pause(agent);
+await trex.unpause(agent);
+```
+
+</TabItem>
+<TabItem value="cairo" label="Cairo">
+
+```ts
+await trex.pause(agent);
+await trex.unpause(agent);
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+c.call(token, "pause", [], agent)
+c.call(token, "unpause", [], agent)
+```
+
+</TabItem>
+</Tabs>
+
+## Forced transfer
+
+Ignores pause and frozen wallets. If the amount exceeds the sender's free balance, the shortfall is unfrozen first. The
+receiver must still be verified, and compliance is notified.
+
+<Tabs groupId="chain" queryString>
+<TabItem value="solidity" label="Solidity">
+
+```ts
+await asAgent.forcedTransfer(from, to, 50n);               // Token.forcedTransfer
+```
+
+</TabItem>
+<TabItem value="move" label="Move">
+
+```ts
+await trex.forcedTransfer(agent, from, to, 50n);           // token::forced_transfer
+```
+
+</TabItem>
+<TabItem value="cairo" label="Cairo">
+
+```ts
+await trex.forcedTransfer(agent, from, to, 50n);           // forced_transfer
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+c.call(token, "forced_transfer", [alice.address, bob.address, 50], agent)
+```
+
+</TabItem>
+</Tabs>
+
+:::tip Batch versions
+`batchSetAddressFrozen`, `batchFreezePartialTokens`, `batchUnfreezePartialTokens` and `batchForcedTransfer` (snake_case
+in the ports) apply the same operation to a list in one transaction.
+:::

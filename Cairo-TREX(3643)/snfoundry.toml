@@ -1,0 +1,8 @@
+# Starknet Foundry (sncast) profiles. Usage: sncast --profile devnet <command>
+# The devnet accounts file is created by scripts/demo_local.py (devnet predeployed keys, git-ignored).
+
+[sncast.devnet]
+url = "http://127.0.0.1:5050"
+accounts-file = "deployments/devnet-accounts.json"
+account = "devnet0"
+wait-params = { timeout = 60, retry-interval = 2 }

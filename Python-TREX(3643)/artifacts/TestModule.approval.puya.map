@@ -1,0 +1,3113 @@
+{
+  "version": 3,
+  "sources": [
+    "../../../smart_contracts/compliance/modular/abstract_module.py",
+    "../../../smart_contracts/compliance/modular/test_module.py"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;ACWsD;AAAf;AAA/B;AAHR;;AAAA;;;AAAA;;AAAA;AAAA;AAAA;;AAAA;AAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;;;AAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;AAqDK;;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAJA;AAAA;AAAA;AAAA;AD1BA;;AAAA;AAAA;ACXU;AAAA;AAAA;AAAA;AAAA;AAAP;AACA;AAAyB;AAAzB;AAHH;AAAA;AAKA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAEO;;;AACsB;AAAA;AAAL;AAAA;AAArB;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAHH;AAAA;AAKA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAEO;;;AACc;AAAA;AAAA;AAAL;AAAA;AAAb;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAHH;AAAA;AAKA;;;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAEG;;;AAFH;AAAA;AAIA;;;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAEG;;;AAFH;AAAA;AAIA;;;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAEG;;;AAFH;AAAA;AAIA;;;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAE+B;AAAA;AAAjB;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAA4C;AAA5C;AAAA;;AAAA;AAAJ;AAFV;;;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAIA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAEmC;AAAA;AAAzB;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAoD;AAApD;AAAA;;AAAA;AAFV;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAIA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;ADjBA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAEU;AAAA;AAAP;AAAA;AACqC;AAAA;AAA1B;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAqD;AAArD;AAAA;;AAAA;AAAJ;AAAP;AACO;;AAAA;;AAAA;AAAP;AAC2C;AAA3C;AAAA;AACA;;;;;;AAAA;AAAA;AAAA;AANH;AAAA;AAQA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAEG;;;AACO;AAAA;AAAP;AAAA;AACO;;AAAA;;AAAA;AAAP;AAC0B;AAAtB;AAAA;AAAA;AAAJ;;AACA;;;;;;AAAA;AAAA;AAAA;AANH;AAAA;AAQA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAEoC;AAAA;AAA1B;AAAA;AAAA;AAAA;AAAA;AAAA;AAAqD;AAArD;AAAA;;AAAA;AAFV;;;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AA9BY;;AAAA;AACF;;;AAA0C;AAAA;AAA1B;AAAA;AAAA;AAAA;AAAA;AAAA;AAA0C;AAA1C;AAAA;;AAAA;AAAhB;;;;AAAP;AACA;;;;;AAEH;;;AAEY;;AAAA;AACF;;;AAA0C;;AAAA;AAA1B;AAAA;AAAA;AAAA;AAAA;AAAA;AAA0C;AAA1C;AAAA;;AAAA;AAAhB;;;;AAAP;;;",
+  "op_pc_offset": 0,
+  "pc_events": {
+    "1": {
+      "subroutine": "algopy.arc4.ARC4Contract.approval_program",
+      "params": {},
+      "block": "main",
+      "stack_in": [],
+      "op": "intcblock 1 0 8 32"
+    },
+    "7": {
+      "op": "bytecblock 0x6362 \"init\" 0x151f7c75 0x151f7c7580"
+    },
+    "28": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "30": {
+      "op": "bnz main_after_if_else@2",
+      "stack_out": []
+    },
+    "33": {
+      "op": "bytec_1 // \"init\"",
+      "defined_out": [
+        "\"init\""
+      ],
+      "stack_out": [
+        "\"init\""
+      ]
+    },
+    "34": {
+      "op": "intc_1 // 0",
+      "defined_out": [
+        "\"init\"",
+        "0"
+      ],
+      "stack_out": [
+        "\"init\"",
+        "0"
+      ]
+    },
+    "35": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "36": {
+      "block": "main_after_if_else@2",
+      "stack_in": [],
+      "op": "txn NumAppArgs",
+      "defined_out": [
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "tmp%0#1"
+      ]
+    },
+    "38": {
+      "op": "bz main_create_or_pad@23",
+      "stack_out": []
+    },
+    "41": {
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "tmp%2#0"
+      ]
+    },
+    "43": {
+      "op": "!",
+      "defined_out": [
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0"
+      ]
+    },
+    "44": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "45": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "tmp%4#0"
+      ]
+    },
+    "47": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "48": {
+      "op": "pushbytess 0xfd2c93cd 0xdb6a870e 0x8a60bac9 0x5fd00248 0x781ac8d7 0x9d9ecbdc 0xb54badd0 0x6dd08365 0xd7526925 0x1cae45d5 0x19750616 0x77cd43c6 0x77025e10 0x070c22a2 // method \"initialize()void\", method \"do_something(uint64)void\", method \"block_module(bool)void\", method \"module_transfer_action(address,address,uint64)void\", method \"module_mint_action(address,uint64)void\", method \"module_burn_action(address,uint64)void\", method \"module_check(address,address,uint64,uint64)bool\", method \"get_compliance_data(uint64)uint64\", method \"can_compliance_bind(uint64)bool\", method \"is_plug_and_play()bool\", method \"name()string\", method \"bind_compliance(uint64)void\", method \"unbind_compliance(uint64)void\", method \"is_compliance_bound(uint64)bool\"",
+      "defined_out": [
+        "Method(bind_compliance(uint64)void)",
+        "Method(block_module(bool)void)",
+        "Method(can_compliance_bind(uint64)bool)",
+        "Method(do_something(uint64)void)",
+        "Method(get_compliance_data(uint64)uint64)",
+        "Method(initialize()void)",
+        "Method(is_compliance_bound(uint64)bool)",
+        "Method(is_plug_and_play()bool)",
+        "Method(module_burn_action(address,uint64)void)",
+        "Method(module_check(address,address,uint64,uint64)bool)",
+        "Method(module_mint_action(address,uint64)void)",
+        "Method(module_transfer_action(address,address,uint64)void)",
+        "Method(name()string)",
+        "Method(unbind_compliance(uint64)void)"
+      ],
+      "stack_out": [
+        "Method(initialize()void)",
+        "Method(do_something(uint64)void)",
+        "Method(block_module(bool)void)",
+        "Method(module_transfer_action(address,address,uint64)void)",
+        "Method(module_mint_action(address,uint64)void)",
+        "Method(module_burn_action(address,uint64)void)",
+        "Method(module_check(address,address,uint64,uint64)bool)",
+        "Method(get_compliance_data(uint64)uint64)",
+        "Method(can_compliance_bind(uint64)bool)",
+        "Method(is_plug_and_play()bool)",
+        "Method(name()string)",
+        "Method(bind_compliance(uint64)void)",
+        "Method(unbind_compliance(uint64)void)",
+        "Method(is_compliance_bound(uint64)bool)"
+      ]
+    },
+    "120": {
+      "op": "txna ApplicationArgs 0",
+      "defined_out": [
+        "Method(bind_compliance(uint64)void)",
+        "Method(block_module(bool)void)",
+        "Method(can_compliance_bind(uint64)bool)",
+        "Method(do_something(uint64)void)",
+        "Method(get_compliance_data(uint64)uint64)",
+        "Method(initialize()void)",
+        "Method(is_compliance_bound(uint64)bool)",
+        "Method(is_plug_and_play()bool)",
+        "Method(module_burn_action(address,uint64)void)",
+        "Method(module_check(address,address,uint64,uint64)bool)",
+        "Method(module_mint_action(address,uint64)void)",
+        "Method(module_transfer_action(address,address,uint64)void)",
+        "Method(name()string)",
+        "Method(unbind_compliance(uint64)void)",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "Method(initialize()void)",
+        "Method(do_something(uint64)void)",
+        "Method(block_module(bool)void)",
+        "Method(module_transfer_action(address,address,uint64)void)",
+        "Method(module_mint_action(address,uint64)void)",
+        "Method(module_burn_action(address,uint64)void)",
+        "Method(module_check(address,address,uint64,uint64)bool)",
+        "Method(get_compliance_data(uint64)uint64)",
+        "Method(can_compliance_bind(uint64)bool)",
+        "Method(is_plug_and_play()bool)",
+        "Method(name()string)",
+        "Method(bind_compliance(uint64)void)",
+        "Method(unbind_compliance(uint64)void)",
+        "Method(is_compliance_bound(uint64)bool)",
+        "tmp%6#0"
+      ]
+    },
+    "123": {
+      "op": "match initialize do_something block_module module_transfer_action module_mint_action module_burn_action module_check get_compliance_data can_compliance_bind main_is_plug_and_play_route@15 main_name_route@16 bind_compliance unbind_compliance is_compliance_bound",
+      "stack_out": []
+    },
+    "153": {
+      "op": "err"
+    },
+    "154": {
+      "block": "main_name_route@16",
+      "stack_in": [],
+      "op": "pushbytes 0x151f7c75000a546573744d6f64756c65",
+      "defined_out": [
+        "0x151f7c75000a546573744d6f64756c65"
+      ],
+      "stack_out": [
+        "0x151f7c75000a546573744d6f64756c65"
+      ]
+    },
+    "172": {
+      "op": "log",
+      "stack_out": []
+    },
+    "173": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "174": {
+      "op": "return",
+      "stack_out": []
+    },
+    "175": {
+      "block": "main_is_plug_and_play_route@15",
+      "stack_in": [],
+      "op": "bytec_3 // 0x151f7c7580",
+      "defined_out": [
+        "0x151f7c7580"
+      ],
+      "stack_out": [
+        "0x151f7c7580"
+      ]
+    },
+    "176": {
+      "op": "log",
+      "stack_out": []
+    },
+    "177": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "178": {
+      "op": "return",
+      "stack_out": []
+    },
+    "179": {
+      "block": "main_create_or_pad@23",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%7#0"
+      ],
+      "stack_out": [
+        "tmp%7#0"
+      ]
+    },
+    "181": {
+      "op": "!",
+      "defined_out": [
+        "tmp%8#0"
+      ],
+      "stack_out": [
+        "tmp%8#0"
+      ]
+    },
+    "182": {
+      "op": "return",
+      "defined_out": [],
+      "stack_out": []
+    },
+    "183": {
+      "subroutine": "smart_contracts.compliance.modular.test_module.TestModule.initialize[routing]",
+      "params": {},
+      "block": "initialize",
+      "stack_in": [],
+      "op": "intc_1 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "0"
+      ]
+    },
+    "184": {
+      "op": "bytec_1 // \"init\"",
+      "defined_out": [
+        "\"init\"",
+        "0"
+      ],
+      "stack_out": [
+        "0",
+        "\"init\""
+      ]
+    },
+    "185": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "186": {
+      "error": "check self.initialized exists",
+      "op": "assert // check self.initialized exists",
+      "stack_out": [
+        "maybe_value%0#0"
+      ]
+    },
+    "187": {
+      "op": "!",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "188": {
+      "error": "already initialized",
+      "op": "assert // already initialized",
+      "stack_out": []
+    },
+    "189": {
+      "op": "bytec_1 // \"init\"",
+      "stack_out": [
+        "\"init\""
+      ]
+    },
+    "190": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "\"init\"",
+        "1"
+      ],
+      "stack_out": [
+        "\"init\"",
+        "1"
+      ]
+    },
+    "191": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "192": {
+      "op": "intc_0 // 1",
+      "stack_out": [
+        "1"
+      ]
+    },
+    "193": {
+      "op": "return",
+      "stack_out": []
+    },
+    "194": {
+      "subroutine": "smart_contracts.compliance.modular.test_module.TestModule.do_something[routing]",
+      "params": {},
+      "block": "do_something",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "value#0"
+      ],
+      "stack_out": [
+        "value#0"
+      ]
+    },
+    "197": {
+      "op": "dup",
+      "defined_out": [
+        "value#0",
+        "value#0 (copy)"
+      ],
+      "stack_out": [
+        "value#0",
+        "value#0 (copy)"
+      ]
+    },
+    "198": {
+      "op": "len",
+      "defined_out": [
+        "len%0#0",
+        "value#0"
+      ],
+      "stack_out": [
+        "value#0",
+        "len%0#0"
+      ]
+    },
+    "199": {
+      "op": "intc_2 // 8",
+      "defined_out": [
+        "8",
+        "len%0#0",
+        "value#0"
+      ],
+      "stack_out": [
+        "value#0",
+        "len%0#0",
+        "8"
+      ]
+    },
+    "200": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0",
+        "value#0"
+      ],
+      "stack_out": [
+        "value#0",
+        "eq%0#0"
+      ]
+    },
+    "201": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": [
+        "value#0"
+      ]
+    },
+    "202": {
+      "callsub": "smart_contracts.compliance.modular.abstract_module.AbstractModule.only_compliance_call",
+      "op": "callsub only_compliance_call",
+      "defined_out": [
+        "c#0",
+        "value#0"
+      ],
+      "stack_out": [
+        "value#0",
+        "c#0"
+      ]
+    },
+    "205": {
+      "op": "swap",
+      "stack_out": [
+        "c#0",
+        "value#0"
+      ]
+    },
+    "206": {
+      "op": "btoi",
+      "defined_out": [
+        "c#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "c#0",
+        "tmp%1#0"
+      ]
+    },
+    "207": {
+      "op": "swap",
+      "stack_out": [
+        "tmp%1#0",
+        "c#0"
+      ]
+    },
+    "208": {
+      "op": "itob",
+      "defined_out": [
+        "encoded_value%0#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "tmp%1#0",
+        "encoded_value%0#0"
+      ]
+    },
+    "209": {
+      "op": "pushbytes 0x64",
+      "defined_out": [
+        "0x64",
+        "encoded_value%0#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "tmp%1#0",
+        "encoded_value%0#0",
+        "0x64"
+      ]
+    },
+    "212": {
+      "op": "swap",
+      "stack_out": [
+        "tmp%1#0",
+        "0x64",
+        "encoded_value%0#0"
+      ]
+    },
+    "213": {
+      "op": "concat",
+      "defined_out": [
+        "map_prefixed_key%0#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "tmp%1#0",
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "214": {
+      "op": "swap",
+      "stack_out": [
+        "map_prefixed_key%0#0",
+        "tmp%1#0"
+      ]
+    },
+    "215": {
+      "op": "itob",
+      "defined_out": [
+        "encoded_value%1#0",
+        "map_prefixed_key%0#0"
+      ],
+      "stack_out": [
+        "map_prefixed_key%0#0",
+        "encoded_value%1#0"
+      ]
+    },
+    "216": {
+      "op": "box_put",
+      "stack_out": []
+    },
+    "217": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "218": {
+      "op": "return",
+      "stack_out": []
+    },
+    "219": {
+      "subroutine": "smart_contracts.compliance.modular.test_module.TestModule.block_module[routing]",
+      "params": {},
+      "block": "block_module",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "blocked#0"
+      ],
+      "stack_out": [
+        "blocked#0"
+      ]
+    },
+    "222": {
+      "op": "dup",
+      "defined_out": [
+        "blocked#0",
+        "blocked#0 (copy)"
+      ],
+      "stack_out": [
+        "blocked#0",
+        "blocked#0 (copy)"
+      ]
+    },
+    "223": {
+      "op": "len",
+      "defined_out": [
+        "blocked#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "blocked#0",
+        "len%0#0"
+      ]
+    },
+    "224": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1",
+        "blocked#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "blocked#0",
+        "len%0#0",
+        "1"
+      ]
+    },
+    "225": {
+      "op": "==",
+      "defined_out": [
+        "blocked#0",
+        "eq%0#0"
+      ],
+      "stack_out": [
+        "blocked#0",
+        "eq%0#0"
+      ]
+    },
+    "226": {
+      "error": "invalid number of bytes for arc4.bool",
+      "op": "assert // invalid number of bytes for arc4.bool",
+      "stack_out": [
+        "blocked#0"
+      ]
+    },
+    "227": {
+      "callsub": "smart_contracts.compliance.modular.abstract_module.AbstractModule.only_compliance_call",
+      "op": "callsub only_compliance_call",
+      "defined_out": [
+        "blocked#0",
+        "c#0"
+      ],
+      "stack_out": [
+        "blocked#0",
+        "c#0"
+      ]
+    },
+    "230": {
+      "op": "swap",
+      "stack_out": [
+        "c#0",
+        "blocked#0"
+      ]
+    },
+    "231": {
+      "op": "intc_1 // 0",
+      "defined_out": [
+        "0",
+        "blocked#0",
+        "c#0"
+      ],
+      "stack_out": [
+        "c#0",
+        "blocked#0",
+        "0"
+      ]
+    },
+    "232": {
+      "op": "getbit",
+      "defined_out": [
+        "aggregate%get_bit%0#0",
+        "c#0"
+      ],
+      "stack_out": [
+        "c#0",
+        "aggregate%get_bit%0#0"
+      ]
+    },
+    "233": {
+      "op": "swap",
+      "stack_out": [
+        "aggregate%get_bit%0#0",
+        "c#0"
+      ]
+    },
+    "234": {
+      "op": "itob",
+      "defined_out": [
+        "aggregate%get_bit%0#0",
+        "encoded_value%0#0"
+      ],
+      "stack_out": [
+        "aggregate%get_bit%0#0",
+        "encoded_value%0#0"
+      ]
+    },
+    "235": {
+      "op": "pushbytes 0x62",
+      "defined_out": [
+        "0x62",
+        "aggregate%get_bit%0#0",
+        "encoded_value%0#0"
+      ],
+      "stack_out": [
+        "aggregate%get_bit%0#0",
+        "encoded_value%0#0",
+        "0x62"
+      ]
+    },
+    "238": {
+      "op": "swap",
+      "stack_out": [
+        "aggregate%get_bit%0#0",
+        "0x62",
+        "encoded_value%0#0"
+      ]
+    },
+    "239": {
+      "op": "concat",
+      "defined_out": [
+        "aggregate%get_bit%0#0",
+        "map_prefixed_key%0#0"
+      ],
+      "stack_out": [
+        "aggregate%get_bit%0#0",
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "240": {
+      "op": "swap",
+      "stack_out": [
+        "map_prefixed_key%0#0",
+        "aggregate%get_bit%0#0"
+      ]
+    },
+    "241": {
+      "op": "itob",
+      "defined_out": [
+        "encoded_value%1#0",
+        "map_prefixed_key%0#0"
+      ],
+      "stack_out": [
+        "map_prefixed_key%0#0",
+        "encoded_value%1#0"
+      ]
+    },
+    "242": {
+      "op": "box_put",
+      "stack_out": []
+    },
+    "243": {
+      "op": "intc_0 // 1",
+      "stack_out": [
+        "1"
+      ]
+    },
+    "244": {
+      "op": "return",
+      "stack_out": []
+    },
+    "245": {
+      "subroutine": "smart_contracts.compliance.modular.test_module.TestModule.module_transfer_action[routing]",
+      "params": {},
+      "block": "module_transfer_action",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "from_#0"
+      ],
+      "stack_out": [
+        "from_#0"
+      ]
+    },
+    "248": {
+      "op": "len",
+      "defined_out": [
+        "len%0#0"
+      ],
+      "stack_out": [
+        "len%0#0"
+      ]
+    },
+    "249": {
+      "op": "intc_3 // 32",
+      "defined_out": [
+        "32",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "len%0#0",
+        "32"
+      ]
+    },
+    "250": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0"
+      ],
+      "stack_out": [
+        "eq%0#0"
+      ]
+    },
+    "251": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": []
+    },
+    "252": {
+      "op": "txna ApplicationArgs 2",
+      "defined_out": [
+        "to#0"
+      ],
+      "stack_out": [
+        "to#0"
+      ]
+    },
+    "255": {
+      "op": "len",
+      "defined_out": [
+        "len%1#0"
+      ],
+      "stack_out": [
+        "len%1#0"
+      ]
+    },
+    "256": {
+      "op": "intc_3 // 32",
+      "stack_out": [
+        "len%1#0",
+        "32"
+      ]
+    },
+    "257": {
+      "op": "==",
+      "defined_out": [
+        "eq%1#0"
+      ],
+      "stack_out": [
+        "eq%1#0"
+      ]
+    },
+    "258": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": []
+    },
+    "259": {
+      "op": "txna ApplicationArgs 3",
+      "defined_out": [
+        "value#0"
+      ],
+      "stack_out": [
+        "value#0"
+      ]
+    },
+    "262": {
+      "op": "len",
+      "defined_out": [
+        "len%2#0"
+      ],
+      "stack_out": [
+        "len%2#0"
+      ]
+    },
+    "263": {
+      "op": "intc_2 // 8",
+      "defined_out": [
+        "8",
+        "len%2#0"
+      ],
+      "stack_out": [
+        "len%2#0",
+        "8"
+      ]
+    },
+    "264": {
+      "op": "==",
+      "defined_out": [
+        "eq%2#0"
+      ],
+      "stack_out": [
+        "eq%2#0"
+      ]
+    },
+    "265": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": []
+    },
+    "266": {
+      "callsub": "smart_contracts.compliance.modular.abstract_module.AbstractModule.assert_compliance_call",
+      "op": "callsub assert_compliance_call"
+    },
+    "269": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "270": {
+      "op": "return",
+      "stack_out": []
+    },
+    "271": {
+      "subroutine": "smart_contracts.compliance.modular.test_module.TestModule.module_mint_action[routing]",
+      "params": {},
+      "block": "module_mint_action",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "to#0"
+      ],
+      "stack_out": [
+        "to#0"
+      ]
+    },
+    "274": {
+      "op": "len",
+      "defined_out": [
+        "len%0#0"
+      ],
+      "stack_out": [
+        "len%0#0"
+      ]
+    },
+    "275": {
+      "op": "intc_3 // 32",
+      "defined_out": [
+        "32",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "len%0#0",
+        "32"
+      ]
+    },
+    "276": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0"
+      ],
+      "stack_out": [
+        "eq%0#0"
+      ]
+    },
+    "277": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": []
+    },
+    "278": {
+      "op": "txna ApplicationArgs 2",
+      "defined_out": [
+        "value#0"
+      ],
+      "stack_out": [
+        "value#0"
+      ]
+    },
+    "281": {
+      "op": "len",
+      "defined_out": [
+        "len%1#0"
+      ],
+      "stack_out": [
+        "len%1#0"
+      ]
+    },
+    "282": {
+      "op": "intc_2 // 8",
+      "defined_out": [
+        "8",
+        "len%1#0"
+      ],
+      "stack_out": [
+        "len%1#0",
+        "8"
+      ]
+    },
+    "283": {
+      "op": "==",
+      "defined_out": [
+        "eq%1#0"
+      ],
+      "stack_out": [
+        "eq%1#0"
+      ]
+    },
+    "284": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": []
+    },
+    "285": {
+      "callsub": "smart_contracts.compliance.modular.abstract_module.AbstractModule.assert_compliance_call",
+      "op": "callsub assert_compliance_call"
+    },
+    "288": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "289": {
+      "op": "return",
+      "stack_out": []
+    },
+    "290": {
+      "subroutine": "smart_contracts.compliance.modular.test_module.TestModule.module_burn_action[routing]",
+      "params": {},
+      "block": "module_burn_action",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "from_#0"
+      ],
+      "stack_out": [
+        "from_#0"
+      ]
+    },
+    "293": {
+      "op": "len",
+      "defined_out": [
+        "len%0#0"
+      ],
+      "stack_out": [
+        "len%0#0"
+      ]
+    },
+    "294": {
+      "op": "intc_3 // 32",
+      "defined_out": [
+        "32",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "len%0#0",
+        "32"
+      ]
+    },
+    "295": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0"
+      ],
+      "stack_out": [
+        "eq%0#0"
+      ]
+    },
+    "296": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": []
+    },
+    "297": {
+      "op": "txna ApplicationArgs 2",
+      "defined_out": [
+        "value#0"
+      ],
+      "stack_out": [
+        "value#0"
+      ]
+    },
+    "300": {
+      "op": "len",
+      "defined_out": [
+        "len%1#0"
+      ],
+      "stack_out": [
+        "len%1#0"
+      ]
+    },
+    "301": {
+      "op": "intc_2 // 8",
+      "defined_out": [
+        "8",
+        "len%1#0"
+      ],
+      "stack_out": [
+        "len%1#0",
+        "8"
+      ]
+    },
+    "302": {
+      "op": "==",
+      "defined_out": [
+        "eq%1#0"
+      ],
+      "stack_out": [
+        "eq%1#0"
+      ]
+    },
+    "303": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": []
+    },
+    "304": {
+      "callsub": "smart_contracts.compliance.modular.abstract_module.AbstractModule.assert_compliance_call",
+      "op": "callsub assert_compliance_call"
+    },
+    "307": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "308": {
+      "op": "return",
+      "stack_out": []
+    },
+    "309": {
+      "subroutine": "smart_contracts.compliance.modular.test_module.TestModule.module_check[routing]",
+      "params": {},
+      "block": "module_check",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "from_#0"
+      ],
+      "stack_out": [
+        "from_#0"
+      ]
+    },
+    "312": {
+      "op": "len",
+      "defined_out": [
+        "len%0#0"
+      ],
+      "stack_out": [
+        "len%0#0"
+      ]
+    },
+    "313": {
+      "op": "intc_3 // 32",
+      "defined_out": [
+        "32",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "len%0#0",
+        "32"
+      ]
+    },
+    "314": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0"
+      ],
+      "stack_out": [
+        "eq%0#0"
+      ]
+    },
+    "315": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": []
+    },
+    "316": {
+      "op": "txna ApplicationArgs 2",
+      "defined_out": [
+        "to#0"
+      ],
+      "stack_out": [
+        "to#0"
+      ]
+    },
+    "319": {
+      "op": "len",
+      "defined_out": [
+        "len%1#0"
+      ],
+      "stack_out": [
+        "len%1#0"
+      ]
+    },
+    "320": {
+      "op": "intc_3 // 32",
+      "stack_out": [
+        "len%1#0",
+        "32"
+      ]
+    },
+    "321": {
+      "op": "==",
+      "defined_out": [
+        "eq%1#0"
+      ],
+      "stack_out": [
+        "eq%1#0"
+      ]
+    },
+    "322": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": []
+    },
+    "323": {
+      "op": "txna ApplicationArgs 3",
+      "defined_out": [
+        "value#0"
+      ],
+      "stack_out": [
+        "value#0"
+      ]
+    },
+    "326": {
+      "op": "len",
+      "defined_out": [
+        "len%2#0"
+      ],
+      "stack_out": [
+        "len%2#0"
+      ]
+    },
+    "327": {
+      "op": "intc_2 // 8",
+      "defined_out": [
+        "8",
+        "len%2#0"
+      ],
+      "stack_out": [
+        "len%2#0",
+        "8"
+      ]
+    },
+    "328": {
+      "op": "==",
+      "defined_out": [
+        "eq%2#0"
+      ],
+      "stack_out": [
+        "eq%2#0"
+      ]
+    },
+    "329": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": []
+    },
+    "330": {
+      "op": "txna ApplicationArgs 4",
+      "defined_out": [
+        "compliance#0"
+      ],
+      "stack_out": [
+        "compliance#0"
+      ]
+    },
+    "333": {
+      "op": "dup",
+      "defined_out": [
+        "compliance#0",
+        "compliance#0 (copy)"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "compliance#0 (copy)"
+      ]
+    },
+    "334": {
+      "op": "len",
+      "defined_out": [
+        "compliance#0",
+        "len%3#0"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "len%3#0"
+      ]
+    },
+    "335": {
+      "op": "intc_2 // 8",
+      "stack_out": [
+        "compliance#0",
+        "len%3#0",
+        "8"
+      ]
+    },
+    "336": {
+      "op": "==",
+      "defined_out": [
+        "compliance#0",
+        "eq%3#0"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "eq%3#0"
+      ]
+    },
+    "337": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": [
+        "compliance#0"
+      ]
+    },
+    "338": {
+      "op": "btoi",
+      "defined_out": [
+        "materialized_values%0#0"
+      ],
+      "stack_out": [
+        "materialized_values%0#0"
+      ]
+    },
+    "339": {
+      "op": "itob",
+      "defined_out": [
+        "encoded_value%0#0"
+      ],
+      "stack_out": [
+        "encoded_value%0#0"
+      ]
+    },
+    "340": {
+      "op": "pushbytes 0x62",
+      "defined_out": [
+        "0x62",
+        "encoded_value%0#0"
+      ],
+      "stack_out": [
+        "encoded_value%0#0",
+        "0x62"
+      ]
+    },
+    "343": {
+      "op": "swap",
+      "stack_out": [
+        "0x62",
+        "encoded_value%0#0"
+      ]
+    },
+    "344": {
+      "op": "concat",
+      "defined_out": [
+        "map_prefixed_key%0#0"
+      ],
+      "stack_out": [
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "345": {
+      "op": "box_get",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "346": {
+      "op": "swap",
+      "stack_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "347": {
+      "op": "btoi",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ],
+      "stack_out": [
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "348": {
+      "op": "intc_1 // 0",
+      "defined_out": [
+        "0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ],
+      "stack_out": [
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0",
+        "0"
+      ]
+    },
+    "349": {
+      "op": "swap",
+      "stack_out": [
+        "maybe_exists%0#0",
+        "0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "350": {
+      "op": "uncover 2",
+      "stack_out": [
+        "0",
+        "maybe_value_converted%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "352": {
+      "op": "select",
+      "defined_out": [
+        "state_get%0#0"
+      ],
+      "stack_out": [
+        "state_get%0#0"
+      ]
+    },
+    "353": {
+      "op": "!",
+      "defined_out": [
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "tmp%0#1"
+      ]
+    },
+    "354": {
+      "op": "pushbytes 0x00",
+      "defined_out": [
+        "0x00",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "tmp%0#1",
+        "0x00"
+      ]
+    },
+    "357": {
+      "op": "intc_1 // 0",
+      "stack_out": [
+        "tmp%0#1",
+        "0x00",
+        "0"
+      ]
+    },
+    "358": {
+      "op": "uncover 2",
+      "stack_out": [
+        "0x00",
+        "0",
+        "tmp%0#1"
+      ]
+    },
+    "360": {
+      "op": "setbit",
+      "defined_out": [
+        "aggregate%encoded_bool%0#0"
+      ],
+      "stack_out": [
+        "aggregate%encoded_bool%0#0"
+      ]
+    },
+    "361": {
+      "op": "bytec_2 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "aggregate%encoded_bool%0#0"
+      ],
+      "stack_out": [
+        "aggregate%encoded_bool%0#0",
+        "0x151f7c75"
+      ]
+    },
+    "362": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "aggregate%encoded_bool%0#0"
+      ]
+    },
+    "363": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0"
+      ]
+    },
+    "364": {
+      "op": "log",
+      "stack_out": []
+    },
+    "365": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "366": {
+      "op": "return",
+      "stack_out": []
+    },
+    "367": {
+      "subroutine": "smart_contracts.compliance.modular.test_module.TestModule.get_compliance_data[routing]",
+      "params": {},
+      "block": "get_compliance_data",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "compliance#0"
+      ],
+      "stack_out": [
+        "compliance#0"
+      ]
+    },
+    "370": {
+      "op": "dup",
+      "defined_out": [
+        "compliance#0",
+        "compliance#0 (copy)"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "compliance#0 (copy)"
+      ]
+    },
+    "371": {
+      "op": "len",
+      "defined_out": [
+        "compliance#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "len%0#0"
+      ]
+    },
+    "372": {
+      "op": "intc_2 // 8",
+      "defined_out": [
+        "8",
+        "compliance#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "len%0#0",
+        "8"
+      ]
+    },
+    "373": {
+      "op": "==",
+      "defined_out": [
+        "compliance#0",
+        "eq%0#0"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "eq%0#0"
+      ]
+    },
+    "374": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": [
+        "compliance#0"
+      ]
+    },
+    "375": {
+      "op": "btoi",
+      "defined_out": [
+        "materialized_values%0#0"
+      ],
+      "stack_out": [
+        "materialized_values%0#0"
+      ]
+    },
+    "376": {
+      "op": "itob",
+      "defined_out": [
+        "encoded_value%0#0"
+      ],
+      "stack_out": [
+        "encoded_value%0#0"
+      ]
+    },
+    "377": {
+      "op": "pushbytes 0x64",
+      "defined_out": [
+        "0x64",
+        "encoded_value%0#0"
+      ],
+      "stack_out": [
+        "encoded_value%0#0",
+        "0x64"
+      ]
+    },
+    "380": {
+      "op": "swap",
+      "stack_out": [
+        "0x64",
+        "encoded_value%0#0"
+      ]
+    },
+    "381": {
+      "op": "concat",
+      "defined_out": [
+        "map_prefixed_key%0#0"
+      ],
+      "stack_out": [
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "382": {
+      "op": "box_get",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "383": {
+      "op": "swap",
+      "stack_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "384": {
+      "op": "btoi",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ],
+      "stack_out": [
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "385": {
+      "op": "intc_1 // 0",
+      "defined_out": [
+        "0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ],
+      "stack_out": [
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0",
+        "0"
+      ]
+    },
+    "386": {
+      "op": "swap",
+      "stack_out": [
+        "maybe_exists%0#0",
+        "0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "387": {
+      "op": "uncover 2",
+      "stack_out": [
+        "0",
+        "maybe_value_converted%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "389": {
+      "op": "select",
+      "defined_out": [
+        "state_get%0#0"
+      ],
+      "stack_out": [
+        "state_get%0#0"
+      ]
+    },
+    "390": {
+      "op": "itob",
+      "defined_out": [
+        "aggregate%val_as_bytes%0#0"
+      ],
+      "stack_out": [
+        "aggregate%val_as_bytes%0#0"
+      ]
+    },
+    "391": {
+      "op": "bytec_2 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "aggregate%val_as_bytes%0#0"
+      ],
+      "stack_out": [
+        "aggregate%val_as_bytes%0#0",
+        "0x151f7c75"
+      ]
+    },
+    "392": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "aggregate%val_as_bytes%0#0"
+      ]
+    },
+    "393": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0"
+      ]
+    },
+    "394": {
+      "op": "log",
+      "stack_out": []
+    },
+    "395": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "396": {
+      "op": "return",
+      "stack_out": []
+    },
+    "397": {
+      "subroutine": "smart_contracts.compliance.modular.test_module.TestModule.can_compliance_bind[routing]",
+      "params": {},
+      "block": "can_compliance_bind",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "compliance#0"
+      ],
+      "stack_out": [
+        "compliance#0"
+      ]
+    },
+    "400": {
+      "op": "len",
+      "defined_out": [
+        "len%0#0"
+      ],
+      "stack_out": [
+        "len%0#0"
+      ]
+    },
+    "401": {
+      "op": "intc_2 // 8",
+      "defined_out": [
+        "8",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "len%0#0",
+        "8"
+      ]
+    },
+    "402": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0"
+      ],
+      "stack_out": [
+        "eq%0#0"
+      ]
+    },
+    "403": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": []
+    },
+    "404": {
+      "op": "bytec_3 // 0x151f7c7580",
+      "defined_out": [
+        "0x151f7c7580"
+      ],
+      "stack_out": [
+        "0x151f7c7580"
+      ]
+    },
+    "405": {
+      "op": "log",
+      "stack_out": []
+    },
+    "406": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "407": {
+      "op": "return",
+      "stack_out": []
+    },
+    "408": {
+      "subroutine": "smart_contracts.compliance.modular.abstract_module.AbstractModule.bind_compliance[routing]",
+      "params": {},
+      "block": "bind_compliance",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "compliance#0"
+      ],
+      "stack_out": [
+        "compliance#0"
+      ]
+    },
+    "411": {
+      "op": "dup",
+      "defined_out": [
+        "compliance#0",
+        "compliance#0 (copy)"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "compliance#0 (copy)"
+      ]
+    },
+    "412": {
+      "op": "len",
+      "defined_out": [
+        "compliance#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "len%0#0"
+      ]
+    },
+    "413": {
+      "op": "intc_2 // 8",
+      "defined_out": [
+        "8",
+        "compliance#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "len%0#0",
+        "8"
+      ]
+    },
+    "414": {
+      "op": "==",
+      "defined_out": [
+        "compliance#0",
+        "eq%0#0"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "eq%0#0"
+      ]
+    },
+    "415": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": [
+        "compliance#0"
+      ]
+    },
+    "416": {
+      "op": "dup",
+      "stack_out": [
+        "compliance#0",
+        "compliance#0 (copy)"
+      ]
+    },
+    "417": {
+      "op": "btoi",
+      "defined_out": [
+        "compliance#0",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "tmp%0#1"
+      ]
+    },
+    "418": {
+      "op": "dup",
+      "defined_out": [
+        "compliance#0",
+        "tmp%0#1",
+        "tmp%0#1 (copy)"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "tmp%0#1",
+        "tmp%0#1 (copy)"
+      ]
+    },
+    "419": {
+      "error": "invalid argument - zero address",
+      "op": "assert // invalid argument - zero address",
+      "stack_out": [
+        "compliance#0",
+        "tmp%0#1"
+      ]
+    },
+    "420": {
+      "op": "dup",
+      "stack_out": [
+        "compliance#0",
+        "tmp%0#1",
+        "tmp%0#1 (copy)"
+      ]
+    },
+    "421": {
+      "op": "itob",
+      "defined_out": [
+        "compliance#0",
+        "encoded_value%0#0",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "tmp%0#1",
+        "encoded_value%0#0"
+      ]
+    },
+    "422": {
+      "op": "bytec_0 // 0x6362",
+      "defined_out": [
+        "0x6362",
+        "compliance#0",
+        "encoded_value%0#0",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "tmp%0#1",
+        "encoded_value%0#0",
+        "0x6362"
+      ]
+    },
+    "423": {
+      "op": "swap",
+      "stack_out": [
+        "compliance#0",
+        "tmp%0#1",
+        "0x6362",
+        "encoded_value%0#0"
+      ]
+    },
+    "424": {
+      "op": "concat",
+      "defined_out": [
+        "compliance#0",
+        "map_prefixed_key%0#0",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "tmp%0#1",
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "425": {
+      "op": "dup",
+      "defined_out": [
+        "compliance#0",
+        "map_prefixed_key%0#0",
+        "map_prefixed_key%0#0 (copy)",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "tmp%0#1",
+        "map_prefixed_key%0#0",
+        "map_prefixed_key%0#0 (copy)"
+      ]
+    },
+    "426": {
+      "op": "box_get",
+      "defined_out": [
+        "compliance#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value%0#0",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "tmp%0#1",
+        "map_prefixed_key%0#0",
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "427": {
+      "op": "swap",
+      "stack_out": [
+        "compliance#0",
+        "tmp%0#1",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "428": {
+      "op": "btoi",
+      "defined_out": [
+        "compliance#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "tmp%0#1",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "429": {
+      "op": "intc_1 // 0",
+      "defined_out": [
+        "0",
+        "compliance#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "tmp%0#1",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0",
+        "0"
+      ]
+    },
+    "430": {
+      "op": "swap",
+      "stack_out": [
+        "compliance#0",
+        "tmp%0#1",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "431": {
+      "op": "uncover 2",
+      "stack_out": [
+        "compliance#0",
+        "tmp%0#1",
+        "map_prefixed_key%0#0",
+        "0",
+        "maybe_value_converted%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "433": {
+      "op": "select",
+      "defined_out": [
+        "compliance#0",
+        "map_prefixed_key%0#0",
+        "state_get%0#0",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "tmp%0#1",
+        "map_prefixed_key%0#0",
+        "state_get%0#0"
+      ]
+    },
+    "434": {
+      "op": "!",
+      "defined_out": [
+        "compliance#0",
+        "map_prefixed_key%0#0",
+        "tmp%0#1",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "tmp%0#1",
+        "map_prefixed_key%0#0",
+        "tmp%2#0"
+      ]
+    },
+    "435": {
+      "error": "compliance already bound",
+      "op": "assert // compliance already bound",
+      "stack_out": [
+        "compliance#0",
+        "tmp%0#1",
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "436": {
+      "op": "global CallerApplicationID",
+      "defined_out": [
+        "compliance#0",
+        "map_prefixed_key%0#0",
+        "tmp%0#1",
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "tmp%0#1",
+        "map_prefixed_key%0#0",
+        "tmp%3#0"
+      ]
+    },
+    "438": {
+      "op": "uncover 2",
+      "stack_out": [
+        "compliance#0",
+        "map_prefixed_key%0#0",
+        "tmp%3#0",
+        "tmp%0#1"
+      ]
+    },
+    "440": {
+      "op": "==",
+      "defined_out": [
+        "compliance#0",
+        "map_prefixed_key%0#0",
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "map_prefixed_key%0#0",
+        "tmp%5#0"
+      ]
+    },
+    "441": {
+      "error": "only compliance contract can call",
+      "op": "assert // only compliance contract can call",
+      "stack_out": [
+        "compliance#0",
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "442": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1",
+        "compliance#0",
+        "map_prefixed_key%0#0"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "map_prefixed_key%0#0",
+        "1"
+      ]
+    },
+    "443": {
+      "op": "itob",
+      "defined_out": [
+        "compliance#0",
+        "encoded_value%2#0",
+        "map_prefixed_key%0#0"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "map_prefixed_key%0#0",
+        "encoded_value%2#0"
+      ]
+    },
+    "444": {
+      "op": "box_put",
+      "stack_out": [
+        "compliance#0"
+      ]
+    },
+    "445": {
+      "op": "pushbytes 0xf492d22b // method \"ComplianceBound(uint64)\"",
+      "defined_out": [
+        "Method(ComplianceBound(uint64))",
+        "compliance#0"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "Method(ComplianceBound(uint64))"
+      ]
+    },
+    "451": {
+      "op": "swap",
+      "stack_out": [
+        "Method(ComplianceBound(uint64))",
+        "compliance#0"
+      ]
+    },
+    "452": {
+      "op": "concat",
+      "defined_out": [
+        "event%0#0"
+      ],
+      "stack_out": [
+        "event%0#0"
+      ]
+    },
+    "453": {
+      "op": "log",
+      "stack_out": []
+    },
+    "454": {
+      "op": "intc_0 // 1",
+      "stack_out": [
+        "1"
+      ]
+    },
+    "455": {
+      "op": "return",
+      "stack_out": []
+    },
+    "456": {
+      "subroutine": "smart_contracts.compliance.modular.abstract_module.AbstractModule.unbind_compliance[routing]",
+      "params": {},
+      "block": "unbind_compliance",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "compliance#0"
+      ],
+      "stack_out": [
+        "compliance#0"
+      ]
+    },
+    "459": {
+      "op": "dup",
+      "defined_out": [
+        "compliance#0",
+        "compliance#0 (copy)"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "compliance#0 (copy)"
+      ]
+    },
+    "460": {
+      "op": "len",
+      "defined_out": [
+        "compliance#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "len%0#0"
+      ]
+    },
+    "461": {
+      "op": "intc_2 // 8",
+      "defined_out": [
+        "8",
+        "compliance#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "len%0#0",
+        "8"
+      ]
+    },
+    "462": {
+      "op": "==",
+      "defined_out": [
+        "compliance#0",
+        "eq%0#0"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "eq%0#0"
+      ]
+    },
+    "463": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": [
+        "compliance#0"
+      ]
+    },
+    "464": {
+      "callsub": "smart_contracts.compliance.modular.abstract_module.AbstractModule.assert_compliance_call",
+      "op": "callsub assert_compliance_call"
+    },
+    "467": {
+      "op": "dup",
+      "stack_out": [
+        "compliance#0",
+        "compliance#0 (copy)"
+      ]
+    },
+    "468": {
+      "op": "btoi",
+      "defined_out": [
+        "compliance#0",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "tmp%0#1"
+      ]
+    },
+    "469": {
+      "op": "dup",
+      "defined_out": [
+        "compliance#0",
+        "tmp%0#1",
+        "tmp%0#1 (copy)"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "tmp%0#1",
+        "tmp%0#1 (copy)"
+      ]
+    },
+    "470": {
+      "error": "invalid argument - zero address",
+      "op": "assert // invalid argument - zero address",
+      "stack_out": [
+        "compliance#0",
+        "tmp%0#1"
+      ]
+    },
+    "471": {
+      "op": "global CallerApplicationID",
+      "defined_out": [
+        "compliance#0",
+        "tmp%0#1",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "tmp%0#1",
+        "tmp%2#0"
+      ]
+    },
+    "473": {
+      "op": "dig 1",
+      "stack_out": [
+        "compliance#0",
+        "tmp%0#1",
+        "tmp%2#0",
+        "tmp%0#1 (copy)"
+      ]
+    },
+    "475": {
+      "op": "==",
+      "defined_out": [
+        "compliance#0",
+        "tmp%0#1",
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "tmp%0#1",
+        "tmp%4#0"
+      ]
+    },
+    "476": {
+      "error": "only compliance contract can call",
+      "op": "assert // only compliance contract can call",
+      "stack_out": [
+        "compliance#0",
+        "tmp%0#1"
+      ]
+    },
+    "477": {
+      "op": "itob",
+      "defined_out": [
+        "compliance#0",
+        "encoded_value%0#0"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "encoded_value%0#0"
+      ]
+    },
+    "478": {
+      "op": "bytec_0 // 0x6362",
+      "defined_out": [
+        "0x6362",
+        "compliance#0",
+        "encoded_value%0#0"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "encoded_value%0#0",
+        "0x6362"
+      ]
+    },
+    "479": {
+      "op": "swap",
+      "stack_out": [
+        "compliance#0",
+        "0x6362",
+        "encoded_value%0#0"
+      ]
+    },
+    "480": {
+      "op": "concat",
+      "defined_out": [
+        "compliance#0",
+        "map_prefixed_key%0#0"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "481": {
+      "op": "box_del",
+      "defined_out": [
+        "compliance#0",
+        "{box_del}"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "{box_del}"
+      ]
+    },
+    "482": {
+      "op": "pop",
+      "stack_out": [
+        "compliance#0"
+      ]
+    },
+    "483": {
+      "op": "pushbytes 0x70d5cdd9 // method \"ComplianceUnbound(uint64)\"",
+      "defined_out": [
+        "Method(ComplianceUnbound(uint64))",
+        "compliance#0"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "Method(ComplianceUnbound(uint64))"
+      ]
+    },
+    "489": {
+      "op": "swap",
+      "stack_out": [
+        "Method(ComplianceUnbound(uint64))",
+        "compliance#0"
+      ]
+    },
+    "490": {
+      "op": "concat",
+      "defined_out": [
+        "event%0#0"
+      ],
+      "stack_out": [
+        "event%0#0"
+      ]
+    },
+    "491": {
+      "op": "log",
+      "stack_out": []
+    },
+    "492": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "493": {
+      "op": "return",
+      "stack_out": []
+    },
+    "494": {
+      "subroutine": "smart_contracts.compliance.modular.abstract_module.AbstractModule.is_compliance_bound[routing]",
+      "params": {},
+      "block": "is_compliance_bound",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "compliance#0"
+      ],
+      "stack_out": [
+        "compliance#0"
+      ]
+    },
+    "497": {
+      "op": "dup",
+      "defined_out": [
+        "compliance#0",
+        "compliance#0 (copy)"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "compliance#0 (copy)"
+      ]
+    },
+    "498": {
+      "op": "len",
+      "defined_out": [
+        "compliance#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "len%0#0"
+      ]
+    },
+    "499": {
+      "op": "intc_2 // 8",
+      "defined_out": [
+        "8",
+        "compliance#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "len%0#0",
+        "8"
+      ]
+    },
+    "500": {
+      "op": "==",
+      "defined_out": [
+        "compliance#0",
+        "eq%0#0"
+      ],
+      "stack_out": [
+        "compliance#0",
+        "eq%0#0"
+      ]
+    },
+    "501": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": [
+        "compliance#0"
+      ]
+    },
+    "502": {
+      "op": "btoi",
+      "defined_out": [
+        "materialized_values%0#0"
+      ],
+      "stack_out": [
+        "materialized_values%0#0"
+      ]
+    },
+    "503": {
+      "op": "itob",
+      "defined_out": [
+        "encoded_value%0#0"
+      ],
+      "stack_out": [
+        "encoded_value%0#0"
+      ]
+    },
+    "504": {
+      "op": "bytec_0 // 0x6362",
+      "defined_out": [
+        "0x6362",
+        "encoded_value%0#0"
+      ],
+      "stack_out": [
+        "encoded_value%0#0",
+        "0x6362"
+      ]
+    },
+    "505": {
+      "op": "swap",
+      "stack_out": [
+        "0x6362",
+        "encoded_value%0#0"
+      ]
+    },
+    "506": {
+      "op": "concat",
+      "defined_out": [
+        "map_prefixed_key%0#0"
+      ],
+      "stack_out": [
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "507": {
+      "op": "box_get",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "508": {
+      "op": "swap",
+      "stack_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "509": {
+      "op": "btoi",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ],
+      "stack_out": [
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "510": {
+      "op": "intc_1 // 0",
+      "defined_out": [
+        "0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ],
+      "stack_out": [
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0",
+        "0"
+      ]
+    },
+    "511": {
+      "op": "swap",
+      "stack_out": [
+        "maybe_exists%0#0",
+        "0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "512": {
+      "op": "uncover 2",
+      "stack_out": [
+        "0",
+        "maybe_value_converted%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "514": {
+      "op": "select",
+      "defined_out": [
+        "state_get%0#0"
+      ],
+      "stack_out": [
+        "state_get%0#0"
+      ]
+    },
+    "515": {
+      "op": "pushbytes 0x00",
+      "defined_out": [
+        "0x00",
+        "state_get%0#0"
+      ],
+      "stack_out": [
+        "state_get%0#0",
+        "0x00"
+      ]
+    },
+    "518": {
+      "op": "intc_1 // 0",
+      "stack_out": [
+        "state_get%0#0",
+        "0x00",
+        "0"
+      ]
+    },
+    "519": {
+      "op": "uncover 2",
+      "stack_out": [
+        "0x00",
+        "0",
+        "state_get%0#0"
+      ]
+    },
+    "521": {
+      "op": "setbit",
+      "defined_out": [
+        "aggregate%encoded_bool%0#0"
+      ],
+      "stack_out": [
+        "aggregate%encoded_bool%0#0"
+      ]
+    },
+    "522": {
+      "op": "bytec_2 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "aggregate%encoded_bool%0#0"
+      ],
+      "stack_out": [
+        "aggregate%encoded_bool%0#0",
+        "0x151f7c75"
+      ]
+    },
+    "523": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "aggregate%encoded_bool%0#0"
+      ]
+    },
+    "524": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0"
+      ]
+    },
+    "525": {
+      "op": "log",
+      "stack_out": []
+    },
+    "526": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "527": {
+      "op": "return",
+      "stack_out": []
+    },
+    "528": {
+      "subroutine": "smart_contracts.compliance.modular.abstract_module.AbstractModule.only_compliance_call",
+      "params": {},
+      "block": "only_compliance_call",
+      "stack_in": [],
+      "op": "global CallerApplicationID"
+    },
+    "530": {
+      "op": "dup",
+      "defined_out": [
+        "caller#0"
+      ],
+      "stack_out": [
+        "caller#0",
+        "caller#0"
+      ]
+    },
+    "531": {
+      "op": "bz only_compliance_call_bool_false@3",
+      "stack_out": [
+        "caller#0"
+      ]
+    },
+    "534": {
+      "op": "dup",
+      "defined_out": [
+        "caller#0",
+        "caller#0 (copy)"
+      ],
+      "stack_out": [
+        "caller#0",
+        "caller#0 (copy)"
+      ]
+    },
+    "535": {
+      "op": "itob",
+      "defined_out": [
+        "caller#0",
+        "encoded_value%0#0"
+      ],
+      "stack_out": [
+        "caller#0",
+        "encoded_value%0#0"
+      ]
+    },
+    "536": {
+      "op": "bytec_0 // 0x6362",
+      "defined_out": [
+        "0x6362",
+        "caller#0",
+        "encoded_value%0#0"
+      ],
+      "stack_out": [
+        "caller#0",
+        "encoded_value%0#0",
+        "0x6362"
+      ]
+    },
+    "537": {
+      "op": "swap",
+      "stack_out": [
+        "caller#0",
+        "0x6362",
+        "encoded_value%0#0"
+      ]
+    },
+    "538": {
+      "op": "concat",
+      "defined_out": [
+        "caller#0",
+        "map_prefixed_key%0#0"
+      ],
+      "stack_out": [
+        "caller#0",
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "539": {
+      "op": "box_get",
+      "defined_out": [
+        "caller#0",
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "caller#0",
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "540": {
+      "op": "swap",
+      "stack_out": [
+        "caller#0",
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "541": {
+      "op": "btoi",
+      "defined_out": [
+        "caller#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ],
+      "stack_out": [
+        "caller#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "542": {
+      "op": "intc_1 // 0",
+      "stack_out": [
+        "caller#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0",
+        "0"
+      ]
+    },
+    "543": {
+      "op": "swap",
+      "stack_out": [
+        "caller#0",
+        "maybe_exists%0#0",
+        "0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "544": {
+      "op": "uncover 2",
+      "stack_out": [
+        "caller#0",
+        "0",
+        "maybe_value_converted%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "546": {
+      "op": "select",
+      "defined_out": [
+        "caller#0",
+        "state_get%0#0"
+      ],
+      "stack_out": [
+        "caller#0",
+        "state_get%0#0"
+      ]
+    },
+    "547": {
+      "op": "bz only_compliance_call_bool_false@3",
+      "stack_out": [
+        "caller#0"
+      ]
+    },
+    "550": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "and_result%0#0",
+        "caller#0"
+      ],
+      "stack_out": [
+        "caller#0",
+        "and_result%0#0"
+      ]
+    },
+    "551": {
+      "error": "only bound compliance can call",
+      "block": "only_compliance_call_bool_merge@4",
+      "stack_in": [
+        "caller#0",
+        "and_result%0#0"
+      ],
+      "op": "assert // only bound compliance can call",
+      "defined_out": [
+        "caller#0"
+      ],
+      "stack_out": [
+        "caller#0"
+      ]
+    },
+    "552": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "553": {
+      "block": "only_compliance_call_bool_false@3",
+      "stack_in": [
+        "caller#0"
+      ],
+      "op": "intc_1 // 0",
+      "defined_out": [
+        "and_result%0#0"
+      ],
+      "stack_out": [
+        "caller#0",
+        "and_result%0#0"
+      ]
+    },
+    "554": {
+      "op": "b only_compliance_call_bool_merge@4"
+    },
+    "557": {
+      "subroutine": "smart_contracts.compliance.modular.abstract_module.AbstractModule.assert_compliance_call",
+      "params": {},
+      "block": "assert_compliance_call",
+      "stack_in": [],
+      "op": "proto 0 0"
+    },
+    "560": {
+      "op": "global CallerApplicationID"
+    },
+    "562": {
+      "op": "dup",
+      "defined_out": [
+        "caller#0"
+      ],
+      "stack_out": [
+        "caller#0",
+        "caller#0"
+      ]
+    },
+    "563": {
+      "op": "bz assert_compliance_call_bool_false@3",
+      "stack_out": [
+        "caller#0"
+      ]
+    },
+    "566": {
+      "op": "frame_dig 0",
+      "stack_out": [
+        "caller#0",
+        "caller#0"
+      ]
+    },
+    "568": {
+      "op": "itob",
+      "defined_out": [
+        "caller#0",
+        "encoded_value%0#0"
+      ],
+      "stack_out": [
+        "caller#0",
+        "encoded_value%0#0"
+      ]
+    },
+    "569": {
+      "op": "bytec_0 // 0x6362",
+      "defined_out": [
+        "0x6362",
+        "caller#0",
+        "encoded_value%0#0"
+      ],
+      "stack_out": [
+        "caller#0",
+        "encoded_value%0#0",
+        "0x6362"
+      ]
+    },
+    "570": {
+      "op": "swap",
+      "stack_out": [
+        "caller#0",
+        "0x6362",
+        "encoded_value%0#0"
+      ]
+    },
+    "571": {
+      "op": "concat",
+      "defined_out": [
+        "caller#0",
+        "map_prefixed_key%0#0"
+      ],
+      "stack_out": [
+        "caller#0",
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "572": {
+      "op": "box_get",
+      "defined_out": [
+        "caller#0",
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "caller#0",
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "573": {
+      "op": "swap",
+      "stack_out": [
+        "caller#0",
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "574": {
+      "op": "btoi",
+      "defined_out": [
+        "caller#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ],
+      "stack_out": [
+        "caller#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "575": {
+      "op": "intc_1 // 0",
+      "stack_out": [
+        "caller#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0",
+        "0"
+      ]
+    },
+    "576": {
+      "op": "swap",
+      "stack_out": [
+        "caller#0",
+        "maybe_exists%0#0",
+        "0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "577": {
+      "op": "uncover 2",
+      "stack_out": [
+        "caller#0",
+        "0",
+        "maybe_value_converted%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "579": {
+      "op": "select",
+      "defined_out": [
+        "caller#0",
+        "state_get%0#0"
+      ],
+      "stack_out": [
+        "caller#0",
+        "state_get%0#0"
+      ]
+    },
+    "580": {
+      "op": "bz assert_compliance_call_bool_false@3",
+      "stack_out": [
+        "caller#0"
+      ]
+    },
+    "583": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "and_result%0#0",
+        "caller#0"
+      ],
+      "stack_out": [
+        "caller#0",
+        "and_result%0#0"
+      ]
+    },
+    "584": {
+      "error": "only bound compliance can call",
+      "block": "assert_compliance_call_bool_merge@4",
+      "stack_in": [
+        "caller#0",
+        "and_result%0#0"
+      ],
+      "op": "assert // only bound compliance can call",
+      "defined_out": [],
+      "stack_out": [
+        "caller#0"
+      ]
+    },
+    "585": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "586": {
+      "block": "assert_compliance_call_bool_false@3",
+      "stack_in": [
+        "caller#0"
+      ],
+      "op": "intc_1 // 0",
+      "defined_out": [
+        "and_result%0#0"
+      ],
+      "stack_out": [
+        "caller#0",
+        "and_result%0#0"
+      ]
+    },
+    "587": {
+      "op": "b assert_compliance_call_bool_merge@4"
+    }
+  }
+}

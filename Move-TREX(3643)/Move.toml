@@ -1,0 +1,19 @@
+[package]
+name = "TREX"
+version = "4.1.3"
+authors = []
+upgrade_policy = "compatible"
+
+[addresses]
+# Set at publish time: aptos move publish --named-addresses trex=<your account or object address>
+trex = "_"
+
+[dev-addresses]
+trex = "0xC0FFEE"
+
+[dependencies.AptosFramework]
+git = "https://github.com/aptos-labs/aptos-framework.git"
+rev = "mainnet"
+subdir = "aptos-framework"
+
+[dev-dependencies]

@@ -1,0 +1,4252 @@
+#pragma version 11
+#pragma typetrack false
+
+// algopy.arc4.ARC4Contract.approval_program() -> uint64:
+main:
+    intcblock 0 1 32 8 18446744073709551615
+    bytecblock 0x151f7c75 "asset" "compliance" "paused" "owner" "name" "symbol" 0x151f7c7580 0x00 "ia" "decimals" "ir" "onchain_id" 0x6167 0x7a "kind" 0x9a223efb 0x544f4b454e 0x980ef8c6 0x4ce87785 0x0016 0x0005342e312e33 0xac4fcc95 0xf0613c2f 0xe6917049 0xa755053a 0x6b8a19d1 0x645f 0x188a10fb
+    txn ApplicationID
+    bnz main_after_if_else@2
+    // smart_contracts/common/roles.py:18
+    // self.owner = GlobalState(Account(), key="owner")
+    bytec 4 // "owner"
+    global ZeroAddress
+    app_global_put
+    // smart_contracts/common/authority.py:48
+    // self.implementation_authority = GlobalState(UInt64(0), key="ia")
+    bytec 9 // "ia"
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/common/authority.py:49
+    // self.kind = GlobalState(Bytes(), key="kind")
+    bytec 15 // "kind"
+    pushbytes 0x
+    app_global_put
+    // smart_contracts/token/token.py:37
+    // self.asset = GlobalState(UInt64(0), key="asset")
+    bytec_1 // "asset"
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/token/token.py:38
+    // self.token_name = GlobalState(Bytes(), key="name")
+    bytec 5 // "name"
+    pushbytes 0x
+    app_global_put
+    // smart_contracts/token/token.py:39
+    // self.token_symbol = GlobalState(Bytes(), key="symbol")
+    bytec 6 // "symbol"
+    pushbytes 0x
+    app_global_put
+    // smart_contracts/token/token.py:40
+    // self.token_decimals = GlobalState(UInt64(0), key="decimals")
+    bytec 10 // "decimals"
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/token/token.py:41
+    // self.token_onchain_id = GlobalState(UInt64(0), key="onchain_id")
+    bytec 12 // "onchain_id"
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/token/token.py:42
+    // self.identity_registry_app = GlobalState(UInt64(0), key="ir")
+    bytec 11 // "ir"
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/token/token.py:43
+    // self.compliance_app = GlobalState(UInt64(0), key="compliance")
+    bytec_2 // "compliance"
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/token/token.py:44
+    // self.token_paused = GlobalState(UInt64(1), key="paused")
+    bytec_3 // "paused"
+    intc_1 // 1
+    app_global_put
+
+main_after_if_else@2:
+    // smart_contracts/mocks/token_upgrade_probe.py:9
+    // class TokenUpgradeProbe(Token):
+    txn NumAppArgs
+    bz main_pad@71
+    pushbytes 0x4188c54d // method "upgrade_to_authority_implementation()void"
+    txna ApplicationArgs 0
+    match main_upgrade_to_authority_implementation_route@5
+
+main_switch_case_next@6:
+    // smart_contracts/mocks/token_upgrade_probe.py:9
+    // class TokenUpgradeProbe(Token):
+    txn OnCompletion
+    !
+    assert
+    txn ApplicationID
+    bz main_create_NoOp@67
+    pushbytess 0x08b02aa6 0x786b6291 0x19750616 0x005b52b8 0xb8779ee7 0x114bc8f0 0x8a777839 0x467bc7a4 0x94c37890 0x718295e0 0xecd8ddfb 0xb7f027e7 0x83bf5768 0x89559b09 0xdc1e0c8b 0xea51574f 0x69108aee 0x36fec7c7 0xe3d5052d 0xc88cbe85 0x0ecd4597 0x09697e3c 0x9ad48402 0xc3f597cc 0x2ee24657 0xc2a240d2 0x0178f94b 0x1b529de8 0x4820b478 0xa928daf2 0xbd52835a 0x660191b7 0x63e9d70c 0x2e533eb4 0xb6c8a6b4 0xe59c6b19 0x7dff2580 0x7158f46d 0xb2f9cfca 0xfe8a3fb4 0xa239ac9b 0x803557db 0x7eacb775 0xa133d581 0xff53adef 0x979b9972 0x48a63cc9 0x46ad0d52 0x34e457fb 0x2e9b9038 0xfee7b3e0 0xf9664224 0x239e889b 0xb1bbb0a8 0x85264d7e 0xf25cb2ee 0x2c51bfda 0xe9edd965 // method "probe_version()string", method "bootstrap()uint64", method "name()string", method "symbol()string", method "decimals()uint64", method "total_supply()uint64", method "balance_of(address)uint64", method "allowance(address,address)uint64", method "transfer(address,uint64)bool", method "approve(address,uint64)bool", method "increase_allowance(address,uint64)bool", method "decrease_allowance(address,uint64)bool", method "transfer_from(address,address,uint64)bool", method "set_name(string)void", method "set_symbol(string)void", method "set_onchain_id(uint64)void", method "set_identity_registry(uint64)void", method "set_compliance(uint64)void", method "onchain_id()uint64", method "version()string", method "identity_registry()uint64", method "compliance()uint64", method "paused()bool", method "is_frozen(address)bool", method "get_frozen_tokens(address)uint64", method "asset_id()uint64", method "pause()void", method "unpause()void", method "mint(address,uint64)void", method "burn(address,uint64)void", method "forced_transfer(address,address,uint64)bool", method "set_address_frozen(address,bool)void", method "freeze_partial_tokens(address,uint64)void", method "unfreeze_partial_tokens(address,uint64)void", method "recovery_address(address,address,uint64)bool", method "batch_transfer(address[],uint64[])void", method "batch_forced_transfer(address[],address[],uint64[])void", method "batch_mint(address[],uint64[])void", method "batch_burn(address[],uint64[])void", method "batch_set_address_frozen(address[],bool[])void", method "batch_freeze_partial_tokens(address[],uint64[])void", method "batch_unfreeze_partial_tokens(address[],uint64[])void", method "asset_transfer(uint64,uint64,address,address)void", method "asset_freeze(uint64,bool)void", method "account_freeze(uint64,address,bool)void", method "get_asset_is_frozen(uint64)bool", method "get_account_is_frozen(uint64,address)bool", method "get_circulating_supply(uint64)uint64", method "get_optin_min_balance(uint64)uint64", method "get_asset_config(uint64)(uint64,uint32,bool,string,string,string,byte[],address,address,address,address)", method "add_agent(address)void", method "remove_agent(address)void", method "is_agent(address)bool", method "owner()address", method "transfer_ownership(address)void", method "renounce_ownership()void", method "get_implementation_authority()uint64", method "set_implementation_authority(uint64)void"
+    txna ApplicationArgs 0
+    match main_probe_version_route@8 bootstrap name symbol decimals total_supply balance_of allowance transfer approve increase_allowance decrease_allowance transfer_from set_name set_symbol set_onchain_id set_identity_registry set_compliance onchain_id main_version_route@27 identity_registry compliance paused is_frozen get_frozen_tokens asset_id pause unpause mint burn forced_transfer set_address_frozen freeze_partial_tokens unfreeze_partial_tokens recovery_address batch_transfer batch_forced_transfer batch_mint batch_burn batch_set_address_frozen batch_freeze_partial_tokens batch_unfreeze_partial_tokens asset_transfer asset_freeze account_freeze get_asset_is_frozen get_account_is_frozen get_circulating_supply get_optin_min_balance get_asset_config add_agent remove_agent is_agent get_owner transfer_ownership renounce_ownership get_implementation_authority set_implementation_authority
+    err
+
+main_version_route@27:
+    // smart_contracts/token/token.py:330
+    // @arc4.abimethod(readonly=True)
+    pushbytes 0x151f7c750005342e312e33
+    log
+    intc_1 // 1
+    return
+
+main_probe_version_route@8:
+    // smart_contracts/mocks/token_upgrade_probe.py:10
+    // @arc4.abimethod(readonly=True)
+    pushbytes 0x151f7c75000870726f62652d7632
+    log
+    intc_1 // 1
+    return
+
+main_create_NoOp@67:
+    // smart_contracts/mocks/token_upgrade_probe.py:9
+    // class TokenUpgradeProbe(Token):
+    pushbytes 0x6fe40b97 // method "create(address,uint64,uint64,uint64,string,string,uint64,uint64)void"
+    txna ApplicationArgs 0
+    match create
+    err
+
+main_upgrade_to_authority_implementation_route@5:
+    // smart_contracts/common/authority.py:71
+    // @arc4.abimethod(allow_actions=["UpdateApplication"])
+    txn OnCompletion
+    pushint 4 // UpdateApplication
+    ==
+    txn ApplicationID
+    &&
+    assert
+    b upgrade_to_authority_implementation
+
+main_pad@71:
+    // smart_contracts/common/roles.py:30
+    // @arc4.baremethod(allow_actions=["NoOp"])
+    txn OnCompletion
+    !
+    txn ApplicationID
+    &&
+    return
+
+
+// smart_contracts.token.token.Token.create[routing]() -> void:
+create:
+    // smart_contracts/token/token.py:54
+    // @arc4.abimethod(create="require")
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    cover 2
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 3
+    dup
+    cover 3
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    dup
+    txna ApplicationArgs 4
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    swap
+    txna ApplicationArgs 5
+    dup
+    cover 3
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 2
+    +
+    swap
+    len
+    dup
+    cover 5
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    txna ApplicationArgs 6
+    dup
+    cover 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 2
+    +
+    swap
+    len
+    dup
+    cover 5
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    txna ApplicationArgs 7
+    dup
+    cover 4
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    swap
+    txna ApplicationArgs 8
+    dup
+    cover 5
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    swap
+    // smart_contracts/token/token.py:58
+    // assert identity_registry != 0 and compliance != 0, err.ZERO_ADDRESS
+    bz create_bool_false@4
+    dig 3
+    bz create_bool_false@4
+    intc_1 // 1
+
+create_bool_merge@5:
+    // smart_contracts/token/token.py:58
+    // assert identity_registry != 0 and compliance != 0, err.ZERO_ADDRESS
+    assert // invalid argument - zero address
+    // smart_contracts/token/token.py:59
+    // assert name.native.bytes.length != 0 and symbol.native.bytes.length != 0, err.EMPTY_STRING
+    dig 7
+    extract 2 0
+    dup
+    len
+    bz create_bool_false@8
+    dig 3
+    extract 2 0
+    len
+    bz create_bool_false@8
+    intc_1 // 1
+
+create_bool_merge@9:
+    // smart_contracts/token/token.py:59
+    // assert name.native.bytes.length != 0 and symbol.native.bytes.length != 0, err.EMPTY_STRING
+    assert // invalid argument - empty string
+    // smart_contracts/token/token.py:60
+    // assert decimals <= 18, err.DECIMALS
+    dig 2
+    pushint 18
+    <=
+    assert // decimals between 0 and 18
+    // smart_contracts/common/roles.py:22
+    // assert owner != Global.zero_address, err.ZERO_ADDRESS
+    global ZeroAddress
+    uncover 13
+    dup
+    uncover 2
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/common/roles.py:23
+    // self.owner.value = owner
+    bytec 4 // "owner"
+    dig 1
+    app_global_put
+    // smart_contracts/common/roles.py:24
+    // arc4.emit("OwnershipTransferred(address,address)", arc4.Address(Global.zero_address), arc4.Address(owner))
+    global ZeroAddress
+    swap
+    concat
+    bytec 16 // method "OwnershipTransferred(address,address)"
+    swap
+    concat
+    log
+    // smart_contracts/common/authority.py:53
+    // self.implementation_authority.value = ia
+    bytec 9 // "ia"
+    uncover 12
+    dup
+    cover 2
+    app_global_put
+    // smart_contracts/common/authority.py:54
+    // self.kind.value = kind
+    bytec 15 // "kind"
+    // smart_contracts/token/token.py:62
+    // self._init_authority(implementation_authority, Bytes(b"TOKEN"))
+    bytec 17 // 0x544f4b454e
+    // smart_contracts/common/authority.py:54
+    // self.kind.value = kind
+    app_global_put
+    // smart_contracts/common/authority.py:55
+    // if ia != 0:
+    bz create_after_if_else@14
+    // smart_contracts/common/authority.py:56
+    // arc4.emit("ImplementationAuthoritySet(uint64)", arc4.UInt64(ia))
+    bytec 18 // method "ImplementationAuthoritySet(uint64)"
+    dig 13
+    concat
+    log
+
+create_after_if_else@14:
+    // smart_contracts/token/token.py:63
+    // self.token_name.value = name.native.bytes
+    bytec 5 // "name"
+    swap
+    app_global_put
+    // smart_contracts/token/token.py:64
+    // self.token_symbol.value = symbol.native.bytes
+    uncover 2
+    dup
+    extract 2 0
+    bytec 6 // "symbol"
+    swap
+    app_global_put
+    // smart_contracts/token/token.py:65
+    // self.token_decimals.value = decimals
+    bytec 10 // "decimals"
+    uncover 3
+    app_global_put
+    // smart_contracts/token/token.py:66
+    // self.token_onchain_id.value = onchain_id
+    bytec 12 // "onchain_id"
+    uncover 2
+    app_global_put
+    // smart_contracts/token/token.py:67
+    // self.identity_registry_app.value = identity_registry
+    bytec 11 // "ir"
+    uncover 8
+    app_global_put
+    // smart_contracts/token/token.py:68
+    // self.compliance_app.value = compliance
+    bytec_2 // "compliance"
+    uncover 2
+    app_global_put
+    // smart_contracts/token/token.py:69
+    // arc4.emit("IdentityRegistryAdded(uint64)", arc4.UInt64(identity_registry))
+    bytec 19 // method "IdentityRegistryAdded(uint64)"
+    uncover 7
+    concat
+    log
+    // smart_contracts/token/token.py:70-71
+    // arc4.emit("UpdatedTokenInformation(string,string,uint64,string,uint64)", name, symbol, arc4.UInt64(decimals),
+    //           arc4.String("4.1.3"), arc4.UInt64(onchain_id))
+    pushint 22
+    uncover 6
+    +
+    dup
+    itob
+    extract 6 2
+    bytec 20 // 0x0016
+    swap
+    concat
+    swap
+    uncover 5
+    +
+    swap
+    uncover 4
+    concat
+    swap
+    itob
+    extract 6 2
+    concat
+    uncover 2
+    concat
+    uncover 2
+    concat
+    swap
+    concat
+    // smart_contracts/token/token.py:71
+    // arc4.String("4.1.3"), arc4.UInt64(onchain_id))
+    bytec 21 // 0x0005342e312e33
+    // smart_contracts/token/token.py:70-71
+    // arc4.emit("UpdatedTokenInformation(string,string,uint64,string,uint64)", name, symbol, arc4.UInt64(decimals),
+    //           arc4.String("4.1.3"), arc4.UInt64(onchain_id))
+    concat
+    bytec 22 // method "UpdatedTokenInformation(string,string,uint64,string,uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/token/token.py:54
+    // @arc4.abimethod(create="require")
+    intc_1 // 1
+    return
+
+create_bool_false@8:
+    intc_0 // 0
+    b create_bool_merge@9
+
+create_bool_false@4:
+    intc_0 // 0
+    b create_bool_merge@5
+
+
+// smart_contracts.token.token.Token.bootstrap[routing]() -> void:
+bootstrap:
+    // smart_contracts/token/token.py:76
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/token/token.py:77
+    // assert self.asset.value == 0, err.ALREADY_INITIALIZED
+    intc_0 // 0
+    bytec_1 // "asset"
+    app_global_get_ex
+    assert // check self.asset exists
+    !
+    assert // already initialized
+    // smart_contracts/token/token.py:78
+    // me = Global.current_application_address
+    global CurrentApplicationAddress
+    // smart_contracts/token/token.py:79
+    // name = self.token_name.value
+    intc_0 // 0
+    bytec 5 // "name"
+    app_global_get_ex
+    assert // check self.token_name exists
+    // smart_contracts/token/token.py:80
+    // unit = self.token_symbol.value
+    intc_0 // 0
+    bytec 6 // "symbol"
+    app_global_get_ex
+    swap
+    dup
+    uncover 2
+    assert // check self.token_symbol exists
+    // smart_contracts/token/token.py:81-85
+    // created = itxn.AssetConfig(
+    //     total=MAX_SUPPLY, decimals=self.token_decimals.value, default_frozen=True,
+    //     unit_name=unit if unit.length <= 8 else unit[0:8], asset_name=name if name.length <= 32 else name[0:32],
+    //     url=b"", manager=me, reserve=me, freeze=me, clawback=me, fee=0,
+    // ).submit().created_asset
+    itxn_begin
+    // smart_contracts/token/token.py:82
+    // total=MAX_SUPPLY, decimals=self.token_decimals.value, default_frozen=True,
+    intc_0 // 0
+    bytec 10 // "decimals"
+    app_global_get_ex
+    swap
+    cover 4
+    assert // check self.token_decimals exists
+    // smart_contracts/token/token.py:83
+    // unit_name=unit if unit.length <= 8 else unit[0:8], asset_name=name if name.length <= 32 else name[0:32],
+    len
+    dup
+    intc_3 // 8
+    <=
+    bz bootstrap_ternary_false@3
+    pop
+
+bootstrap_ternary_merge@4:
+    // smart_contracts/token/token.py:83
+    // unit_name=unit if unit.length <= 8 else unit[0:8], asset_name=name if name.length <= 32 else name[0:32],
+    dig 1
+    len
+    dup
+    intc_2 // 32
+    <=
+    bz bootstrap_ternary_false@6
+    pop
+    swap
+
+bootstrap_ternary_merge@7:
+    uncover 3
+    dup
+    itxn_field ConfigAssetClawback
+    dup
+    itxn_field ConfigAssetFreeze
+    dup
+    itxn_field ConfigAssetReserve
+    itxn_field ConfigAssetManager
+    // smart_contracts/token/token.py:84
+    // url=b"", manager=me, reserve=me, freeze=me, clawback=me, fee=0,
+    pushbytes 0x
+    itxn_field ConfigAssetURL
+    itxn_field ConfigAssetName
+    itxn_field ConfigAssetUnitName
+    // smart_contracts/token/token.py:82
+    // total=MAX_SUPPLY, decimals=self.token_decimals.value, default_frozen=True,
+    intc_1 // 1
+    itxn_field ConfigAssetDefaultFrozen
+    itxn_field ConfigAssetDecimals
+    intc 4 // 18446744073709551615
+    itxn_field ConfigAssetTotal
+    // smart_contracts/token/token.py:81
+    // created = itxn.AssetConfig(
+    pushint 3 // acfg
+    itxn_field TypeEnum
+    // smart_contracts/token/token.py:84
+    // url=b"", manager=me, reserve=me, freeze=me, clawback=me, fee=0,
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/token/token.py:81-85
+    // created = itxn.AssetConfig(
+    //     total=MAX_SUPPLY, decimals=self.token_decimals.value, default_frozen=True,
+    //     unit_name=unit if unit.length <= 8 else unit[0:8], asset_name=name if name.length <= 32 else name[0:32],
+    //     url=b"", manager=me, reserve=me, freeze=me, clawback=me, fee=0,
+    // ).submit().created_asset
+    itxn_submit
+    itxn CreatedAssetID
+    // smart_contracts/token/token.py:86
+    // self.asset.value = created.id
+    bytec_1 // "asset"
+    dig 1
+    app_global_put
+    // smart_contracts/token/token.py:87
+    // arc4.abi_call(ICompliance.bind_token, arc4.UInt64(Global.current_application_id.id), app_id=self.compliance_app.value, fee=0)
+    itxn_begin
+    global CurrentApplicationID
+    itob
+    intc_0 // 0
+    bytec_2 // "compliance"
+    app_global_get_ex
+    assert // check self.compliance_app exists
+    dup
+    itxn_field ApplicationID
+    bytec 23 // method "bind_token(uint64)void"
+    itxn_field ApplicationArgs
+    swap
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/token/token.py:88
+    // arc4.emit("ComplianceAdded(uint64)", arc4.UInt64(self.compliance_app.value))
+    itob
+    bytec 24 // method "ComplianceAdded(uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/token/token.py:73
+    // @arc4.abimethod
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+bootstrap_ternary_false@6:
+    // smart_contracts/token/token.py:83
+    // unit_name=unit if unit.length <= 8 else unit[0:8], asset_name=name if name.length <= 32 else name[0:32],
+    intc_0 // 0
+    dig 1
+    >=
+    intc_0 // 0
+    dig 2
+    uncover 2
+    select
+    intc_2 // 32
+    dig 2
+    >=
+    intc_2 // 32
+    uncover 3
+    uncover 2
+    select
+    uncover 3
+    cover 2
+    substring3
+    b bootstrap_ternary_merge@7
+
+bootstrap_ternary_false@3:
+    // smart_contracts/token/token.py:83
+    // unit_name=unit if unit.length <= 8 else unit[0:8], asset_name=name if name.length <= 32 else name[0:32],
+    intc_0 // 0
+    dig 1
+    >=
+    intc_0 // 0
+    dig 2
+    uncover 2
+    select
+    intc_3 // 8
+    dig 2
+    >=
+    intc_3 // 8
+    uncover 3
+    uncover 2
+    select
+    substring3
+    b bootstrap_ternary_merge@4
+
+
+// smart_contracts.token.token.Token.name[routing]() -> void:
+name:
+    // smart_contracts/token/token.py:227
+    // return arc4.String(String.from_bytes(self.token_name.value))
+    intc_0 // 0
+    bytec 5 // "name"
+    app_global_get_ex
+    assert // check self.token_name exists
+    dup
+    len
+    itob
+    extract 6 2
+    swap
+    concat
+    // smart_contracts/token/token.py:225
+    // @arc4.abimethod(readonly=True)
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.symbol[routing]() -> void:
+symbol:
+    // smart_contracts/token/token.py:231
+    // return arc4.String(String.from_bytes(self.token_symbol.value))
+    intc_0 // 0
+    bytec 6 // "symbol"
+    app_global_get_ex
+    assert // check self.token_symbol exists
+    dup
+    len
+    itob
+    extract 6 2
+    swap
+    concat
+    // smart_contracts/token/token.py:229
+    // @arc4.abimethod(readonly=True)
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.decimals[routing]() -> void:
+decimals:
+    // smart_contracts/token/token.py:235
+    // return self.token_decimals.value
+    intc_0 // 0
+    bytec 10 // "decimals"
+    app_global_get_ex
+    assert // check self.token_decimals exists
+    // smart_contracts/token/token.py:233
+    // @arc4.abimethod(readonly=True)
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.total_supply[routing]() -> void:
+total_supply:
+    // smart_contracts/token/token.py:237
+    // @arc4.abimethod(readonly=True)
+    callsub smart_contracts.token.token.Token.total_supply
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.balance_of[routing]() -> void:
+balance_of:
+    // smart_contracts/token/token.py:243
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/token/token.py:245
+    // return self._balance(account.native)
+    callsub _balance
+    // smart_contracts/token/token.py:243
+    // @arc4.abimethod(readonly=True)
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.allowance[routing]() -> void:
+allowance:
+    // smart_contracts/token/token.py:247
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/token/token.py:249
+    // return self._allowance(owner.native, spender.native)
+    callsub _allowance
+    // smart_contracts/token/token.py:247
+    // @arc4.abimethod(readonly=True)
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.transfer[routing]() -> void:
+transfer:
+    // smart_contracts/token/token.py:251
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/token/token.py:253
+    // self._transfer_checked(Txn.sender, to.native, amount)
+    txn Sender
+    cover 2
+    callsub _transfer_checked
+    // smart_contracts/token/token.py:251
+    // @arc4.abimethod
+    bytec 7 // 0x151f7c7580
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.approve[routing]() -> void:
+approve:
+    // smart_contracts/token/token.py:256
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/token/token.py:258
+    // self._approve(Txn.sender, spender.native, amount)
+    txn Sender
+    cover 2
+    callsub _approve
+    // smart_contracts/token/token.py:256
+    // @arc4.abimethod
+    bytec 7 // 0x151f7c7580
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.increase_allowance[routing]() -> void:
+increase_allowance:
+    // smart_contracts/token/token.py:261
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/token/token.py:263
+    // self._approve(Txn.sender, spender.native, self._allowance(Txn.sender, spender.native) + added_value)
+    txn Sender
+    dup
+    dig 3
+    callsub _allowance
+    uncover 2
+    +
+    swap
+    cover 2
+    callsub _approve
+    // smart_contracts/token/token.py:261
+    // @arc4.abimethod
+    bytec 7 // 0x151f7c7580
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.decrease_allowance[routing]() -> void:
+decrease_allowance:
+    // smart_contracts/token/token.py:266
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/token/token.py:268
+    // current = self._allowance(Txn.sender, spender.native)
+    txn Sender
+    dig 2
+    callsub _allowance
+    // smart_contracts/token/token.py:269
+    // assert current >= subtracted_value, err.ALLOWANCE_BELOW_ZERO
+    dup
+    dig 2
+    >=
+    assert // ERC20: decreased allowance below zero
+    // smart_contracts/token/token.py:270
+    // self._approve(Txn.sender, spender.native, current - subtracted_value)
+    txn Sender
+    swap
+    uncover 2
+    -
+    swap
+    cover 2
+    callsub _approve
+    // smart_contracts/token/token.py:266
+    // @arc4.abimethod
+    bytec 7 // 0x151f7c7580
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.transfer_from[routing]() -> void:
+transfer_from:
+    // smart_contracts/token/token.py:273
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    cover 2
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 3
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    cover 2
+    // smart_contracts/token/token.py:275
+    // self._assert_not_paused()
+    callsub _assert_not_paused
+    // smart_contracts/token/token.py:276
+    // assert not self._is_frozen(to.native) and not self._is_frozen(from_.native), err.WALLET_FROZEN
+    callsub _is_frozen
+    bnz transfer_from_bool_false@4
+    dup
+    callsub _is_frozen
+    bnz transfer_from_bool_false@4
+    intc_1 // 1
+
+transfer_from_bool_merge@5:
+    // smart_contracts/token/token.py:276
+    // assert not self._is_frozen(to.native) and not self._is_frozen(from_.native), err.WALLET_FROZEN
+    assert // wallet is frozen
+    // smart_contracts/token/token.py:277
+    // assert amount <= self._balance(from_.native) - self._frozen_of(from_.native), err.INSUFFICIENT_BALANCE
+    dupn 2
+    callsub _balance
+    swap
+    callsub _frozen_of
+    -
+    dig 2
+    >=
+    assert // Insufficient Balance
+    // smart_contracts/token/token.py:278
+    // assert self._is_verified(to.native) and self._can_transfer(from_.native, to.native, amount), err.TRANSFER_NOT_POSSIBLE
+    dig 2
+    callsub _is_verified
+    bz transfer_from_bool_false@8
+    dup
+    dig 3
+    dig 3
+    callsub _can_transfer
+    bz transfer_from_bool_false@8
+    intc_1 // 1
+
+transfer_from_bool_merge@9:
+    // smart_contracts/token/token.py:278
+    // assert self._is_verified(to.native) and self._can_transfer(from_.native, to.native, amount), err.TRANSFER_NOT_POSSIBLE
+    assert // Transfer not possible
+    // smart_contracts/token/token.py:279
+    // current = self._allowance(from_.native, Txn.sender)
+    dup
+    txn Sender
+    callsub _allowance
+    // smart_contracts/token/token.py:280
+    // assert current >= amount, err.INSUFFICIENT_ALLOWANCE
+    dup
+    uncover 3
+    dup
+    cover 3
+    >=
+    assert // ERC20: insufficient allowance
+    // smart_contracts/token/token.py:281
+    // self._approve(from_.native, Txn.sender, current - amount)
+    txn Sender
+    swap
+    dig 2
+    -
+    dig 3
+    cover 2
+    callsub _approve
+    // smart_contracts/token/token.py:282
+    // self._move(from_.native, to.native, amount)
+    dig 1
+    uncover 3
+    dup
+    cover 3
+    dig 2
+    callsub _move
+    // smart_contracts/token/token.py:283
+    // self._transferred(from_.native, to.native, amount)
+    callsub _transferred
+    // smart_contracts/token/token.py:273
+    // @arc4.abimethod
+    bytec 7 // 0x151f7c7580
+    log
+    intc_1 // 1
+    return
+
+transfer_from_bool_false@8:
+    intc_0 // 0
+    b transfer_from_bool_merge@9
+
+transfer_from_bool_false@4:
+    intc_0 // 0
+    b transfer_from_bool_merge@5
+
+
+// smart_contracts.token.token.Token.set_name[routing]() -> void:
+set_name:
+    // smart_contracts/token/token.py:288
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    // smart_contracts/token/token.py:291
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/token/token.py:292
+    // assert name.native.bytes.length != 0, err.EMPTY_STRING
+    extract 2 0
+    dup
+    len
+    assert // invalid argument - empty string
+    // smart_contracts/token/token.py:293
+    // self.token_name.value = name.native.bytes
+    bytec 5 // "name"
+    swap
+    app_global_put
+    // smart_contracts/token/token.py:294
+    // self._emit_information()
+    callsub _emit_information
+    // smart_contracts/token/token.py:288
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.set_symbol[routing]() -> void:
+set_symbol:
+    // smart_contracts/token/token.py:296
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    // smart_contracts/token/token.py:298
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/token/token.py:299
+    // assert symbol.native.bytes.length != 0, err.EMPTY_STRING
+    extract 2 0
+    dup
+    len
+    assert // invalid argument - empty string
+    // smart_contracts/token/token.py:300
+    // self.token_symbol.value = symbol.native.bytes
+    bytec 6 // "symbol"
+    swap
+    app_global_put
+    // smart_contracts/token/token.py:301
+    // self._emit_information()
+    callsub _emit_information
+    // smart_contracts/token/token.py:296
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.set_onchain_id[routing]() -> void:
+set_onchain_id:
+    // smart_contracts/token/token.py:303
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/token/token.py:305
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/token/token.py:306
+    // self.token_onchain_id.value = onchain_id
+    bytec 12 // "onchain_id"
+    swap
+    app_global_put
+    // smart_contracts/token/token.py:307
+    // self._emit_information()
+    callsub _emit_information
+    // smart_contracts/token/token.py:303
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.set_identity_registry[routing]() -> void:
+set_identity_registry:
+    // smart_contracts/token/token.py:315
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    dup
+    btoi
+    // smart_contracts/token/token.py:317
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/token/token.py:318
+    // self.identity_registry_app.value = identity_registry
+    bytec 11 // "ir"
+    swap
+    app_global_put
+    // smart_contracts/token/token.py:319
+    // arc4.emit("IdentityRegistryAdded(uint64)", arc4.UInt64(identity_registry))
+    bytec 19 // method "IdentityRegistryAdded(uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/token/token.py:315
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.set_compliance[routing]() -> void:
+set_compliance:
+    // smart_contracts/token/token.py:321
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    swap
+    // smart_contracts/token/token.py:323
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/token/token.py:215
+    // me = arc4.UInt64(Global.current_application_id.id)
+    global CurrentApplicationID
+    itob
+    swap
+    // smart_contracts/token/token.py:216
+    // if self.compliance_app.value != 0 and self.asset.value != 0:
+    intc_0 // 0
+    bytec_2 // "compliance"
+    app_global_get_ex
+    assert // check self.compliance_app exists
+    bz set_compliance_after_if_else@4
+    intc_0 // 0
+    bytec_1 // "asset"
+    app_global_get_ex
+    assert // check self.asset exists
+    bz set_compliance_after_if_else@4
+    // smart_contracts/token/token.py:217
+    // arc4.abi_call(ICompliance.unbind_token, me, app_id=self.compliance_app.value, fee=0)
+    itxn_begin
+    intc_0 // 0
+    bytec_2 // "compliance"
+    app_global_get_ex
+    assert // check self.compliance_app exists
+    itxn_field ApplicationID
+    pushbytes 0x40e236c7 // method "unbind_token(uint64)void"
+    itxn_field ApplicationArgs
+    dig 1
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+
+set_compliance_after_if_else@4:
+    // smart_contracts/token/token.py:218
+    // self.compliance_app.value = compliance
+    bytec_2 // "compliance"
+    dig 3
+    app_global_put
+    // smart_contracts/token/token.py:219
+    // if self.asset.value != 0:
+    intc_0 // 0
+    bytec_1 // "asset"
+    app_global_get_ex
+    assert // check self.asset exists
+    bz set_compliance_after_if_else@6
+    // smart_contracts/token/token.py:220
+    // arc4.abi_call(ICompliance.bind_token, me, app_id=compliance, fee=0)
+    itxn_begin
+    dig 2
+    itxn_field ApplicationID
+    bytec 23 // method "bind_token(uint64)void"
+    itxn_field ApplicationArgs
+    dig 1
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+
+set_compliance_after_if_else@6:
+    // smart_contracts/token/token.py:221
+    // arc4.emit("ComplianceAdded(uint64)", arc4.UInt64(compliance))
+    bytec 24 // method "ComplianceAdded(uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/token/token.py:321
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.onchain_id[routing]() -> void:
+onchain_id:
+    // smart_contracts/token/token.py:328
+    // return self.token_onchain_id.value
+    intc_0 // 0
+    bytec 12 // "onchain_id"
+    app_global_get_ex
+    assert // check self.token_onchain_id exists
+    // smart_contracts/token/token.py:326
+    // @arc4.abimethod(readonly=True)
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.identity_registry[routing]() -> void:
+identity_registry:
+    // smart_contracts/token/token.py:336
+    // return self.identity_registry_app.value
+    intc_0 // 0
+    bytec 11 // "ir"
+    app_global_get_ex
+    assert // check self.identity_registry_app exists
+    // smart_contracts/token/token.py:334
+    // @arc4.abimethod(readonly=True)
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.compliance[routing]() -> void:
+compliance:
+    // smart_contracts/token/token.py:340
+    // return self.compliance_app.value
+    intc_0 // 0
+    bytec_2 // "compliance"
+    app_global_get_ex
+    assert // check self.compliance_app exists
+    // smart_contracts/token/token.py:338
+    // @arc4.abimethod(readonly=True)
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.paused[routing]() -> void:
+paused:
+    // smart_contracts/token/token.py:344
+    // return self.token_paused.value == 1
+    intc_0 // 0
+    bytec_3 // "paused"
+    app_global_get_ex
+    assert // check self.token_paused exists
+    intc_1 // 1
+    ==
+    // smart_contracts/token/token.py:342
+    // @arc4.abimethod(readonly=True)
+    bytec 8 // 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.is_frozen[routing]() -> void:
+is_frozen:
+    // smart_contracts/token/token.py:346
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/token/token.py:348
+    // return self._is_frozen(user_address.native)
+    callsub _is_frozen
+    // smart_contracts/token/token.py:346
+    // @arc4.abimethod(readonly=True)
+    bytec 8 // 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.get_frozen_tokens[routing]() -> void:
+get_frozen_tokens:
+    // smart_contracts/token/token.py:350
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/token/token.py:352
+    // return self._frozen_of(user_address.native)
+    callsub _frozen_of
+    // smart_contracts/token/token.py:350
+    // @arc4.abimethod(readonly=True)
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.asset_id[routing]() -> void:
+asset_id:
+    // smart_contracts/token/token.py:356
+    // return self.asset.value
+    intc_0 // 0
+    bytec_1 // "asset"
+    app_global_get_ex
+    assert // check self.asset exists
+    // smart_contracts/token/token.py:354
+    // @arc4.abimethod(readonly=True)
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.pause[routing]() -> void:
+pause:
+    // smart_contracts/token/token.py:362
+    // self.only_agent()
+    callsub only_agent
+    // smart_contracts/token/token.py:363
+    // self._assert_not_paused()
+    callsub _assert_not_paused
+    // smart_contracts/token/token.py:364
+    // self.token_paused.value = UInt64(1)
+    bytec_3 // "paused"
+    intc_1 // 1
+    app_global_put
+    // smart_contracts/token/token.py:365
+    // arc4.emit("Paused(address)", arc4.Address(Txn.sender))
+    bytec 25 // method "Paused(address)"
+    txn Sender
+    concat
+    log
+    // smart_contracts/token/token.py:360
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.unpause[routing]() -> void:
+unpause:
+    // smart_contracts/token/token.py:369
+    // self.only_agent()
+    callsub only_agent
+    // smart_contracts/token/token.py:370
+    // assert self.token_paused.value == 1, err.NOT_PAUSED
+    intc_0 // 0
+    bytec_3 // "paused"
+    app_global_get_ex
+    assert // check self.token_paused exists
+    intc_1 // 1
+    ==
+    assert // Pausable: not paused
+    // smart_contracts/token/token.py:371
+    // self.token_paused.value = UInt64(0)
+    bytec_3 // "paused"
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/token/token.py:372
+    // arc4.emit("Unpaused(address)", arc4.Address(Txn.sender))
+    bytec 26 // method "Unpaused(address)"
+    txn Sender
+    concat
+    log
+    // smart_contracts/token/token.py:367
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.mint[routing]() -> void:
+mint:
+    // smart_contracts/token/token.py:374
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/token/token.py:376
+    // self.only_agent()
+    callsub only_agent
+    // smart_contracts/token/token.py:377
+    // self._mint(to.native, amount)
+    callsub _mint
+    // smart_contracts/token/token.py:374
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.burn[routing]() -> void:
+burn:
+    // smart_contracts/token/token.py:379
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/token/token.py:381
+    // self.only_agent()
+    callsub only_agent
+    // smart_contracts/token/token.py:382
+    // self._burn(user_address.native, amount)
+    callsub _burn
+    // smart_contracts/token/token.py:379
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.forced_transfer[routing]() -> void:
+forced_transfer:
+    // smart_contracts/token/token.py:384
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 3
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/token/token.py:386
+    // self.only_agent()
+    callsub only_agent
+    // smart_contracts/token/token.py:387
+    // self._forced_transfer(from_.native, to.native, amount)
+    callsub _forced_transfer
+    // smart_contracts/token/token.py:384
+    // @arc4.abimethod
+    bytec 7 // 0x151f7c7580
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.set_address_frozen[routing]() -> void:
+set_address_frozen:
+    // smart_contracts/token/token.py:390
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    intc_0 // 0
+    getbit
+    // smart_contracts/token/token.py:392
+    // self.only_agent()
+    callsub only_agent
+    // smart_contracts/token/token.py:393
+    // self._set_frozen(user_address.native, freeze)
+    callsub _set_frozen
+    // smart_contracts/token/token.py:390
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.freeze_partial_tokens[routing]() -> void:
+freeze_partial_tokens:
+    // smart_contracts/token/token.py:395
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/token/token.py:397
+    // self.only_agent()
+    callsub only_agent
+    // smart_contracts/token/token.py:398
+    // self._freeze_partial(user_address.native, amount)
+    callsub _freeze_partial
+    // smart_contracts/token/token.py:395
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.unfreeze_partial_tokens[routing]() -> void:
+unfreeze_partial_tokens:
+    // smart_contracts/token/token.py:400
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/token/token.py:402
+    // self.only_agent()
+    callsub only_agent
+    // smart_contracts/token/token.py:403
+    // self._unfreeze_partial(user_address.native, amount)
+    callsub _unfreeze_partial
+    // smart_contracts/token/token.py:400
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.recovery_address[routing]() -> void:
+recovery_address:
+    // smart_contracts/token/token.py:405
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    cover 2
+    dup
+    len
+    dup
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 3
+    dup
+    cover 6
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    dup
+    btoi
+    // smart_contracts/token/token.py:407
+    // self.only_agent()
+    callsub only_agent
+    // smart_contracts/token/token.py:410
+    // amount = self._balance(lost)
+    dig 4
+    callsub _balance
+    // smart_contracts/token/token.py:411
+    // assert amount != 0, err.NO_TOKENS_TO_RECOVER
+    dup
+    assert // no tokens to recover
+    // smart_contracts/token/token.py:412-413
+    // has_key, _t = arc4.abi_call(IIdentity.key_has_purpose, Bytes32.from_bytes(address_key(new.bytes)), arc4.UInt64(1),
+    //                             app_id=investor_onchain_id, fee=0)
+    itxn_begin
+    // smart_contracts/common/crypto.py:11
+    // return op.bzero(32 - v.length) + v
+    intc_2 // 32
+    uncover 4
+    -
+    bzero
+    dig 4
+    concat
+    // smart_contracts/common/crypto.py:24
+    // return op.keccak256(word(account32))
+    keccak256
+    // smart_contracts/token/token.py:412
+    // has_key, _t = arc4.abi_call(IIdentity.key_has_purpose, Bytes32.from_bytes(address_key(new.bytes)), arc4.UInt64(1),
+    intc_1 // 1
+    itob
+    uncover 3
+    itxn_field ApplicationID
+    pushbytes 0x8db528f1 // method "key_has_purpose(byte[32],uint64)bool"
+    itxn_field ApplicationArgs
+    swap
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    // smart_contracts/token/token.py:412-413
+    // has_key, _t = arc4.abi_call(IIdentity.key_has_purpose, Bytes32.from_bytes(address_key(new.bytes)), arc4.UInt64(1),
+    //                             app_id=investor_onchain_id, fee=0)
+    pushint 6 // appl
+    itxn_field TypeEnum
+    // smart_contracts/token/token.py:413
+    // app_id=investor_onchain_id, fee=0)
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/token/token.py:412-413
+    // has_key, _t = arc4.abi_call(IIdentity.key_has_purpose, Bytes32.from_bytes(address_key(new.bytes)), arc4.UInt64(1),
+    //                             app_id=investor_onchain_id, fee=0)
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    extract 4 0
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    // smart_contracts/token/token.py:414
+    // assert has_key.native, err.RECOVERY_NOT_POSSIBLE
+    intc_0 // 0
+    getbit
+    assert // Recovery not possible
+    // smart_contracts/token/token.py:415
+    // frozen_tokens = self._frozen_of(lost)
+    dig 3
+    callsub _frozen_of
+    dup
+    cover 2
+    cover 8
+    // smart_contracts/token/token.py:416
+    // ir = self.identity_registry_app.value
+    intc_0 // 0
+    bytec 11 // "ir"
+    app_global_get_ex
+    swap
+    dup
+    cover 2
+    cover 7
+    assert // check self.identity_registry_app exists
+    // smart_contracts/token/token.py:417
+    // country, _t2 = arc4.abi_call(IIdentityRegistry.investor_country, lost_wallet, app_id=ir, fee=0)
+    itxn_begin
+    dup
+    itxn_field ApplicationID
+    pushbytes 0x9c6795c7 // method "investor_country(address)uint16"
+    itxn_field ApplicationArgs
+    dig 5
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    extract 4 0
+    dup
+    len
+    pushint 2
+    ==
+    assert // invalid number of bytes for arc4.uint16
+    // smart_contracts/token/token.py:418
+    // arc4.abi_call(IIdentityRegistry.register_identity, new_wallet, arc4.UInt64(investor_onchain_id), country, app_id=ir, fee=0)
+    itxn_begin
+    swap
+    itxn_field ApplicationID
+    pushbytes 0x61e5c508 // method "register_identity(address,uint64,uint16)void"
+    itxn_field ApplicationArgs
+    dig 4
+    itxn_field ApplicationArgs
+    uncover 3
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/token/token.py:419
+    // self._forced_transfer(lost, new, amount)
+    uncover 3
+    uncover 3
+    uncover 2
+    callsub _forced_transfer
+    // smart_contracts/token/token.py:420
+    // if frozen_tokens > 0:
+    bz recovery_address_after_if_else@6
+    // smart_contracts/token/token.py:421
+    // self._freeze_partial(new, frozen_tokens)
+    dig 1
+    dig 5
+    callsub _freeze_partial
+
+recovery_address_after_if_else@6:
+    // smart_contracts/token/token.py:422
+    // if self._is_frozen(lost):
+    dig 2
+    callsub _is_frozen
+    bz recovery_address_after_if_else@8
+    // smart_contracts/token/token.py:423
+    // self._set_frozen(new, True)
+    dig 1
+    intc_1 // 1
+    callsub _set_frozen
+
+recovery_address_after_if_else@8:
+    // smart_contracts/token/token.py:424
+    // arc4.abi_call(IIdentityRegistry.delete_identity, lost_wallet, app_id=ir, fee=0)
+    itxn_begin
+    itxn_field ApplicationID
+    pushbytes 0x49ccab00 // method "delete_identity(address)void"
+    itxn_field ApplicationArgs
+    swap
+    dup
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/token/token.py:425
+    // arc4.emit("RecoverySuccess(address,address,uint64)", lost_wallet, new_wallet, arc4.UInt64(investor_onchain_id))
+    swap
+    concat
+    swap
+    concat
+    pushbytes 0xccd48757 // method "RecoverySuccess(address,address,uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/token/token.py:405
+    // @arc4.abimethod
+    bytec 7 // 0x151f7c7580
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.batch_transfer[routing]() -> void:
+batch_transfer:
+    // smart_contracts/token/token.py:430
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 2
+    dup
+    intc_2 // 32
+    *
+    pushint 2
+    +
+    uncover 2
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.static_array<arc4.uint8, 32>>
+    txna ApplicationArgs 2
+    dup
+    cover 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    intc_3 // 8
+    *
+    pushint 2
+    +
+    uncover 2
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint64>
+    // smart_contracts/token/token.py:432
+    // assert to_list.length == amounts.length, err.LENGTH_MISMATCH
+    ==
+    assert // array lengths differ
+    // smart_contracts/token/token.py:433
+    // for i in urange(to_list.length):
+    intc_0 // 0
+
+batch_transfer_for_header@2:
+    // smart_contracts/token/token.py:433
+    // for i in urange(to_list.length):
+    dup
+    dig 3
+    <
+    bz batch_transfer_after_for@5
+    // smart_contracts/token/token.py:434
+    // self._transfer_checked(Txn.sender, to_list[i].native, amounts[i].native)
+    txn Sender
+    dig 4
+    extract 2 0
+    uncover 2
+    dup
+    cover 2
+    intc_2 // 32
+    *
+    intc_2 // 32
+    extract3 // on error: index access is out of bounds
+    dig 3
+    extract 2 0
+    dig 2
+    intc_3 // 8
+    *
+    extract_uint64
+    uncover 3
+    cover 2
+    callsub _transfer_checked
+    // smart_contracts/token/token.py:433
+    // for i in urange(to_list.length):
+    intc_1 // 1
+    +
+    b batch_transfer_for_header@2
+
+batch_transfer_after_for@5:
+    // smart_contracts/token/token.py:430
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.batch_forced_transfer[routing]() -> void:
+batch_forced_transfer:
+    // smart_contracts/token/token.py:436
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 2
+    dup
+    intc_2 // 32
+    *
+    pushint 2
+    +
+    uncover 2
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.static_array<arc4.uint8, 32>>
+    txna ApplicationArgs 2
+    dup
+    cover 3
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    intc_2 // 32
+    *
+    pushint 2
+    +
+    uncover 2
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.static_array<arc4.uint8, 32>>
+    txna ApplicationArgs 3
+    dup
+    cover 4
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 8
+    intc_3 // 8
+    *
+    pushint 2
+    +
+    swap
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint64>
+    // smart_contracts/token/token.py:438
+    // self.only_agent()
+    callsub only_agent
+    // smart_contracts/token/token.py:439
+    // assert to_list.length == from_list.length and amounts.length == from_list.length, err.LENGTH_MISMATCH
+    ==
+    bz batch_forced_transfer_bool_false@4
+    dig 4
+    dig 1
+    ==
+    bz batch_forced_transfer_bool_false@4
+    intc_1 // 1
+
+batch_forced_transfer_bool_merge@5:
+    // smart_contracts/token/token.py:439
+    // assert to_list.length == from_list.length and amounts.length == from_list.length, err.LENGTH_MISMATCH
+    assert // array lengths differ
+    // smart_contracts/token/token.py:440
+    // for i in urange(from_list.length):
+    intc_0 // 0
+
+batch_forced_transfer_for_header@6:
+    // smart_contracts/token/token.py:440
+    // for i in urange(from_list.length):
+    dup
+    dig 2
+    <
+    bz batch_forced_transfer_after_for@9
+    // smart_contracts/token/token.py:441
+    // self._forced_transfer(from_list[i].native, to_list[i].native, amounts[i].native)
+    dig 4
+    extract 2 0
+    dig 1
+    intc_2 // 32
+    *
+    swap
+    dig 1
+    intc_2 // 32
+    extract3 // on error: index access is out of bounds
+    dig 5
+    extract 2 0
+    uncover 2
+    intc_2 // 32
+    extract3 // on error: index access is out of bounds
+    dig 4
+    extract 2 0
+    dig 3
+    intc_3 // 8
+    *
+    extract_uint64
+    callsub _forced_transfer
+    // smart_contracts/token/token.py:440
+    // for i in urange(from_list.length):
+    intc_1 // 1
+    +
+    b batch_forced_transfer_for_header@6
+
+batch_forced_transfer_after_for@9:
+    // smart_contracts/token/token.py:436
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+batch_forced_transfer_bool_false@4:
+    intc_0 // 0
+    b batch_forced_transfer_bool_merge@5
+
+
+// smart_contracts.token.token.Token.batch_mint[routing]() -> void:
+batch_mint:
+    // smart_contracts/token/token.py:443
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 2
+    dup
+    intc_2 // 32
+    *
+    pushint 2
+    +
+    uncover 2
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.static_array<arc4.uint8, 32>>
+    txna ApplicationArgs 2
+    dup
+    cover 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    intc_3 // 8
+    *
+    pushint 2
+    +
+    uncover 2
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint64>
+    // smart_contracts/token/token.py:445
+    // self.only_agent()
+    callsub only_agent
+    // smart_contracts/token/token.py:446
+    // assert to_list.length == amounts.length, err.LENGTH_MISMATCH
+    ==
+    assert // array lengths differ
+    // smart_contracts/token/token.py:447
+    // for i in urange(to_list.length):
+    intc_0 // 0
+
+batch_mint_for_header@2:
+    // smart_contracts/token/token.py:447
+    // for i in urange(to_list.length):
+    dup
+    dig 3
+    <
+    bz batch_mint_after_for@5
+    // smart_contracts/token/token.py:448
+    // self._mint(to_list[i].native, amounts[i].native)
+    dig 3
+    extract 2 0
+    dig 1
+    intc_2 // 32
+    *
+    intc_2 // 32
+    extract3 // on error: index access is out of bounds
+    dig 2
+    extract 2 0
+    dig 2
+    intc_3 // 8
+    *
+    extract_uint64
+    callsub _mint
+    // smart_contracts/token/token.py:447
+    // for i in urange(to_list.length):
+    intc_1 // 1
+    +
+    b batch_mint_for_header@2
+
+batch_mint_after_for@5:
+    // smart_contracts/token/token.py:443
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.batch_burn[routing]() -> void:
+batch_burn:
+    // smart_contracts/token/token.py:450
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 2
+    dup
+    intc_2 // 32
+    *
+    pushint 2
+    +
+    uncover 2
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.static_array<arc4.uint8, 32>>
+    txna ApplicationArgs 2
+    dup
+    cover 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    intc_3 // 8
+    *
+    pushint 2
+    +
+    uncover 2
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint64>
+    // smart_contracts/token/token.py:452
+    // self.only_agent()
+    callsub only_agent
+    // smart_contracts/token/token.py:453
+    // assert user_addresses.length == amounts.length, err.LENGTH_MISMATCH
+    ==
+    assert // array lengths differ
+    // smart_contracts/token/token.py:454
+    // for i in urange(user_addresses.length):
+    intc_0 // 0
+
+batch_burn_for_header@2:
+    // smart_contracts/token/token.py:454
+    // for i in urange(user_addresses.length):
+    dup
+    dig 3
+    <
+    bz batch_burn_after_for@5
+    // smart_contracts/token/token.py:455
+    // self._burn(user_addresses[i].native, amounts[i].native)
+    dig 3
+    extract 2 0
+    dig 1
+    intc_2 // 32
+    *
+    intc_2 // 32
+    extract3 // on error: index access is out of bounds
+    dig 2
+    extract 2 0
+    dig 2
+    intc_3 // 8
+    *
+    extract_uint64
+    callsub _burn
+    // smart_contracts/token/token.py:454
+    // for i in urange(user_addresses.length):
+    intc_1 // 1
+    +
+    b batch_burn_for_header@2
+
+batch_burn_after_for@5:
+    // smart_contracts/token/token.py:450
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.batch_set_address_frozen[routing]() -> void:
+batch_set_address_frozen:
+    // smart_contracts/token/token.py:457
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 2
+    dup
+    intc_2 // 32
+    *
+    pushint 2
+    +
+    uncover 2
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.static_array<arc4.uint8, 32>>
+    txna ApplicationArgs 2
+    dup
+    cover 4
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 3
+    dup
+    pushint 7
+    +
+    intc_3 // 8
+    /
+    pushint 2
+    +
+    uncover 2
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.bool>
+    // smart_contracts/token/token.py:459
+    // self.only_agent()
+    callsub only_agent
+    // smart_contracts/token/token.py:460
+    // assert user_addresses.length == freeze.length, err.LENGTH_MISMATCH
+    ==
+    assert // array lengths differ
+    // smart_contracts/token/token.py:461
+    // for i in urange(user_addresses.length):
+    intc_0 // 0
+
+batch_set_address_frozen_for_header@2:
+    // smart_contracts/token/token.py:461
+    // for i in urange(user_addresses.length):
+    dup
+    dig 3
+    <
+    bz batch_set_address_frozen_after_for@5
+    // smart_contracts/token/token.py:462
+    // self._set_frozen(user_addresses[i].native, freeze[i].native)
+    dig 3
+    extract 2 0
+    dig 1
+    intc_2 // 32
+    *
+    intc_2 // 32
+    extract3 // on error: index access is out of bounds
+    dig 1
+    dig 3
+    <
+    assert // index out of bounds
+    // smart_contracts/token/token.py:462
+    // self._set_frozen(user_addresses[i].native, freeze[i].native)
+    dig 1
+    pushint 16
+    +
+    dig 6
+    swap
+    getbit
+    bytec 8 // 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    intc_0 // 0
+    getbit
+    callsub _set_frozen
+    // smart_contracts/token/token.py:461
+    // for i in urange(user_addresses.length):
+    intc_1 // 1
+    +
+    b batch_set_address_frozen_for_header@2
+
+batch_set_address_frozen_after_for@5:
+    // smart_contracts/token/token.py:457
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.batch_freeze_partial_tokens[routing]() -> void:
+batch_freeze_partial_tokens:
+    // smart_contracts/token/token.py:464
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 2
+    dup
+    intc_2 // 32
+    *
+    pushint 2
+    +
+    uncover 2
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.static_array<arc4.uint8, 32>>
+    txna ApplicationArgs 2
+    dup
+    cover 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    intc_3 // 8
+    *
+    pushint 2
+    +
+    uncover 2
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint64>
+    // smart_contracts/token/token.py:466
+    // self.only_agent()
+    callsub only_agent
+    // smart_contracts/token/token.py:467
+    // assert user_addresses.length == amounts.length, err.LENGTH_MISMATCH
+    ==
+    assert // array lengths differ
+    // smart_contracts/token/token.py:468
+    // for i in urange(user_addresses.length):
+    intc_0 // 0
+
+batch_freeze_partial_tokens_for_header@2:
+    // smart_contracts/token/token.py:468
+    // for i in urange(user_addresses.length):
+    dup
+    dig 3
+    <
+    bz batch_freeze_partial_tokens_after_for@5
+    // smart_contracts/token/token.py:469
+    // self._freeze_partial(user_addresses[i].native, amounts[i].native)
+    dig 3
+    extract 2 0
+    dig 1
+    intc_2 // 32
+    *
+    intc_2 // 32
+    extract3 // on error: index access is out of bounds
+    dig 2
+    extract 2 0
+    dig 2
+    intc_3 // 8
+    *
+    extract_uint64
+    callsub _freeze_partial
+    // smart_contracts/token/token.py:468
+    // for i in urange(user_addresses.length):
+    intc_1 // 1
+    +
+    b batch_freeze_partial_tokens_for_header@2
+
+batch_freeze_partial_tokens_after_for@5:
+    // smart_contracts/token/token.py:464
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.batch_unfreeze_partial_tokens[routing]() -> void:
+batch_unfreeze_partial_tokens:
+    // smart_contracts/token/token.py:471
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 2
+    dup
+    intc_2 // 32
+    *
+    pushint 2
+    +
+    uncover 2
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.static_array<arc4.uint8, 32>>
+    txna ApplicationArgs 2
+    dup
+    cover 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    intc_3 // 8
+    *
+    pushint 2
+    +
+    uncover 2
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint64>
+    // smart_contracts/token/token.py:473
+    // self.only_agent()
+    callsub only_agent
+    // smart_contracts/token/token.py:474
+    // assert user_addresses.length == amounts.length, err.LENGTH_MISMATCH
+    ==
+    assert // array lengths differ
+    // smart_contracts/token/token.py:475
+    // for i in urange(user_addresses.length):
+    intc_0 // 0
+
+batch_unfreeze_partial_tokens_for_header@2:
+    // smart_contracts/token/token.py:475
+    // for i in urange(user_addresses.length):
+    dup
+    dig 3
+    <
+    bz batch_unfreeze_partial_tokens_after_for@5
+    // smart_contracts/token/token.py:476
+    // self._unfreeze_partial(user_addresses[i].native, amounts[i].native)
+    dig 3
+    extract 2 0
+    dig 1
+    intc_2 // 32
+    *
+    intc_2 // 32
+    extract3 // on error: index access is out of bounds
+    dig 2
+    extract 2 0
+    dig 2
+    intc_3 // 8
+    *
+    extract_uint64
+    callsub _unfreeze_partial
+    // smart_contracts/token/token.py:475
+    // for i in urange(user_addresses.length):
+    intc_1 // 1
+    +
+    b batch_unfreeze_partial_tokens_for_header@2
+
+batch_unfreeze_partial_tokens_after_for@5:
+    // smart_contracts/token/token.py:471
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.asset_transfer[routing]() -> void:
+asset_transfer:
+    // smart_contracts/token/token.py:480
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    swap
+    txna ApplicationArgs 3
+    dup
+    cover 2
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 4
+    dup
+    cover 4
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/token/token.py:483
+    // assert xfer_asset.id == self.asset.value, err.NOT_BOOTSTRAPPED
+    intc_0 // 0
+    bytec_1 // "asset"
+    app_global_get_ex
+    assert // check self.asset exists
+    uncover 2
+    ==
+    assert // token asset not created yet
+    // smart_contracts/token/token.py:484
+    // me = Global.current_application_address
+    global CurrentApplicationAddress
+    cover 3
+    // smart_contracts/token/token.py:485
+    // if asset_sender == Txn.sender:
+    txn Sender
+    ==
+    bz asset_transfer_else_body@3
+    uncover 2
+    pop
+    // smart_contracts/token/token.py:486
+    // self._transfer_checked(asset_sender, asset_receiver, asset_amount)
+    swap
+    uncover 2
+    callsub _transfer_checked
+
+asset_transfer_after_if_else@10:
+    // smart_contracts/token/token.py:480
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+asset_transfer_else_body@3:
+    // smart_contracts/token/token.py:488
+    // self.only_agent()
+    callsub only_agent
+    // smart_contracts/token/token.py:489
+    // if asset_sender == me:
+    dup
+    dig 3
+    ==
+    bz asset_transfer_else_body@5
+    pop
+    bury 1
+    // smart_contracts/token/token.py:490
+    // self._mint(asset_receiver, asset_amount)
+    swap
+    callsub _mint
+    b asset_transfer_after_if_else@10
+
+asset_transfer_else_body@5:
+    // smart_contracts/token/token.py:491
+    // elif asset_receiver == me:
+    dig 1
+    uncover 3
+    ==
+    bz asset_transfer_else_body@7
+    bury 1
+    // smart_contracts/token/token.py:492
+    // self._burn(asset_sender, asset_amount)
+    swap
+    callsub _burn
+    b asset_transfer_after_if_else@10
+
+asset_transfer_else_body@7:
+    // smart_contracts/token/token.py:494
+    // self._forced_transfer(asset_sender, asset_receiver, asset_amount)
+    swap
+    uncover 2
+    callsub _forced_transfer
+    b asset_transfer_after_if_else@10
+
+
+// smart_contracts.token.token.Token.asset_freeze[routing]() -> void:
+asset_freeze:
+    // smart_contracts/token/token.py:496
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    intc_0 // 0
+    getbit
+    // smart_contracts/token/token.py:499
+    // assert freeze_asset.id == self.asset.value, err.NOT_BOOTSTRAPPED
+    intc_0 // 0
+    bytec_1 // "asset"
+    app_global_get_ex
+    assert // check self.asset exists
+    uncover 2
+    ==
+    assert // token asset not created yet
+    // smart_contracts/token/token.py:500
+    // self.only_agent()
+    callsub only_agent
+    // smart_contracts/token/token.py:501
+    // if asset_frozen:
+    bz asset_freeze_else_body@3
+    // smart_contracts/token/token.py:502
+    // self._assert_not_paused()
+    callsub _assert_not_paused
+    // smart_contracts/token/token.py:503
+    // self.token_paused.value = UInt64(1)
+    bytec_3 // "paused"
+    intc_1 // 1
+    app_global_put
+    // smart_contracts/token/token.py:504
+    // arc4.emit("Paused(address)", arc4.Address(Txn.sender))
+    bytec 25 // method "Paused(address)"
+    txn Sender
+    concat
+    log
+
+asset_freeze_after_if_else@4:
+    // smart_contracts/token/token.py:496
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+asset_freeze_else_body@3:
+    // smart_contracts/token/token.py:506
+    // assert self.token_paused.value == 1, err.NOT_PAUSED
+    intc_0 // 0
+    bytec_3 // "paused"
+    app_global_get_ex
+    assert // check self.token_paused exists
+    intc_1 // 1
+    ==
+    assert // Pausable: not paused
+    // smart_contracts/token/token.py:507
+    // self.token_paused.value = UInt64(0)
+    bytec_3 // "paused"
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/token/token.py:508
+    // arc4.emit("Unpaused(address)", arc4.Address(Txn.sender))
+    bytec 26 // method "Unpaused(address)"
+    txn Sender
+    concat
+    log
+    b asset_freeze_after_if_else@4
+
+
+// smart_contracts.token.token.Token.account_freeze[routing]() -> void:
+account_freeze:
+    // smart_contracts/token/token.py:510
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 3
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    intc_0 // 0
+    getbit
+    // smart_contracts/token/token.py:513
+    // assert freeze_asset.id == self.asset.value, err.NOT_BOOTSTRAPPED
+    intc_0 // 0
+    bytec_1 // "asset"
+    app_global_get_ex
+    assert // check self.asset exists
+    uncover 3
+    ==
+    assert // token asset not created yet
+    // smart_contracts/token/token.py:514
+    // self.only_agent()
+    callsub only_agent
+    // smart_contracts/token/token.py:515
+    // self._set_frozen(freeze_account, asset_frozen)
+    callsub _set_frozen
+    // smart_contracts/token/token.py:510
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.get_asset_is_frozen[routing]() -> void:
+get_asset_is_frozen:
+    // smart_contracts/token/token.py:517
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/token/token.py:519
+    // return self.token_paused.value == 1
+    intc_0 // 0
+    bytec_3 // "paused"
+    app_global_get_ex
+    assert // check self.token_paused exists
+    intc_1 // 1
+    ==
+    // smart_contracts/token/token.py:517
+    // @arc4.abimethod(readonly=True)
+    bytec 8 // 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.get_account_is_frozen[routing]() -> void:
+get_account_is_frozen:
+    // smart_contracts/token/token.py:521
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/token/token.py:523
+    // return self._is_frozen(freeze_account)
+    callsub _is_frozen
+    // smart_contracts/token/token.py:521
+    // @arc4.abimethod(readonly=True)
+    bytec 8 // 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.get_circulating_supply[routing]() -> void:
+get_circulating_supply:
+    // smart_contracts/token/token.py:525
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/token/token.py:527
+    // return self.total_supply()
+    callsub smart_contracts.token.token.Token.total_supply
+    // smart_contracts/token/token.py:525
+    // @arc4.abimethod(readonly=True)
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.get_optin_min_balance[routing]() -> void:
+get_optin_min_balance:
+    // smart_contracts/token/token.py:529
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/token/token.py:531
+    // return Global.asset_opt_in_min_balance
+    global AssetOptInMinBalance
+    // smart_contracts/token/token.py:529
+    // @arc4.abimethod(readonly=True)
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.token.token.Token.get_asset_config[routing]() -> void:
+get_asset_config:
+    // smart_contracts/token/token.py:533
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/token/token.py:535
+    // me = arc4.Address(Global.current_application_address)
+    global CurrentApplicationAddress
+    // smart_contracts/token/token.py:537
+    // arc4.UInt64(MAX_SUPPLY), arc4.UInt32(self.token_decimals.value), arc4.Bool(True), arc4.String(String.from_bytes(self.token_symbol.value)),
+    intc 4 // 18446744073709551615
+    itob
+    intc_0 // 0
+    bytec 10 // "decimals"
+    app_global_get_ex
+    assert // check self.token_decimals exists
+    itob
+    dup
+    bitlen
+    intc_2 // 32
+    <=
+    assert // overflow
+    extract 4 4
+    intc_0 // 0
+    bytec 6 // "symbol"
+    app_global_get_ex
+    assert // check self.token_symbol exists
+    dup
+    len
+    itob
+    extract 6 2
+    swap
+    concat
+    // smart_contracts/token/token.py:538
+    // arc4.String(String.from_bytes(self.token_name.value)), arc4.String(""), arc4.DynamicBytes(), me, me, me, me,
+    intc_0 // 0
+    bytec 5 // "name"
+    app_global_get_ex
+    assert // check self.token_name exists
+    dup
+    len
+    itob
+    extract 6 2
+    swap
+    concat
+    // smart_contracts/token/token.py:536-539
+    // return AssetConfig((
+    //     arc4.UInt64(MAX_SUPPLY), arc4.UInt32(self.token_decimals.value), arc4.Bool(True), arc4.String(String.from_bytes(self.token_symbol.value)),
+    //     arc4.String(String.from_bytes(self.token_name.value)), arc4.String(""), arc4.DynamicBytes(), me, me, me, me,
+    // ))
+    uncover 3
+    uncover 3
+    concat
+    pushbytes 0x800095
+    concat
+    dig 2
+    len
+    pushint 149
+    +
+    dup
+    itob
+    extract 6 2
+    uncover 2
+    swap
+    concat
+    dig 2
+    len
+    uncover 2
+    +
+    dup
+    itob
+    extract 6 2
+    uncover 2
+    swap
+    concat
+    swap
+    pushint 2
+    +
+    itob
+    extract 6 2
+    concat
+    dig 3
+    concat
+    dig 3
+    concat
+    dig 3
+    concat
+    uncover 3
+    concat
+    uncover 2
+    concat
+    swap
+    concat
+    pushbytes 0x00000000
+    concat
+    // smart_contracts/token/token.py:533
+    // @arc4.abimethod(readonly=True)
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.AgentRole.add_agent[routing]() -> void:
+add_agent:
+    // smart_contracts/common/roles.py:72
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/common/roles.py:74
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/common/roles.py:67
+    // assert agent != Global.zero_address, err.ZERO_ADDRESS
+    dup
+    global ZeroAddress
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/common/roles.py:68
+    // assert not self._is_agent(agent), err.ALREADY_AGENT
+    dup
+    callsub _is_agent
+    !
+    assert // Roles: account already has role
+    // smart_contracts/common/roles.py:69
+    // self.agents[agent] = True
+    bytec 13 // 0x6167
+    dig 1
+    concat
+    intc_1 // 1
+    itob
+    box_put
+    // smart_contracts/common/roles.py:70
+    // arc4.emit("AgentAdded(address)", arc4.Address(agent))
+    pushbytes 0x6a3d337c // method "AgentAdded(address)"
+    swap
+    concat
+    log
+    // smart_contracts/common/roles.py:72
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.AgentRole.remove_agent[routing]() -> void:
+remove_agent:
+    // smart_contracts/common/roles.py:77
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/common/roles.py:79
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/common/roles.py:80
+    // assert agent.native != Global.zero_address, err.ZERO_ADDRESS
+    dup
+    global ZeroAddress
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/common/roles.py:81
+    // assert self._is_agent(agent.native), err.NOT_AN_AGENT
+    dup
+    callsub _is_agent
+    assert // Roles: account does not have role
+    // smart_contracts/common/roles.py:82
+    // del self.agents[agent.native]
+    bytec 13 // 0x6167
+    dig 1
+    concat
+    box_del
+    pop
+    // smart_contracts/common/roles.py:83
+    // arc4.emit("AgentRemoved(address)", agent)
+    pushbytes 0x5b54642f // method "AgentRemoved(address)"
+    swap
+    concat
+    log
+    // smart_contracts/common/roles.py:77
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.AgentRole.is_agent[routing]() -> void:
+is_agent:
+    // smart_contracts/common/roles.py:85
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/common/roles.py:87
+    // return self._is_agent(agent.native)
+    callsub _is_agent
+    // smart_contracts/common/roles.py:85
+    // @arc4.abimethod(readonly=True)
+    bytec 8 // 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.Ownable.get_owner[routing]() -> void:
+get_owner:
+    // smart_contracts/common/roles.py:36
+    // return arc4.Address(self.owner.value)
+    intc_0 // 0
+    bytec 4 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    // smart_contracts/common/roles.py:34
+    // @arc4.abimethod(readonly=True, name="owner")
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.Ownable.transfer_ownership[routing]() -> void:
+transfer_ownership:
+    // smart_contracts/common/roles.py:38
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/common/roles.py:40
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/common/roles.py:41
+    // assert new_owner.native != Global.zero_address, err.ZERO_ADDRESS
+    dup
+    global ZeroAddress
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/common/roles.py:42
+    // arc4.emit("OwnershipTransferred(address,address)", arc4.Address(self.owner.value), new_owner)
+    intc_0 // 0
+    bytec 4 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid size
+    dig 1
+    concat
+    bytec 16 // method "OwnershipTransferred(address,address)"
+    swap
+    concat
+    log
+    // smart_contracts/common/roles.py:43
+    // self.owner.value = new_owner.native
+    bytec 4 // "owner"
+    swap
+    app_global_put
+    // smart_contracts/common/roles.py:38
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.Ownable.renounce_ownership[routing]() -> void:
+renounce_ownership:
+    // smart_contracts/common/roles.py:47
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/common/roles.py:48
+    // arc4.emit("OwnershipTransferred(address,address)", arc4.Address(self.owner.value), arc4.Address(Global.zero_address))
+    intc_0 // 0
+    bytec 4 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid size
+    global ZeroAddress
+    concat
+    bytec 16 // method "OwnershipTransferred(address,address)"
+    swap
+    concat
+    log
+    // smart_contracts/common/roles.py:49
+    // self.owner.value = Global.zero_address
+    bytec 4 // "owner"
+    global ZeroAddress
+    app_global_put
+    // smart_contracts/common/roles.py:45
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.authority.Upgradable.get_implementation_authority[routing]() -> void:
+get_implementation_authority:
+    // smart_contracts/common/authority.py:60
+    // return self.implementation_authority.value
+    intc_0 // 0
+    bytec 9 // "ia"
+    app_global_get_ex
+    assert // check self.implementation_authority exists
+    // smart_contracts/common/authority.py:58
+    // @arc4.abimethod(readonly=True)
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.authority.Upgradable.set_implementation_authority[routing]() -> void:
+set_implementation_authority:
+    // smart_contracts/common/authority.py:62
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/common/authority.py:64
+    // ia = self.implementation_authority.value
+    intc_0 // 0
+    bytec 9 // "ia"
+    app_global_get_ex
+    swap
+    dup
+    cover 2
+    cover 4
+    assert // check self.implementation_authority exists
+    // smart_contracts/common/authority.py:65
+    // assert ia != 0 and Global.caller_application_id == ia, err.ONLY_CURRENT_IA
+    bz set_implementation_authority_bool_false@4
+    global CallerApplicationID
+    dig 3
+    ==
+    bz set_implementation_authority_bool_false@4
+    intc_1 // 1
+
+set_implementation_authority_bool_merge@5:
+    // smart_contracts/common/authority.py:65
+    // assert ia != 0 and Global.caller_application_id == ia, err.ONLY_CURRENT_IA
+    assert // only current implementationAuthority can call
+    // smart_contracts/common/authority.py:66
+    // assert new_implementation_authority != 0, err.ZERO_ADDRESS
+    dup
+    assert // invalid argument - zero address
+    intc_0 // 0
+    // smart_contracts/common/authority.py:27
+    // for kind in (Bytes(b"TOKEN"), Bytes(b"IR"), Bytes(b"IRS"), Bytes(b"CTR"), Bytes(b"TIR"), Bytes(b"MC")):
+    bytec 17 // 0x544f4b454e
+
+set_implementation_authority_for_body@7:
+    // smart_contracts/common/authority.py:21
+    // value, exists = op.AppGlobal.get_ex_bytes(ia, b"d_" + kind)
+    bytec 27 // 0x645f
+    swap
+    concat
+    dig 2
+    swap
+    app_global_get_ex
+    // smart_contracts/common/authority.py:22
+    // return value if exists else Bytes()
+    pushbytes 0x
+    cover 2
+    select
+    // smart_contracts/common/authority.py:28
+    // if ia_digest(ia, kind).length != 32:
+    len
+    intc_2 // 32
+    !=
+    bz set_implementation_authority_after_if_else@9
+    pop
+    // smart_contracts/common/authority.py:29
+    // return False
+    intc_0 // 0
+
+set_implementation_authority_after_inlined_smart_contracts.common.authority.is_complete_authority@16:
+    // smart_contracts/common/authority.py:67
+    // assert is_complete_authority(Application(new_implementation_authority)), err.INVALID_IA
+    assert // invalid Implementation Authority
+    // smart_contracts/common/authority.py:68
+    // self.implementation_authority.value = new_implementation_authority
+    bytec 9 // "ia"
+    swap
+    app_global_put
+    // smart_contracts/common/authority.py:69
+    // arc4.emit("ImplementationAuthoritySet(uint64)", arc4.UInt64(new_implementation_authority))
+    bytec 18 // method "ImplementationAuthoritySet(uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/common/authority.py:62
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+set_implementation_authority_after_if_else@9:
+    // smart_contracts/common/authority.py:27
+    // for kind in (Bytes(b"TOKEN"), Bytes(b"IR"), Bytes(b"IRS"), Bytes(b"CTR"), Bytes(b"TIR"), Bytes(b"MC")):
+    switch set_implementation_authority_for_header_1@10 set_implementation_authority_for_header_2@11 set_implementation_authority_for_header_3@12 set_implementation_authority_for_header_4@13 set_implementation_authority_for_header_5@14
+    // smart_contracts/common/authority.py:30
+    // return True
+    intc_1 // 1
+    // smart_contracts/common/authority.py:67
+    // assert is_complete_authority(Application(new_implementation_authority)), err.INVALID_IA
+    b set_implementation_authority_after_inlined_smart_contracts.common.authority.is_complete_authority@16
+
+set_implementation_authority_for_header_5@14:
+    pushint 5
+    // smart_contracts/common/authority.py:27
+    // for kind in (Bytes(b"TOKEN"), Bytes(b"IR"), Bytes(b"IRS"), Bytes(b"CTR"), Bytes(b"TIR"), Bytes(b"MC")):
+    pushbytes 0x4d43
+    b set_implementation_authority_for_body@7
+
+set_implementation_authority_for_header_4@13:
+    pushint 4
+    // smart_contracts/common/authority.py:27
+    // for kind in (Bytes(b"TOKEN"), Bytes(b"IR"), Bytes(b"IRS"), Bytes(b"CTR"), Bytes(b"TIR"), Bytes(b"MC")):
+    pushbytes 0x544952
+    b set_implementation_authority_for_body@7
+
+set_implementation_authority_for_header_3@12:
+    pushint 3
+    // smart_contracts/common/authority.py:27
+    // for kind in (Bytes(b"TOKEN"), Bytes(b"IR"), Bytes(b"IRS"), Bytes(b"CTR"), Bytes(b"TIR"), Bytes(b"MC")):
+    pushbytes 0x435452
+    b set_implementation_authority_for_body@7
+
+set_implementation_authority_for_header_2@11:
+    pushint 2
+    // smart_contracts/common/authority.py:27
+    // for kind in (Bytes(b"TOKEN"), Bytes(b"IR"), Bytes(b"IRS"), Bytes(b"CTR"), Bytes(b"TIR"), Bytes(b"MC")):
+    pushbytes 0x495253
+    b set_implementation_authority_for_body@7
+
+set_implementation_authority_for_header_1@10:
+    intc_1 // 1
+    // smart_contracts/common/authority.py:27
+    // for kind in (Bytes(b"TOKEN"), Bytes(b"IR"), Bytes(b"IRS"), Bytes(b"CTR"), Bytes(b"TIR"), Bytes(b"MC")):
+    pushbytes 0x4952
+    b set_implementation_authority_for_body@7
+
+set_implementation_authority_bool_false@4:
+    intc_0 // 0
+    b set_implementation_authority_bool_merge@5
+
+
+// smart_contracts.common.authority.Upgradable.upgrade_to_authority_implementation[routing]() -> void:
+upgrade_to_authority_implementation:
+    // smart_contracts/common/authority.py:74
+    // assert self.implementation_authority.value != 0, err.INVALID_IA
+    intc_0 // 0
+    bytec 9 // "ia"
+    app_global_get_ex
+    assert // check self.implementation_authority exists
+    dup
+    assert // invalid Implementation Authority
+    // smart_contracts/common/authority.py:75
+    // expected = ia_digest(Application(self.implementation_authority.value), self.kind.value)
+    intc_0 // 0
+    bytec 15 // "kind"
+    app_global_get_ex
+    assert // check self.kind exists
+    // smart_contracts/common/authority.py:21
+    // value, exists = op.AppGlobal.get_ex_bytes(ia, b"d_" + kind)
+    bytec 27 // 0x645f
+    swap
+    concat
+    app_global_get_ex
+    // smart_contracts/common/authority.py:22
+    // return value if exists else Bytes()
+    pushbytes 0x
+    cover 2
+    select
+    dup
+    // smart_contracts/common/authority.py:76
+    // assert expected.length == 32 and incoming_program_digest() == expected, err.NOT_IA_VERSION
+    len
+    intc_2 // 32
+    ==
+    dup
+    cover 2
+    bz upgrade_to_authority_implementation_bool_false@4
+    // smart_contracts/common/authority.py:36
+    // for i in urange(Txn.num_approval_program_pages):
+    txn NumApprovalProgramPages
+    // smart_contracts/common/authority.py:35
+    // acc = Bytes()
+    pushbytes 0x
+    // smart_contracts/common/authority.py:36
+    // for i in urange(Txn.num_approval_program_pages):
+    intc_0 // 0
+
+upgrade_to_authority_implementation_for_header@7:
+    // smart_contracts/common/authority.py:36
+    // for i in urange(Txn.num_approval_program_pages):
+    dup
+    dig 3
+    <
+    bz upgrade_to_authority_implementation_after_for@9
+    // smart_contracts/common/authority.py:37
+    // acc += op.sha512_256(Txn.approval_program_pages(i))
+    dup
+    txnas ApprovalProgramPages
+    sha512_256
+    uncover 2
+    swap
+    concat
+    swap
+    // smart_contracts/common/authority.py:36
+    // for i in urange(Txn.num_approval_program_pages):
+    intc_1 // 1
+    +
+    b upgrade_to_authority_implementation_for_header@7
+
+upgrade_to_authority_implementation_after_for@9:
+    pop
+    bury 1
+    // smart_contracts/common/authority.py:38
+    // return op.sha512_256(acc)
+    sha512_256
+    // smart_contracts/common/authority.py:76
+    // assert expected.length == 32 and incoming_program_digest() == expected, err.NOT_IA_VERSION
+    dig 1
+    ==
+    bz upgrade_to_authority_implementation_bool_false@4
+    intc_1 // 1
+
+upgrade_to_authority_implementation_bool_merge@5:
+    // smart_contracts/common/authority.py:76
+    // assert expected.length == 32 and incoming_program_digest() == expected, err.NOT_IA_VERSION
+    assert // program is not the implementation authority version
+    // smart_contracts/common/authority.py:77
+    // arc4.emit("Upgraded(byte[32])", arc4.StaticArray[arc4.Byte, typing.Literal[32]].from_bytes(expected))
+    dig 1
+    assert // invalid size
+    pushbytes 0x7be785ad // method "Upgraded(byte[32])"
+    swap
+    concat
+    log
+    // smart_contracts/common/authority.py:71
+    // @arc4.abimethod(allow_actions=["UpdateApplication"])
+    intc_1 // 1
+    return
+
+upgrade_to_authority_implementation_bool_false@4:
+    intc_0 // 0
+    b upgrade_to_authority_implementation_bool_merge@5
+
+
+// smart_contracts.token.token.Token._balance(account: bytes) -> uint64:
+_balance:
+    // smart_contracts/token/token.py:98-99
+    // @subroutine
+    // def _balance(self, account: Account) -> UInt64:
+    proto 1 1
+    // smart_contracts/token/token.py:100
+    // if self.asset.value == 0:
+    intc_0 // 0
+    bytec_1 // "asset"
+    app_global_get_ex
+    assert // check self.asset exists
+    bnz _balance_after_if_else@2
+    // smart_contracts/token/token.py:101
+    // return UInt64(0)
+    intc_0 // 0
+    retsub
+
+_balance_after_if_else@2:
+    // smart_contracts/token/token.py:102
+    // bal, opted = op.AssetHoldingGet.asset_balance(account, self.asset.value)
+    intc_0 // 0
+    bytec_1 // "asset"
+    app_global_get_ex
+    assert // check self.asset exists
+    frame_dig -1
+    swap
+    asset_holding_get AssetBalance
+    // smart_contracts/token/token.py:103
+    // return bal if opted else UInt64(0)
+    intc_0 // 0
+    cover 2
+    select
+    retsub
+
+
+// smart_contracts.token.token.Token._frozen_of(account: bytes) -> uint64:
+_frozen_of:
+    // smart_contracts/token/token.py:105-106
+    // @subroutine
+    // def _frozen_of(self, account: Account) -> UInt64:
+    proto 1 1
+    // smart_contracts/token/token.py:107
+    // return self.frozen_tokens.get(account, default=UInt64(0))
+    bytec 14 // 0x7a
+    frame_dig -1
+    concat
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    retsub
+
+
+// smart_contracts.token.token.Token._is_frozen(account: bytes) -> uint64:
+_is_frozen:
+    // smart_contracts/token/token.py:109-110
+    // @subroutine
+    // def _is_frozen(self, account: Account) -> bool:
+    proto 1 1
+    // smart_contracts/token/token.py:111
+    // return self.frozen.get(account, default=False)
+    pushbytes 0x66
+    frame_dig -1
+    concat
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    retsub
+
+
+// smart_contracts.token.token.Token._move(from_: bytes, to: bytes, amount: uint64) -> void:
+_move:
+    // smart_contracts/token/token.py:113-114
+    // @subroutine
+    // def _move(self, from_: Account, to: Account, amount: UInt64) -> None:
+    proto 3 0
+    // smart_contracts/token/token.py:95
+    // assert self.asset.value != 0, err.NOT_BOOTSTRAPPED
+    intc_0 // 0
+    bytec_1 // "asset"
+    app_global_get_ex
+    assert // check self.asset exists
+    dup
+    assert // token asset not created yet
+    // smart_contracts/token/token.py:117
+    // _bal, opted = op.AssetHoldingGet.asset_balance(to, asset)
+    frame_dig -2
+    dig 1
+    asset_holding_get AssetBalance
+    bury 1
+    // smart_contracts/token/token.py:118
+    // assert opted, err.NOT_OPTED_IN
+    assert // receiver has not opted in to the asset
+    // smart_contracts/token/token.py:119
+    // itxn.AssetTransfer(xfer_asset=asset, asset_sender=from_, asset_receiver=to, asset_amount=amount, fee=0).submit()
+    itxn_begin
+    frame_dig -1
+    itxn_field AssetAmount
+    frame_dig -2
+    itxn_field AssetReceiver
+    frame_dig -3
+    itxn_field AssetSender
+    itxn_field XferAsset
+    pushint 4 // axfer
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/token/token.py:120
+    // sender = arc4.Address(Global.zero_address) if from_ == Global.current_application_address else arc4.Address(from_)
+    frame_dig -3
+    global CurrentApplicationAddress
+    ==
+    bz _move_ternary_false@3
+    global ZeroAddress
+
+_move_ternary_merge@4:
+    // smart_contracts/token/token.py:121
+    // receiver = arc4.Address(Global.zero_address) if to == Global.current_application_address else arc4.Address(to)
+    frame_dig -2
+    global CurrentApplicationAddress
+    ==
+    bz _move_ternary_false@6
+    global ZeroAddress
+
+_move_ternary_merge@7:
+    // smart_contracts/token/token.py:122
+    // arc4.emit("Transfer(address,address,uint64)", sender, receiver, arc4.UInt64(amount))
+    frame_dig -1
+    itob
+    cover 2
+    concat
+    swap
+    concat
+    pushbytes 0xb1e134ac // method "Transfer(address,address,uint64)"
+    swap
+    concat
+    log
+    retsub
+
+_move_ternary_false@6:
+    frame_dig -2
+    b _move_ternary_merge@7
+
+_move_ternary_false@3:
+    frame_dig -3
+    b _move_ternary_merge@4
+
+
+// smart_contracts.token.token.Token._is_verified(account: bytes) -> uint64:
+_is_verified:
+    // smart_contracts/token/token.py:124-125
+    // @subroutine
+    // def _is_verified(self, account: Account) -> bool:
+    proto 1 1
+    // smart_contracts/token/token.py:126
+    // ok, _t = arc4.abi_call(IIdentityRegistry.is_verified, arc4.Address(account), app_id=self.identity_registry_app.value, fee=0)
+    itxn_begin
+    intc_0 // 0
+    bytec 11 // "ir"
+    app_global_get_ex
+    assert // check self.identity_registry_app exists
+    itxn_field ApplicationID
+    pushbytes 0x366147fc // method "is_verified(address)bool"
+    itxn_field ApplicationArgs
+    frame_dig -1
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    extract 4 0
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    // smart_contracts/token/token.py:127
+    // return ok.native
+    intc_0 // 0
+    getbit
+    retsub
+
+
+// smart_contracts.token.token.Token._can_transfer(from_: bytes, to: bytes, amount: uint64) -> uint64:
+_can_transfer:
+    // smart_contracts/token/token.py:129-130
+    // @subroutine
+    // def _can_transfer(self, from_: Account, to: Account, amount: UInt64) -> bool:
+    proto 3 1
+    // smart_contracts/token/token.py:131-132
+    // ok, _t = arc4.abi_call(ICompliance.can_transfer, arc4.Address(from_), arc4.Address(to), arc4.UInt64(amount),
+    //                        app_id=self.compliance_app.value, fee=0)
+    itxn_begin
+    // smart_contracts/token/token.py:131
+    // ok, _t = arc4.abi_call(ICompliance.can_transfer, arc4.Address(from_), arc4.Address(to), arc4.UInt64(amount),
+    frame_dig -1
+    itob
+    // smart_contracts/token/token.py:132
+    // app_id=self.compliance_app.value, fee=0)
+    intc_0 // 0
+    bytec_2 // "compliance"
+    app_global_get_ex
+    assert // check self.compliance_app exists
+    itxn_field ApplicationID
+    // smart_contracts/token/token.py:131
+    // ok, _t = arc4.abi_call(ICompliance.can_transfer, arc4.Address(from_), arc4.Address(to), arc4.UInt64(amount),
+    pushbytes 0x172b7906 // method "can_transfer(address,address,uint64)bool"
+    itxn_field ApplicationArgs
+    frame_dig -3
+    itxn_field ApplicationArgs
+    frame_dig -2
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    // smart_contracts/token/token.py:131-132
+    // ok, _t = arc4.abi_call(ICompliance.can_transfer, arc4.Address(from_), arc4.Address(to), arc4.UInt64(amount),
+    //                        app_id=self.compliance_app.value, fee=0)
+    pushint 6 // appl
+    itxn_field TypeEnum
+    // smart_contracts/token/token.py:132
+    // app_id=self.compliance_app.value, fee=0)
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/token/token.py:131-132
+    // ok, _t = arc4.abi_call(ICompliance.can_transfer, arc4.Address(from_), arc4.Address(to), arc4.UInt64(amount),
+    //                        app_id=self.compliance_app.value, fee=0)
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    extract 4 0
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    // smart_contracts/token/token.py:133
+    // return ok.native
+    intc_0 // 0
+    getbit
+    retsub
+
+
+// smart_contracts.token.token.Token._transferred(from_: bytes, to: bytes, amount: uint64) -> void:
+_transferred:
+    // smart_contracts/token/token.py:135-136
+    // @subroutine
+    // def _transferred(self, from_: Account, to: Account, amount: UInt64) -> None:
+    proto 3 0
+    // smart_contracts/token/token.py:137
+    // arc4.abi_call(ICompliance.transferred, arc4.Address(from_), arc4.Address(to), arc4.UInt64(amount), app_id=self.compliance_app.value, fee=0)
+    itxn_begin
+    frame_dig -1
+    itob
+    intc_0 // 0
+    bytec_2 // "compliance"
+    app_global_get_ex
+    assert // check self.compliance_app exists
+    itxn_field ApplicationID
+    pushbytes 0x72791f4e // method "transferred(address,address,uint64)void"
+    itxn_field ApplicationArgs
+    frame_dig -3
+    itxn_field ApplicationArgs
+    frame_dig -2
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    retsub
+
+
+// smart_contracts.token.token.Token._assert_not_paused() -> void:
+_assert_not_paused:
+    // smart_contracts/token/token.py:141
+    // assert self.token_paused.value == 0, err.PAUSED
+    intc_0 // 0
+    bytec_3 // "paused"
+    app_global_get_ex
+    assert // check self.token_paused exists
+    !
+    assert // Pausable: paused
+    retsub
+
+
+// smart_contracts.token.token.Token._transfer_checked(from_: bytes, to: bytes, amount: uint64) -> void:
+_transfer_checked:
+    // smart_contracts/token/token.py:143-144
+    // @subroutine
+    // def _transfer_checked(self, from_: Account, to: Account, amount: UInt64) -> None:
+    proto 3 0
+    // smart_contracts/token/token.py:145
+    // self._assert_not_paused()
+    callsub _assert_not_paused
+    // smart_contracts/token/token.py:146
+    // assert not self._is_frozen(to) and not self._is_frozen(from_), err.WALLET_FROZEN
+    frame_dig -2
+    callsub _is_frozen
+    bnz _transfer_checked_bool_false@3
+    frame_dig -3
+    callsub _is_frozen
+    bnz _transfer_checked_bool_false@3
+    intc_1 // 1
+
+_transfer_checked_bool_merge@4:
+    // smart_contracts/token/token.py:146
+    // assert not self._is_frozen(to) and not self._is_frozen(from_), err.WALLET_FROZEN
+    assert // wallet is frozen
+    // smart_contracts/token/token.py:147
+    // assert amount <= self._balance(from_) - self._frozen_of(from_), err.INSUFFICIENT_BALANCE
+    frame_dig -3
+    callsub _balance
+    frame_dig -3
+    callsub _frozen_of
+    -
+    frame_dig -1
+    >=
+    assert // Insufficient Balance
+    // smart_contracts/token/token.py:148
+    // assert self._is_verified(to) and self._can_transfer(from_, to, amount), err.TRANSFER_NOT_POSSIBLE
+    frame_dig -2
+    callsub _is_verified
+    bz _transfer_checked_bool_false@7
+    frame_dig -3
+    frame_dig -2
+    frame_dig -1
+    callsub _can_transfer
+    bz _transfer_checked_bool_false@7
+    intc_1 // 1
+
+_transfer_checked_bool_merge@8:
+    // smart_contracts/token/token.py:148
+    // assert self._is_verified(to) and self._can_transfer(from_, to, amount), err.TRANSFER_NOT_POSSIBLE
+    assert // Transfer not possible
+    // smart_contracts/token/token.py:149
+    // self._move(from_, to, amount)
+    frame_dig -3
+    frame_dig -2
+    frame_dig -1
+    callsub _move
+    // smart_contracts/token/token.py:150
+    // self._transferred(from_, to, amount)
+    frame_dig -3
+    frame_dig -2
+    frame_dig -1
+    callsub _transferred
+    retsub
+
+_transfer_checked_bool_false@7:
+    intc_0 // 0
+    b _transfer_checked_bool_merge@8
+
+_transfer_checked_bool_false@3:
+    intc_0 // 0
+    b _transfer_checked_bool_merge@4
+
+
+// smart_contracts.token.token.Token._unfreeze_shortfall(user: bytes, amount: uint64) -> void:
+_unfreeze_shortfall:
+    // smart_contracts/token/token.py:152-153
+    // @subroutine
+    // def _unfreeze_shortfall(self, user: Account, amount: UInt64) -> None:
+    proto 2 0
+    // smart_contracts/token/token.py:154
+    // free = self._balance(user) - self._frozen_of(user)
+    frame_dig -2
+    callsub _balance
+    frame_dig -2
+    callsub _frozen_of
+    -
+    dup
+    // smart_contracts/token/token.py:155
+    // if amount > free:
+    frame_dig -1
+    <
+    bz _unfreeze_shortfall_after_if_else@2
+    // smart_contracts/token/token.py:156
+    // to_unfreeze = amount - free
+    frame_dig -1
+    frame_dig 0
+    -
+    // smart_contracts/token/token.py:157
+    // self.frozen_tokens[user] = self._frozen_of(user) - to_unfreeze
+    frame_dig -2
+    callsub _frozen_of
+    dig 1
+    -
+    bytec 14 // 0x7a
+    frame_dig -2
+    concat
+    swap
+    itob
+    box_put
+    // smart_contracts/token/token.py:158
+    // arc4.emit("TokensUnfrozen(address,uint64)", arc4.Address(user), arc4.UInt64(to_unfreeze))
+    itob
+    frame_dig -2
+    swap
+    concat
+    bytec 28 // method "TokensUnfrozen(address,uint64)"
+    swap
+    concat
+    log
+
+_unfreeze_shortfall_after_if_else@2:
+    retsub
+
+
+// smart_contracts.token.token.Token._forced_transfer(from_: bytes, to: bytes, amount: uint64) -> void:
+_forced_transfer:
+    // smart_contracts/token/token.py:160-161
+    // @subroutine
+    // def _forced_transfer(self, from_: Account, to: Account, amount: UInt64) -> None:
+    proto 3 0
+    // smart_contracts/token/token.py:162
+    // assert self._balance(from_) >= amount, err.SENDER_BALANCE_TOO_LOW
+    frame_dig -3
+    callsub _balance
+    frame_dig -1
+    >=
+    assert // sender balance too low
+    // smart_contracts/token/token.py:163
+    // self._unfreeze_shortfall(from_, amount)
+    frame_dig -3
+    frame_dig -1
+    callsub _unfreeze_shortfall
+    // smart_contracts/token/token.py:164
+    // assert self._is_verified(to), err.TRANSFER_NOT_POSSIBLE
+    frame_dig -2
+    callsub _is_verified
+    assert // Transfer not possible
+    // smart_contracts/token/token.py:165
+    // self._move(from_, to, amount)
+    frame_dig -3
+    frame_dig -2
+    frame_dig -1
+    callsub _move
+    // smart_contracts/token/token.py:166
+    // self._transferred(from_, to, amount)
+    frame_dig -3
+    frame_dig -2
+    frame_dig -1
+    callsub _transferred
+    retsub
+
+
+// smart_contracts.token.token.Token._mint(to: bytes, amount: uint64) -> void:
+_mint:
+    // smart_contracts/token/token.py:168-169
+    // @subroutine
+    // def _mint(self, to: Account, amount: UInt64) -> None:
+    proto 2 0
+    // smart_contracts/token/token.py:170
+    // assert self._is_verified(to), err.NOT_VERIFIED
+    frame_dig -2
+    callsub _is_verified
+    assert // Identity is not verified.
+    // smart_contracts/token/token.py:171
+    // assert self._can_transfer(Global.zero_address, to, amount), err.COMPLIANCE_NOT_FOLLOWED
+    global ZeroAddress
+    frame_dig -2
+    frame_dig -1
+    callsub _can_transfer
+    assert // Compliance not followed
+    // smart_contracts/token/token.py:172
+    // self._move(Global.current_application_address, to, amount)
+    global CurrentApplicationAddress
+    frame_dig -2
+    frame_dig -1
+    callsub _move
+    // smart_contracts/token/token.py:173
+    // arc4.abi_call(ICompliance.created, arc4.Address(to), arc4.UInt64(amount), app_id=self.compliance_app.value, fee=0)
+    itxn_begin
+    frame_dig -1
+    itob
+    intc_0 // 0
+    bytec_2 // "compliance"
+    app_global_get_ex
+    assert // check self.compliance_app exists
+    itxn_field ApplicationID
+    pushbytes 0x93ff540a // method "created(address,uint64)void"
+    itxn_field ApplicationArgs
+    frame_dig -2
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    retsub
+
+
+// smart_contracts.token.token.Token._burn(user: bytes, amount: uint64) -> void:
+_burn:
+    // smart_contracts/token/token.py:175-176
+    // @subroutine
+    // def _burn(self, user: Account, amount: UInt64) -> None:
+    proto 2 0
+    // smart_contracts/token/token.py:177
+    // assert self._balance(user) >= amount, err.BURN_EXCEEDS_BALANCE
+    frame_dig -2
+    callsub _balance
+    frame_dig -1
+    >=
+    assert // cannot burn more than balance
+    // smart_contracts/token/token.py:178
+    // self._unfreeze_shortfall(user, amount)
+    frame_dig -2
+    frame_dig -1
+    callsub _unfreeze_shortfall
+    // smart_contracts/token/token.py:179
+    // self._move(user, Global.current_application_address, amount)
+    frame_dig -2
+    global CurrentApplicationAddress
+    frame_dig -1
+    callsub _move
+    // smart_contracts/token/token.py:180
+    // arc4.abi_call(ICompliance.destroyed, arc4.Address(user), arc4.UInt64(amount), app_id=self.compliance_app.value, fee=0)
+    itxn_begin
+    frame_dig -1
+    itob
+    intc_0 // 0
+    bytec_2 // "compliance"
+    app_global_get_ex
+    assert // check self.compliance_app exists
+    itxn_field ApplicationID
+    pushbytes 0x33663d1c // method "destroyed(address,uint64)void"
+    itxn_field ApplicationArgs
+    frame_dig -2
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    retsub
+
+
+// smart_contracts.token.token.Token._set_frozen(user: bytes, freeze: uint64) -> void:
+_set_frozen:
+    // smart_contracts/token/token.py:182-183
+    // @subroutine
+    // def _set_frozen(self, user: Account, freeze: bool) -> None:
+    proto 2 0
+    // smart_contracts/token/token.py:184
+    // self.frozen[user] = freeze
+    pushbytes 0x66
+    frame_dig -2
+    concat
+    frame_dig -1
+    itob
+    box_put
+    // smart_contracts/token/token.py:185
+    // arc4.emit("AddressFrozen(address,bool,address)", arc4.Address(user), arc4.Bool(freeze), arc4.Address(Txn.sender))
+    bytec 8 // 0x00
+    intc_0 // 0
+    frame_dig -1
+    setbit
+    txn Sender
+    frame_dig -2
+    uncover 2
+    concat
+    swap
+    concat
+    pushbytes 0xd77a76f6 // method "AddressFrozen(address,bool,address)"
+    swap
+    concat
+    log
+    retsub
+
+
+// smart_contracts.token.token.Token._freeze_partial(user: bytes, amount: uint64) -> void:
+_freeze_partial:
+    // smart_contracts/token/token.py:187-188
+    // @subroutine
+    // def _freeze_partial(self, user: Account, amount: UInt64) -> None:
+    proto 2 0
+    // smart_contracts/token/token.py:189
+    // assert self._balance(user) >= self._frozen_of(user) + amount, err.FREEZE_EXCEEDS_BALANCE
+    frame_dig -2
+    callsub _balance
+    frame_dig -2
+    callsub _frozen_of
+    frame_dig -1
+    +
+    >=
+    assert // Amount exceeds available balance
+    // smart_contracts/token/token.py:190
+    // self.frozen_tokens[user] = self._frozen_of(user) + amount
+    frame_dig -2
+    callsub _frozen_of
+    frame_dig -1
+    +
+    bytec 14 // 0x7a
+    frame_dig -2
+    concat
+    swap
+    itob
+    box_put
+    // smart_contracts/token/token.py:191
+    // arc4.emit("TokensFrozen(address,uint64)", arc4.Address(user), arc4.UInt64(amount))
+    frame_dig -1
+    itob
+    frame_dig -2
+    swap
+    concat
+    pushbytes 0x755575f5 // method "TokensFrozen(address,uint64)"
+    swap
+    concat
+    log
+    retsub
+
+
+// smart_contracts.token.token.Token._unfreeze_partial(user: bytes, amount: uint64) -> void:
+_unfreeze_partial:
+    // smart_contracts/token/token.py:193-194
+    // @subroutine
+    // def _unfreeze_partial(self, user: Account, amount: UInt64) -> None:
+    proto 2 0
+    // smart_contracts/token/token.py:195
+    // assert self._frozen_of(user) >= amount, err.UNFREEZE_EXCEEDS_FROZEN
+    frame_dig -2
+    callsub _frozen_of
+    frame_dig -1
+    >=
+    assert // Amount should be less than or equal to frozen tokens
+    // smart_contracts/token/token.py:196
+    // self.frozen_tokens[user] = self._frozen_of(user) - amount
+    frame_dig -2
+    callsub _frozen_of
+    frame_dig -1
+    -
+    bytec 14 // 0x7a
+    frame_dig -2
+    concat
+    swap
+    itob
+    box_put
+    // smart_contracts/token/token.py:197
+    // arc4.emit("TokensUnfrozen(address,uint64)", arc4.Address(user), arc4.UInt64(amount))
+    frame_dig -1
+    itob
+    frame_dig -2
+    swap
+    concat
+    bytec 28 // method "TokensUnfrozen(address,uint64)"
+    swap
+    concat
+    log
+    retsub
+
+
+// smart_contracts.token.token.Token._approve(owner: bytes, spender: bytes, amount: uint64) -> void:
+_approve:
+    // smart_contracts/token/token.py:203-204
+    // @subroutine
+    // def _approve(self, owner: Account, spender: Account, amount: UInt64) -> None:
+    proto 3 0
+    // smart_contracts/token/token.py:205
+    // assert spender != Global.zero_address, err.ZERO_ADDRESS
+    frame_dig -2
+    global ZeroAddress
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/token/token.py:201
+    // return op.sha512_256(owner.bytes + spender.bytes)
+    frame_dig -3
+    frame_dig -2
+    concat
+    dup
+    sha512_256
+    // smart_contracts/token/token.py:206
+    // self.allowances[self._allowance_key(owner, spender)] = amount
+    pushbytes 0x61
+    swap
+    concat
+    frame_dig -1
+    itob
+    swap
+    dig 1
+    box_put
+    // smart_contracts/token/token.py:207
+    // arc4.emit("Approval(address,address,uint64)", arc4.Address(owner), arc4.Address(spender), arc4.UInt64(amount))
+    concat
+    pushbytes 0xb1f5f3e2 // method "Approval(address,address,uint64)"
+    swap
+    concat
+    log
+    retsub
+
+
+// smart_contracts.token.token.Token._allowance(owner: bytes, spender: bytes) -> uint64:
+_allowance:
+    // smart_contracts/token/token.py:209-210
+    // @subroutine
+    // def _allowance(self, owner: Account, spender: Account) -> UInt64:
+    proto 2 1
+    // smart_contracts/token/token.py:201
+    // return op.sha512_256(owner.bytes + spender.bytes)
+    frame_dig -2
+    frame_dig -1
+    concat
+    sha512_256
+    // smart_contracts/token/token.py:211
+    // return self.allowances.get(self._allowance_key(owner, spender), default=UInt64(0))
+    pushbytes 0x61
+    swap
+    concat
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    retsub
+
+
+// smart_contracts.token.token.Token.total_supply() -> uint64:
+smart_contracts.token.token.Token.total_supply:
+    // smart_contracts/token/token.py:239
+    // if self.asset.value == 0:
+    intc_0 // 0
+    bytec_1 // "asset"
+    app_global_get_ex
+    assert // check self.asset exists
+    bnz smart_contracts.token.token.Token.total_supply_after_if_else@2
+    // smart_contracts/token/token.py:240
+    // return UInt64(0)
+    intc_0 // 0
+    retsub
+
+smart_contracts.token.token.Token.total_supply_after_if_else@2:
+    // smart_contracts/token/token.py:241
+    // return UInt64(MAX_SUPPLY) - self._balance(Global.current_application_address)
+    global CurrentApplicationAddress
+    callsub _balance
+    intc 4 // 18446744073709551615
+    swap
+    -
+    retsub
+
+
+// smart_contracts.token.token.Token._emit_information() -> void:
+_emit_information:
+    // smart_contracts/token/token.py:311
+    // arc4.emit("UpdatedTokenInformation(string,string,uint64,string,uint64)", arc4.String(String.from_bytes(self.token_name.value)),
+    intc_0 // 0
+    bytec 5 // "name"
+    app_global_get_ex
+    assert // check self.token_name exists
+    dup
+    len
+    itob
+    extract 6 2
+    swap
+    concat
+    // smart_contracts/token/token.py:312
+    // arc4.String(String.from_bytes(self.token_symbol.value)), arc4.UInt64(self.token_decimals.value), arc4.String("4.1.3"),
+    intc_0 // 0
+    bytec 6 // "symbol"
+    app_global_get_ex
+    assert // check self.token_symbol exists
+    dup
+    len
+    itob
+    extract 6 2
+    swap
+    concat
+    intc_0 // 0
+    bytec 10 // "decimals"
+    app_global_get_ex
+    assert // check self.token_decimals exists
+    itob
+    // smart_contracts/token/token.py:313
+    // arc4.UInt64(self.token_onchain_id.value))
+    intc_0 // 0
+    bytec 12 // "onchain_id"
+    app_global_get_ex
+    assert // check self.token_onchain_id exists
+    itob
+    // smart_contracts/token/token.py:311-313
+    // arc4.emit("UpdatedTokenInformation(string,string,uint64,string,uint64)", arc4.String(String.from_bytes(self.token_name.value)),
+    //           arc4.String(String.from_bytes(self.token_symbol.value)), arc4.UInt64(self.token_decimals.value), arc4.String("4.1.3"),
+    //           arc4.UInt64(self.token_onchain_id.value))
+    dig 3
+    len
+    pushint 22
+    +
+    dup
+    itob
+    extract 6 2
+    bytec 20 // 0x0016
+    swap
+    concat
+    dig 4
+    len
+    uncover 2
+    +
+    swap
+    uncover 3
+    concat
+    swap
+    itob
+    extract 6 2
+    concat
+    swap
+    concat
+    uncover 2
+    concat
+    swap
+    concat
+    // smart_contracts/token/token.py:312
+    // arc4.String(String.from_bytes(self.token_symbol.value)), arc4.UInt64(self.token_decimals.value), arc4.String("4.1.3"),
+    bytec 21 // 0x0005342e312e33
+    // smart_contracts/token/token.py:311-313
+    // arc4.emit("UpdatedTokenInformation(string,string,uint64,string,uint64)", arc4.String(String.from_bytes(self.token_name.value)),
+    //           arc4.String(String.from_bytes(self.token_symbol.value)), arc4.UInt64(self.token_decimals.value), arc4.String("4.1.3"),
+    //           arc4.UInt64(self.token_onchain_id.value))
+    concat
+    bytec 22 // method "UpdatedTokenInformation(string,string,uint64,string,uint64)"
+    swap
+    concat
+    log
+    retsub
+
+
+// smart_contracts.common.roles.AgentRole.only_agent() -> void:
+only_agent:
+    // smart_contracts/common/roles.py:59
+    // assert self.agents.get(Txn.sender, default=False), err.NOT_AGENT
+    bytec 13 // 0x6167
+    txn Sender
+    concat
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    assert // AgentRole: caller does not have the Agent role
+    retsub
+
+
+// smart_contracts.common.roles.AgentRole._is_agent(account: bytes) -> uint64:
+_is_agent:
+    // smart_contracts/common/roles.py:61-62
+    // @subroutine
+    // def _is_agent(self, account: Account) -> bool:
+    proto 1 1
+    // smart_contracts/common/roles.py:63
+    // return self.agents.get(account, default=False)
+    bytec 13 // 0x6167
+    frame_dig -1
+    concat
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    retsub
+
+
+// smart_contracts.common.roles.Ownable.only_owner() -> void:
+only_owner:
+    // smart_contracts/common/roles.py:28
+    // assert Txn.sender == self.owner.value, err.NOT_OWNER
+    txn Sender
+    intc_0 // 0
+    bytec 4 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    ==
+    assert // Ownable: caller is not the owner
+    retsub

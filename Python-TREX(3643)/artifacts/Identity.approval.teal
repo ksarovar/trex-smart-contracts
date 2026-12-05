@@ -1,0 +1,3039 @@
+#pragma version 11
+#pragma typetrack false
+
+// algopy.arc4.ARC4Contract.approval_program() -> uint64:
+main:
+    intcblock 2 0 1 32
+    bytecblock 0x151f7c75 0x 0x0000 0x00 0x6b "pending_key" "nonce" "oid_ia" "interact" 0x151f7c7580 0x74 0x70 0x63 0x73 0x0056 0xdd1d5dcc 0x43e7ff14 0x43115b0d 0xd1ed6391 0x627ef7f7 0x0036 0x0012
+    txn ApplicationID
+    bnz main_after_if_else@2
+    // smart_contracts/onchainid/identity_base.py:58
+    // self.pending_key = GlobalState(Bytes(), key="pending_key")
+    bytec 5 // "pending_key"
+    bytec_1 // 0x
+    app_global_put
+    // smart_contracts/onchainid/identity_base.py:59
+    // self.can_interact = GlobalState(UInt64(1), key="interact")
+    bytec 8 // "interact"
+    intc_2 // 1
+    app_global_put
+    // smart_contracts/onchainid/identity_base.py:60
+    // self.execution_nonce = GlobalState(UInt64(0), key="nonce")
+    bytec 6 // "nonce"
+    intc_1 // 0
+    app_global_put
+    // smart_contracts/onchainid/identity.py:16
+    // self.oid_implementation_authority = GlobalState(UInt64(0), key="oid_ia")
+    bytec 7 // "oid_ia"
+    intc_1 // 0
+    app_global_put
+
+main_after_if_else@2:
+    // smart_contracts/onchainid/identity.py:13
+    // class Identity(IdentityBase):
+    txn NumAppArgs
+    bz main_pad@30
+    pushbytes 0x4188c54d // method "upgrade_to_authority_implementation()void"
+    txna ApplicationArgs 0
+    match main_upgrade_to_authority_implementation_route@5
+
+main_switch_case_next@6:
+    // smart_contracts/onchainid/identity.py:13
+    // class Identity(IdentityBase):
+    txn OnCompletion
+    !
+    assert
+    txn ApplicationID
+    bz main_create_NoOp@26
+    bytec 15 // method "is_claim_valid(uint64,uint256,byte[],byte[])bool"
+    pushbytess 0xc88cbe85 0xcef76d47 0xfd2c93cd // method "version()string", method "implementation_authority()uint64", method "initialize()void"
+    bytec 16 // method "add_key(byte[32],uint64,uint64)bool"
+    bytec 17 // method "remove_key(byte[32],uint64)bool"
+    pushbytess 0x94146313 0xe0ac6dd0 0xe1a1a636 0x8db528f1 // method "get_key(byte[32])(uint64[],uint64,byte[32])", method "get_key_purposes(byte[32])uint64[]", method "get_keys_by_purpose(uint64)byte[32][]", method "key_has_purpose(byte[32],uint64)bool"
+    bytec 18 // method "add_claim(uint256,uint64,uint64,byte[],byte[],string)byte[32]"
+    bytec 19 // method "remove_claim(byte[32])bool"
+    pushbytess 0x08fa25d0 0x1472522c 0x65ea70b3 0x5eef601b 0xaeb2fa4a // method "get_claim(byte[32])(uint256,uint64,uint64,byte[],byte[],string)", method "get_claim_ids_by_topic(uint256)byte[32][]", method "get_recovered_address(byte[],byte[32])byte[20]", method "execute(uint64,byte[][])uint64", method "approve(uint64,bool)bool"
+    txna ApplicationArgs 0
+    match is_claim_valid main_version_route@9 implementation_authority initialize add_key remove_key get_key get_key_purposes get_keys_by_purpose key_has_purpose add_claim remove_claim get_claim get_claim_ids_by_topic get_recovered_address execute approve
+    err
+
+main_version_route@9:
+    // smart_contracts/onchainid/identity.py:31
+    // @arc4.abimethod(readonly=True)
+    pushbytes 0x151f7c750005322e322e31
+    log
+    intc_2 // 1
+    return
+
+main_create_NoOp@26:
+    // smart_contracts/onchainid/identity.py:13
+    // class Identity(IdentityBase):
+    pushbytes 0x26d82c7d // method "create(address,bool,uint64)void"
+    txna ApplicationArgs 0
+    match create
+    err
+
+main_upgrade_to_authority_implementation_route@5:
+    // smart_contracts/onchainid/identity.py:39
+    // @arc4.abimethod(allow_actions=["UpdateApplication"])
+    txn OnCompletion
+    pushint 4 // UpdateApplication
+    ==
+    txn ApplicationID
+    &&
+    assert
+    b upgrade_to_authority_implementation
+
+main_pad@30:
+    // smart_contracts/onchainid/identity_base.py:86
+    // @arc4.baremethod(allow_actions=["NoOp"])
+    txn OnCompletion
+    !
+    txn ApplicationID
+    &&
+    return
+
+
+// smart_contracts.common.crypto.word(v: bytes) -> bytes:
+word:
+    // smart_contracts/common/crypto.py:8-9
+    // @subroutine
+    // def word(v: Bytes) -> Bytes:
+    proto 1 1
+    // smart_contracts/common/crypto.py:11
+    // return op.bzero(32 - v.length) + v
+    frame_dig -1
+    len
+    intc_3 // 32
+    swap
+    -
+    bzero
+    frame_dig -1
+    concat
+    retsub
+
+
+// smart_contracts.common.crypto.recover_signer(sig: bytes, h: bytes) -> bytes:
+recover_signer:
+    // smart_contracts/common/crypto.py:44-45
+    // @subroutine
+    // def recover_signer(sig: Bytes, h: Bytes) -> Bytes:
+    proto 2 1
+    bytec_1 // ""
+    dup
+    // smart_contracts/common/crypto.py:47
+    // if sig.length != 65:
+    frame_dig -2
+    len
+    dup
+    pushint 65
+    !=
+    bz recover_signer_after_if_else@2
+    // smart_contracts/common/crypto.py:48
+    // return Bytes()
+    bytec_1 // 0x
+    frame_bury 0
+    retsub
+
+recover_signer_after_if_else@2:
+    // smart_contracts/common/crypto.py:49
+    // v = op.btoi(sig[64:65])
+    pushint 64
+    dig 1
+    dup
+    cover 2
+    >=
+    pushint 64
+    dig 2
+    uncover 2
+    select
+    dup
+    cover 2
+    cover 3
+    pushint 65
+    dig 1
+    >=
+    pushint 65
+    cover 2
+    select
+    frame_dig -2
+    cover 2
+    substring3
+    btoi
+    dup
+    frame_bury 1
+    // smart_contracts/common/crypto.py:50
+    // rec_id = UInt64(0)
+    intc_1 // 0
+    frame_bury 0
+    // smart_contracts/common/crypto.py:51
+    // if v == 28 or v == 1:
+    pushint 28
+    ==
+    bnz recover_signer_if_body@4
+    frame_dig 1
+    intc_2 // 1
+    ==
+    bz recover_signer_else_body@5
+
+recover_signer_if_body@4:
+    // smart_contracts/common/crypto.py:52
+    // rec_id = UInt64(1)
+    intc_2 // 1
+    frame_bury 0
+
+recover_signer_after_if_else@9:
+    // smart_contracts/common/crypto.py:55
+    // x, y = op.ecdsa_pk_recover(op.ECDSA.Secp256k1, h, rec_id, sig[0:32], sig[32:64])
+    intc_1 // 0
+    dig 1
+    >=
+    intc_1 // 0
+    dig 2
+    uncover 2
+    select
+    intc_3 // 32
+    dig 2
+    >=
+    intc_3 // 32
+    uncover 3
+    uncover 2
+    select
+    frame_dig -2
+    uncover 2
+    dig 2
+    substring3
+    frame_dig -2
+    uncover 2
+    uncover 3
+    substring3
+    frame_dig -1
+    frame_dig 0
+    uncover 3
+    uncover 3
+    ecdsa_pk_recover Secp256k1
+    // smart_contracts/common/crypto.py:56
+    // return op.keccak256(x + y)[12:32]
+    concat
+    keccak256
+    substring 12 32
+    frame_bury 0
+    retsub
+
+recover_signer_else_body@5:
+    // smart_contracts/common/crypto.py:53
+    // elif v != 27 and v != 0:
+    frame_dig 1
+    pushint 27
+    !=
+    bz recover_signer_after_if_else@9
+    frame_dig 1
+    bz recover_signer_after_if_else@9
+    // smart_contracts/common/crypto.py:54
+    // return Bytes()
+    bytec_1 // 0x
+    frame_bury 0
+    retsub
+
+
+// smart_contracts.onchainid.identity.Identity.create[routing]() -> void:
+create:
+    // smart_contracts/onchainid/identity.py:21
+    // @arc4.abimethod(create="require")
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_2 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    intc_1 // 0
+    getbit
+    txna ApplicationArgs 3
+    dup
+    len
+    pushint 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    swap
+    // smart_contracts/onchainid/identity_base.py:72
+    // if is_library:
+    bz create_else_body@3
+    bury 1
+    // smart_contracts/onchainid/identity_base.py:73
+    // self.can_interact.value = UInt64(0)
+    bytec 8 // "interact"
+    intc_1 // 0
+    app_global_put
+
+create_after_if_else@4:
+    // smart_contracts/onchainid/identity.py:24
+    // self.oid_implementation_authority.value = implementation_authority
+    bytec 7 // "oid_ia"
+    swap
+    app_global_put
+    // smart_contracts/onchainid/identity.py:21
+    // @arc4.abimethod(create="require")
+    intc_2 // 1
+    return
+
+create_else_body@3:
+    // smart_contracts/onchainid/identity_base.py:75
+    // assert initial_management_key.native != Global.zero_address, err.ZERO_ADDRESS
+    global ZeroAddress
+    uncover 2
+    dup
+    uncover 2
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/common/crypto.py:24
+    // return op.keccak256(word(account32))
+    callsub word
+    keccak256
+    // smart_contracts/onchainid/identity_base.py:76
+    // self.pending_key.value = address_key(initial_management_key.bytes)
+    bytec 5 // "pending_key"
+    swap
+    app_global_put
+    b create_after_if_else@4
+
+
+// smart_contracts.onchainid.identity.Identity.is_claim_valid[routing]() -> void:
+is_claim_valid:
+    // smart_contracts/onchainid/identity.py:26
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.uint256
+    txna ApplicationArgs 3
+    dup
+    intc_1 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_0 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    txna ApplicationArgs 4
+    dup
+    intc_1 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_0 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    // smart_contracts/onchainid/identity.py:29
+    // return self._recovered_signer_has_claim_key(identity, claim_topic, sig.native, data.native)
+    swap
+    extract 2 0
+    swap
+    extract 2 0
+    // smart_contracts/onchainid/identity_base.py:268
+    // h = claim_data_hash(Application(identity).address.bytes, topic.bytes, data)
+    uncover 3
+    app_params_get AppAddress
+    assert // application exists
+    // smart_contracts/common/crypto.py:36
+    // return op.keccak256(word(identity32) + topic32 + word(op.itob(96)) + abi_bytes_tail(data))
+    callsub word
+    uncover 3
+    concat
+    pushint 96
+    itob
+    callsub word
+    concat
+    // smart_contracts/common/crypto.py:17
+    // pad = (32 - data.length % 32) % 32
+    dig 1
+    len
+    dup
+    intc_3 // 32
+    %
+    intc_3 // 32
+    swap
+    -
+    intc_3 // 32
+    %
+    // smart_contracts/common/crypto.py:18
+    // return word(op.itob(data.length)) + data + op.bzero(pad)
+    swap
+    itob
+    callsub word
+    uncover 3
+    concat
+    swap
+    bzero
+    concat
+    // smart_contracts/common/crypto.py:36
+    // return op.keccak256(word(identity32) + topic32 + word(op.itob(96)) + abi_bytes_tail(data))
+    concat
+    keccak256
+    // smart_contracts/common/crypto.py:41
+    // return op.keccak256(Bytes(b"\x19Ethereum Signed Message:\n32") + h)
+    pushbytes 0x19457468657265756d205369676e6564204d6573736167653a0a3332
+    swap
+    concat
+    keccak256
+    // smart_contracts/onchainid/identity_base.py:269
+    // signer = recover_signer(sig, eth_signed_hash(h))
+    callsub recover_signer
+    dup
+    // smart_contracts/onchainid/identity_base.py:270
+    // if signer.length == 0:
+    len
+    bnz is_claim_valid_after_if_else@3
+    pop
+    // smart_contracts/onchainid/identity_base.py:271
+    // return False
+    intc_1 // 0
+
+is_claim_valid_after_inlined_smart_contracts.onchainid.identity_base.IdentityBase._recovered_signer_has_claim_key@4:
+    // smart_contracts/onchainid/identity.py:26
+    // @arc4.abimethod(readonly=True)
+    bytec_3 // 0x00
+    intc_1 // 0
+    uncover 2
+    setbit
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+is_claim_valid_after_if_else@3:
+    // smart_contracts/common/crypto.py:24
+    // return op.keccak256(word(account32))
+    callsub word
+    keccak256
+    // smart_contracts/onchainid/identity_base.py:272
+    // return self._key_has_purpose(Bytes32.from_bytes(address_key(signer)), UInt64(CLAIM))
+    pushint 3
+    callsub _key_has_purpose
+    pop
+    // smart_contracts/onchainid/identity.py:29
+    // return self._recovered_signer_has_claim_key(identity, claim_topic, sig.native, data.native)
+    b is_claim_valid_after_inlined_smart_contracts.onchainid.identity_base.IdentityBase._recovered_signer_has_claim_key@4
+
+
+// smart_contracts.onchainid.identity.Identity.implementation_authority[routing]() -> void:
+implementation_authority:
+    // smart_contracts/onchainid/identity.py:37
+    // return self.oid_implementation_authority.value
+    intc_1 // 0
+    bytec 7 // "oid_ia"
+    app_global_get_ex
+    assert // check self.oid_implementation_authority exists
+    // smart_contracts/onchainid/identity.py:35
+    // @arc4.abimethod(readonly=True)
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts.onchainid.identity.Identity.upgrade_to_authority_implementation[routing]() -> void:
+upgrade_to_authority_implementation:
+    // smart_contracts/onchainid/identity.py:41
+    // self.assert_can_interact()
+    callsub assert_can_interact
+    // smart_contracts/onchainid/identity_base.py:98
+    // return Bytes32.from_bytes(address_key(Txn.sender.bytes))
+    txn Sender
+    // smart_contracts/common/crypto.py:24
+    // return op.keccak256(word(account32))
+    callsub word
+    keccak256
+    // smart_contracts/onchainid/identity_base.py:102
+    // assert self._key_has_purpose(self.sender_key(), UInt64(MANAGEMENT)), err.NOT_MANAGER
+    intc_2 // 1
+    callsub _key_has_purpose
+    pop
+    assert // Permissions: Sender does not have management key
+    // smart_contracts/onchainid/identity.py:43
+    // ia = self.oid_implementation_authority.value
+    intc_1 // 0
+    bytec 7 // "oid_ia"
+    app_global_get_ex
+    assert // check self.oid_implementation_authority exists
+    // smart_contracts/onchainid/identity.py:44
+    // assert ia != 0, err.INVALID_IA
+    dup
+    assert // invalid Implementation Authority
+    // smart_contracts/onchainid/identity.py:45
+    // expected, exists = op.AppGlobal.get_ex_bytes(Application(ia), b"implementation")
+    pushbytes 0x696d706c656d656e746174696f6e
+    app_global_get_ex
+    // smart_contracts/onchainid/identity.py:46
+    // assert exists and incoming_program_digest() == expected, err.NOT_IA_VERSION
+    bz upgrade_to_authority_implementation_bool_false@4
+    // smart_contracts/common/authority.py:35
+    // acc = Bytes()
+    bytec_1 // 0x
+    swap
+    // smart_contracts/common/authority.py:36
+    // for i in urange(Txn.num_approval_program_pages):
+    txn NumApprovalProgramPages
+    cover 2
+    intc_1 // 0
+
+upgrade_to_authority_implementation_for_header@7:
+    // smart_contracts/common/authority.py:36
+    // for i in urange(Txn.num_approval_program_pages):
+    dup
+    dig 4
+    <
+    bz upgrade_to_authority_implementation_after_for@9
+    // smart_contracts/common/authority.py:37
+    // acc += op.sha512_256(Txn.approval_program_pages(i))
+    dup
+    txnas ApprovalProgramPages
+    sha512_256
+    uncover 3
+    swap
+    concat
+    cover 2
+    // smart_contracts/common/authority.py:36
+    // for i in urange(Txn.num_approval_program_pages):
+    intc_2 // 1
+    +
+    b upgrade_to_authority_implementation_for_header@7
+
+upgrade_to_authority_implementation_after_for@9:
+    pop
+    uncover 2
+    pop
+    // smart_contracts/common/authority.py:38
+    // return op.sha512_256(acc)
+    swap
+    sha512_256
+    // smart_contracts/onchainid/identity.py:46
+    // assert exists and incoming_program_digest() == expected, err.NOT_IA_VERSION
+    dig 1
+    ==
+    bz upgrade_to_authority_implementation_bool_false@4
+    intc_2 // 1
+
+upgrade_to_authority_implementation_bool_merge@5:
+    // smart_contracts/onchainid/identity.py:46
+    // assert exists and incoming_program_digest() == expected, err.NOT_IA_VERSION
+    assert // program is not the implementation authority version
+    // smart_contracts/onchainid/identity.py:47
+    // arc4.emit("Upgraded(byte[32])", Bytes32.from_bytes(expected))
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid size
+    pushbytes 0x7be785ad // method "Upgraded(byte[32])"
+    swap
+    concat
+    log
+    // smart_contracts/onchainid/identity.py:39
+    // @arc4.abimethod(allow_actions=["UpdateApplication"])
+    intc_2 // 1
+    return
+
+upgrade_to_authority_implementation_bool_false@4:
+    intc_1 // 0
+    b upgrade_to_authority_implementation_bool_merge@5
+
+
+// smart_contracts.onchainid.identity_base.IdentityBase.initialize[routing]() -> void:
+initialize:
+    // smart_contracts/onchainid/identity_base.py:81
+    // assert self.pending_key.value.length == 32, err.ALREADY_INITIALIZED
+    intc_1 // 0
+    bytec 5 // "pending_key"
+    app_global_get_ex
+    assert // check self.pending_key exists
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // already initialized
+    // smart_contracts/onchainid/identity_base.py:83
+    // self.pending_key.value = Bytes()
+    bytec 5 // "pending_key"
+    bytec_1 // 0x
+    app_global_put
+    // smart_contracts/onchainid/identity_base.py:84
+    // self._store_key(key, UInt64(MANAGEMENT), UInt64(1))
+    intc_2 // 1
+    dup
+    callsub _store_key
+    pop
+    // smart_contracts/onchainid/identity_base.py:78
+    // @arc4.abimethod
+    intc_2 // 1
+    return
+
+
+// smart_contracts.onchainid.identity_base.IdentityBase.add_key[routing]() -> void:
+add_key:
+    // smart_contracts/onchainid/identity_base.py:166
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    len
+    pushint 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 3
+    dup
+    len
+    pushint 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/onchainid/identity_base.py:168
+    // self.assert_can_interact()
+    callsub assert_can_interact
+    // smart_contracts/onchainid/identity_base.py:98
+    // return Bytes32.from_bytes(address_key(Txn.sender.bytes))
+    txn Sender
+    // smart_contracts/common/crypto.py:24
+    // return op.keccak256(word(account32))
+    callsub word
+    keccak256
+    // smart_contracts/onchainid/identity_base.py:102
+    // assert self._key_has_purpose(self.sender_key(), UInt64(MANAGEMENT)), err.NOT_MANAGER
+    intc_2 // 1
+    callsub _key_has_purpose
+    pop
+    assert // Permissions: Sender does not have management key
+    // smart_contracts/onchainid/identity_base.py:170
+    // self._store_key(key, purpose, key_type)
+    callsub _store_key
+    pop
+    // smart_contracts/onchainid/identity_base.py:166
+    // @arc4.abimethod
+    bytec 9 // 0x151f7c7580
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts.onchainid.identity_base.IdentityBase.remove_key[routing]() -> void:
+remove_key:
+    // smart_contracts/onchainid/identity_base.py:173
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    len
+    pushint 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/onchainid/identity_base.py:175
+    // self.assert_can_interact()
+    callsub assert_can_interact
+    // smart_contracts/onchainid/identity_base.py:98
+    // return Bytes32.from_bytes(address_key(Txn.sender.bytes))
+    txn Sender
+    // smart_contracts/common/crypto.py:24
+    // return op.keccak256(word(account32))
+    callsub word
+    keccak256
+    // smart_contracts/onchainid/identity_base.py:102
+    // assert self._key_has_purpose(self.sender_key(), UInt64(MANAGEMENT)), err.NOT_MANAGER
+    intc_2 // 1
+    callsub _key_has_purpose
+    pop
+    assert // Permissions: Sender does not have management key
+    // smart_contracts/onchainid/identity_base.py:177
+    // self._remove_key(key, purpose)
+    callsub _remove_key
+    pop
+    // smart_contracts/onchainid/identity_base.py:173
+    // @arc4.abimethod
+    bytec 9 // 0x151f7c7580
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts.onchainid.identity_base.IdentityBase.get_key[routing]() -> void:
+get_key:
+    // smart_contracts/onchainid/identity_base.py:180
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dupn 2
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/onchainid/identity_base.py:182
+    // purposes = self.key_purposes.get(key, default=arc4.DynamicArray[arc4.UInt64]()).copy()
+    bytec 4 // 0x6b
+    dig 1
+    concat
+    dup
+    box_get
+    bytec_2 // 0x0000
+    cover 2
+    select
+    cover 3
+    // smart_contracts/onchainid/identity_base.py:183
+    // key_type = self.key_types.get(key, default=UInt64(0))
+    bytec 10 // 0x74
+    uncover 2
+    concat
+    box_get
+    swap
+    btoi
+    intc_1 // 0
+    swap
+    uncover 2
+    select
+    swap
+    // smart_contracts/onchainid/identity_base.py:184
+    // stored = key.copy() if key in self.key_purposes else Bytes32.from_bytes(op.bzero(32))
+    box_len
+    bury 1
+    bz get_key_ternary_false@3
+    swap
+
+get_key_ternary_merge@4:
+    // smart_contracts/onchainid/identity_base.py:185
+    // return arc4.Tuple((purposes.copy(), arc4.UInt64(key_type), stored.copy()))
+    swap
+    itob
+    pushbytes 0x002a
+    swap
+    concat
+    swap
+    concat
+    swap
+    concat
+    // smart_contracts/onchainid/identity_base.py:180
+    // @arc4.abimethod(readonly=True)
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+get_key_ternary_false@3:
+    bury 1
+    // smart_contracts/onchainid/identity_base.py:184
+    // stored = key.copy() if key in self.key_purposes else Bytes32.from_bytes(op.bzero(32))
+    intc_3 // 32
+    bzero
+    b get_key_ternary_merge@4
+
+
+// smart_contracts.onchainid.identity_base.IdentityBase.get_key_purposes[routing]() -> void:
+get_key_purposes:
+    // smart_contracts/onchainid/identity_base.py:187
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/onchainid/identity_base.py:189
+    // return self.key_purposes.get(key, default=arc4.DynamicArray[arc4.UInt64]()).copy()
+    bytec 4 // 0x6b
+    swap
+    concat
+    box_get
+    bytec_2 // 0x0000
+    cover 2
+    select
+    // smart_contracts/onchainid/identity_base.py:187
+    // @arc4.abimethod(readonly=True)
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts.onchainid.identity_base.IdentityBase.get_keys_by_purpose[routing]() -> void:
+get_keys_by_purpose:
+    // smart_contracts/onchainid/identity_base.py:191
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/onchainid/identity_base.py:193
+    // return self.keys_by_purpose.get(purpose, default=arc4.DynamicArray[Bytes32]()).copy()
+    itob
+    bytec 11 // 0x70
+    swap
+    concat
+    box_get
+    bytec_2 // 0x0000
+    cover 2
+    select
+    // smart_contracts/onchainid/identity_base.py:191
+    // @arc4.abimethod(readonly=True)
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts.onchainid.identity_base.IdentityBase.key_has_purpose[routing]() -> void:
+key_has_purpose:
+    // smart_contracts/onchainid/identity_base.py:195
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    len
+    pushint 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/onchainid/identity_base.py:197
+    // return self._key_has_purpose(key, purpose)
+    callsub _key_has_purpose
+    pop
+    // smart_contracts/onchainid/identity_base.py:195
+    // @arc4.abimethod(readonly=True)
+    bytec_3 // 0x00
+    intc_1 // 0
+    uncover 2
+    setbit
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts.onchainid.identity_base.IdentityBase.add_claim[routing]() -> void:
+add_claim:
+    // smart_contracts/onchainid/identity_base.py:241
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.uint256
+    txna ApplicationArgs 2
+    dup
+    len
+    pushint 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    txna ApplicationArgs 3
+    dup
+    len
+    pushint 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    txna ApplicationArgs 4
+    dup
+    intc_1 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_0 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    txna ApplicationArgs 5
+    dup
+    intc_1 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_0 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    txna ApplicationArgs 6
+    dup
+    intc_1 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_0 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    // smart_contracts/onchainid/identity_base.py:244
+    // self.assert_can_interact()
+    callsub assert_can_interact
+    // smart_contracts/onchainid/identity_base.py:98
+    // return Bytes32.from_bytes(address_key(Txn.sender.bytes))
+    txn Sender
+    // smart_contracts/common/crypto.py:24
+    // return op.keccak256(word(account32))
+    callsub word
+    keccak256
+    // smart_contracts/onchainid/identity_base.py:106
+    // assert self._key_has_purpose(self.sender_key(), UInt64(CLAIM)), err.NOT_CLAIM_KEY
+    pushint 3
+    callsub _key_has_purpose
+    pop
+    assert // Permissions: Sender does not have claim signer key
+    // smart_contracts/onchainid/identity_base.py:246
+    // return self._store_claim(topic, scheme, issuer, signature, data, uri)
+    callsub _store_claim
+    popn 2
+    // smart_contracts/onchainid/identity_base.py:241
+    // @arc4.abimethod
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts.onchainid.identity_base.IdentityBase.remove_claim[routing]() -> void:
+remove_claim:
+    // smart_contracts/onchainid/identity_base.py:248
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/onchainid/identity_base.py:250
+    // self.assert_can_interact()
+    callsub assert_can_interact
+    // smart_contracts/onchainid/identity_base.py:98
+    // return Bytes32.from_bytes(address_key(Txn.sender.bytes))
+    txn Sender
+    // smart_contracts/common/crypto.py:24
+    // return op.keccak256(word(account32))
+    callsub word
+    keccak256
+    // smart_contracts/onchainid/identity_base.py:106
+    // assert self._key_has_purpose(self.sender_key(), UInt64(CLAIM)), err.NOT_CLAIM_KEY
+    pushint 3
+    callsub _key_has_purpose
+    pop
+    assert // Permissions: Sender does not have claim signer key
+    // smart_contracts/onchainid/identity_base.py:252
+    // self._remove_claim(claim_id)
+    callsub _remove_claim
+    pop
+    // smart_contracts/onchainid/identity_base.py:248
+    // @arc4.abimethod
+    bytec 9 // 0x151f7c7580
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts.onchainid.identity_base.IdentityBase.get_claim[routing]() -> void:
+get_claim:
+    // smart_contracts/onchainid/identity_base.py:255
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/onchainid/identity_base.py:257
+    // if claim_id in self.claims:
+    bytec 12 // 0x63
+    swap
+    concat
+    dup
+    box_len
+    bury 1
+    bz get_claim_after_if_else@3
+    // smart_contracts/onchainid/identity_base.py:258-259
+    // c = self.claims[claim_id].copy()
+    // return ClaimTuple((c.topic, c.scheme, c.issuer, c.signature.copy(), c.data.copy(), c.uri))
+    dup
+    intc_1 // 0
+    intc_3 // 32
+    box_extract // on error: index out of bounds
+    dig 1
+    intc_3 // 32
+    pushint 8
+    box_extract // on error: index out of bounds
+    dig 2
+    pushints 40 8
+    box_extract // on error: index out of bounds
+    dig 3
+    pushint 54
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_0 // 2
+    +
+    dig 4
+    pushint 54
+    uncover 2
+    box_extract
+    dig 4
+    pushint 50
+    intc_0 // 2
+    box_extract
+    btoi
+    dig 5
+    dig 1
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_0 // 2
+    +
+    dig 6
+    cover 2
+    box_extract
+    dig 5
+    pushint 52
+    intc_0 // 2
+    box_extract
+    btoi
+    dig 6
+    dig 1
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_0 // 2
+    +
+    uncover 7
+    cover 2
+    box_extract
+    // smart_contracts/onchainid/identity_base.py:259
+    // return ClaimTuple((c.topic, c.scheme, c.issuer, c.signature.copy(), c.data.copy(), c.uri))
+    uncover 5
+    uncover 5
+    concat
+    uncover 4
+    concat
+    bytec 20 // 0x0036
+    concat
+    dig 3
+    len
+    pushint 54
+    +
+    dup
+    itob
+    extract 6 2
+    uncover 2
+    swap
+    concat
+    dig 3
+    len
+    uncover 2
+    +
+    itob
+    extract 6 2
+    concat
+    uncover 3
+    concat
+    uncover 2
+    concat
+    swap
+    concat
+
+get_claim_after_inlined_smart_contracts.onchainid.identity_base.IdentityBase.get_claim@4:
+    // smart_contracts/onchainid/identity_base.py:255
+    // @arc4.abimethod(readonly=True)
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+get_claim_after_if_else@3:
+    pop
+    // smart_contracts/onchainid/identity_base.py:260
+    // return ClaimTuple((arc4.UInt256(0), arc4.UInt64(0), arc4.UInt64(0), arc4.DynamicBytes(), arc4.DynamicBytes(), arc4.String("")))
+    pushbytes 0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000360038003a000000000000
+    // smart_contracts/onchainid/identity_base.py:255
+    // @arc4.abimethod(readonly=True)
+    b get_claim_after_inlined_smart_contracts.onchainid.identity_base.IdentityBase.get_claim@4
+
+
+// smart_contracts.onchainid.identity_base.IdentityBase.get_claim_ids_by_topic[routing]() -> void:
+get_claim_ids_by_topic:
+    // smart_contracts/onchainid/identity_base.py:262
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.uint256
+    // smart_contracts/onchainid/identity_base.py:264
+    // return self.claims_by_topic.get(topic, default=arc4.DynamicArray[Bytes32]()).copy()
+    bytec 13 // 0x73
+    swap
+    concat
+    box_get
+    bytec_2 // 0x0000
+    cover 2
+    select
+    // smart_contracts/onchainid/identity_base.py:262
+    // @arc4.abimethod(readonly=True)
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts.onchainid.identity_base.IdentityBase.get_recovered_address[routing]() -> void:
+get_recovered_address:
+    // smart_contracts/onchainid/identity_base.py:274
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    intc_1 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_0 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/onchainid/identity_base.py:277
+    // signer = recover_signer(sig.native, data_hash.bytes)
+    swap
+    extract 2 0
+    swap
+    callsub recover_signer
+    dup
+    // smart_contracts/onchainid/identity_base.py:278
+    // return arc4.StaticArray[arc4.Byte, typing.Literal[20]].from_bytes(signer if signer.length == 20 else op.bzero(20))
+    len
+    pushint 20
+    ==
+    bz get_recovered_address_ternary_false@3
+
+get_recovered_address_ternary_merge@4:
+    // smart_contracts/onchainid/identity_base.py:274
+    // @arc4.abimethod(readonly=True)
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+get_recovered_address_ternary_false@3:
+    pop
+    // smart_contracts/onchainid/identity_base.py:278
+    // return arc4.StaticArray[arc4.Byte, typing.Literal[20]].from_bytes(signer if signer.length == 20 else op.bzero(20))
+    pushint 20
+    bzero
+    b get_recovered_address_ternary_merge@4
+
+
+// smart_contracts.onchainid.identity_base.IdentityBase.execute[routing]() -> void:
+execute:
+    intc_1 // 0
+    bytec_1 // ""
+    // smart_contracts/onchainid/identity_base.py:282
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    len
+    pushint 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 2
+    dup
+    cover 2
+    dup
+    intc_1 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 2
+    intc_0 // 2
+    *
+    swap
+    dup
+    len
+    cover 2
+    extract 2 0
+    intc_1 // 0
+
+execute_for_header@1:
+    // smart_contracts/onchainid/identity_base.py:282
+    // @arc4.abimethod
+    dup
+    dig 5
+    <
+    bz execute_after_for@4
+    dup
+    intc_0 // 2
+    *
+    dig 2
+    dup
+    uncover 2
+    extract_uint16 // on error: invalid array encoding
+    dup
+    uncover 5
+    dup
+    cover 4
+    ==
+    assert // invalid tail pointer for (len+(len+uint8[])[])
+    dig 1
+    len
+    substring3
+    intc_1 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_0 // 2
+    +
+    +
+    cover 2
+    intc_2 // 1
+    +
+    b execute_for_header@1
+
+execute_after_for@4:
+    popn 2
+    uncover 2
+    pop
+    // smart_contracts/onchainid/identity_base.py:282
+    // @arc4.abimethod
+    intc_0 // 2
+    +
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.dynamic_array<arc4.uint8>>
+    // smart_contracts/onchainid/identity_base.py:284
+    // self.assert_can_interact()
+    callsub assert_can_interact
+    // smart_contracts/onchainid/identity_base.py:285
+    // nonce = self.execution_nonce.value
+    intc_1 // 0
+    bytec 6 // "nonce"
+    app_global_get_ex
+    swap
+    dup
+    cover 2
+    bury 6
+    assert // check self.execution_nonce exists
+    // smart_contracts/onchainid/identity_base.py:286
+    // self.executions[nonce] = Execution(to=arc4.UInt64(to), app_args=app_args.copy(), approved=arc4.Bool(False), executed=arc4.Bool(False))
+    uncover 3
+    dup
+    cover 2
+    pushbytes 0x000b00
+    concat
+    uncover 4
+    dup
+    cover 4
+    concat
+    dig 1
+    itob
+    dup
+    cover 5
+    pushbytes 0x78
+    dig 1
+    concat
+    dup
+    box_del
+    pop
+    uncover 2
+    box_put
+    // smart_contracts/onchainid/identity_base.py:287
+    // self.execution_nonce.value = nonce + 1
+    swap
+    intc_2 // 1
+    +
+    bytec 6 // "nonce"
+    swap
+    app_global_put
+    // smart_contracts/onchainid/identity_base.py:288
+    // arc4.emit("ExecutionRequested(uint64,uint64,byte[][])", arc4.UInt64(nonce), arc4.UInt64(to), app_args)
+    swap
+    concat
+    bytec 21 // 0x0012
+    concat
+    swap
+    concat
+    pushbytes 0x770db19f // method "ExecutionRequested(uint64,uint64,byte[][])"
+    swap
+    concat
+    log
+    // smart_contracts/onchainid/identity_base.py:98
+    // return Bytes32.from_bytes(address_key(Txn.sender.bytes))
+    txn Sender
+    // smart_contracts/common/crypto.py:24
+    // return op.keccak256(word(account32))
+    callsub word
+    keccak256
+    // smart_contracts/onchainid/identity_base.py:290
+    // if self._key_has_purpose(key, UInt64(MANAGEMENT)):
+    intc_2 // 1
+    callsub _key_has_purpose
+    bury 5
+    bz execute_else_body@7
+    bury 1
+    // smart_contracts/onchainid/identity_base.py:291
+    // _done = self._approve(nonce, True)
+    dig 1
+    intc_2 // 1
+    callsub _approve
+    pop
+
+execute_after_if_else@11:
+    // smart_contracts/onchainid/identity_base.py:282
+    // @arc4.abimethod
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+execute_else_body@7:
+    // smart_contracts/onchainid/identity_base.py:292
+    // elif to != Global.current_application_id.id and self._key_has_purpose(key, UInt64(ACTION)):
+    global CurrentApplicationID
+    uncover 2
+    !=
+    bz execute_after_if_else@11
+    dig 2
+    intc_0 // 2
+    callsub _key_has_purpose
+    pop
+    bz execute_after_if_else@11
+    // smart_contracts/onchainid/identity_base.py:293
+    // _done = self._approve(nonce, True)
+    dig 1
+    intc_2 // 1
+    callsub _approve
+    pop
+    b execute_after_if_else@11
+
+
+// smart_contracts.onchainid.identity_base.IdentityBase.approve[routing]() -> void:
+approve:
+    // smart_contracts/onchainid/identity_base.py:296
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_2 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    intc_1 // 0
+    getbit
+    // smart_contracts/onchainid/identity_base.py:298
+    // self.assert_can_interact()
+    callsub assert_can_interact
+    // smart_contracts/onchainid/identity_base.py:299
+    // return self._approve(id, approve)
+    callsub _approve
+    // smart_contracts/onchainid/identity_base.py:296
+    // @arc4.abimethod
+    bytec_3 // 0x00
+    intc_1 // 0
+    uncover 2
+    setbit
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_2 // 1
+    return
+
+
+// smart_contracts.onchainid.identity_base.IdentityBase.assert_can_interact() -> void:
+assert_can_interact:
+    // smart_contracts/onchainid/identity_base.py:94
+    // assert self.can_interact.value == 1, err.LIBRARY_FORBIDDEN
+    intc_1 // 0
+    bytec 8 // "interact"
+    app_global_get_ex
+    assert // check self.can_interact exists
+    intc_2 // 1
+    ==
+    assert // Interacting with the library contract is forbidden.
+    retsub
+
+
+// smart_contracts.onchainid.identity_base.IdentityBase._key_has_purpose(key: bytes, purpose: uint64) -> uint64, bytes:
+_key_has_purpose:
+    // smart_contracts/onchainid/identity_base.py:110-111
+    // @subroutine
+    // def _key_has_purpose(self, key: Bytes32, purpose: UInt64) -> bool:
+    proto 2 2
+    bytec_1 // ""
+    // smart_contracts/onchainid/identity_base.py:112
+    // if key not in self.key_purposes:
+    bytec 4 // 0x6b
+    frame_dig -2
+    concat
+    dup
+    box_len
+    bury 1
+    bnz _key_has_purpose_after_if_else@2
+    // smart_contracts/onchainid/identity_base.py:113
+    // return False
+    intc_1 // 0
+    frame_dig -2
+    uncover 3
+    uncover 3
+    retsub
+
+_key_has_purpose_after_if_else@2:
+    // smart_contracts/onchainid/identity_base.py:114
+    // for p in self.key_purposes[key]:
+    dup
+    intc_1 // 0
+    intc_0 // 2
+    box_extract
+    btoi
+    swap
+    intc_1 // 0
+
+_key_has_purpose_for_header@3:
+    // smart_contracts/onchainid/identity_base.py:114
+    // for p in self.key_purposes[key]:
+    dup
+    dig 3
+    <
+    bz _key_has_purpose_after_for@9
+    dup
+    pushint 8
+    *
+    intc_0 // 2
+    +
+    dig 2
+    swap
+    pushint 8
+    box_extract // on error: index out of bounds
+    // smart_contracts/onchainid/identity_base.py:115
+    // if p.native == MANAGEMENT or p.native == purpose:
+    btoi
+    dup
+    frame_bury 0
+    intc_2 // 1
+    ==
+    bnz _key_has_purpose_if_body@6
+    frame_dig 0
+    frame_dig -1
+    ==
+    bz _key_has_purpose_after_if_else@7
+
+_key_has_purpose_if_body@6:
+    // smart_contracts/onchainid/identity_base.py:116
+    // return True
+    intc_2 // 1
+    frame_dig -2
+    frame_bury 1
+    frame_bury 0
+    retsub
+
+_key_has_purpose_after_if_else@7:
+    intc_2 // 1
+    +
+    b _key_has_purpose_for_header@3
+
+_key_has_purpose_after_for@9:
+    // smart_contracts/onchainid/identity_base.py:117
+    // return False
+    intc_1 // 0
+    frame_dig -2
+    frame_bury 1
+    frame_bury 0
+    retsub
+
+
+// smart_contracts.onchainid.identity_base.IdentityBase._store_key(key: bytes, purpose: uint64, key_type: uint64) -> bytes:
+_store_key:
+    // smart_contracts/onchainid/identity_base.py:119-120
+    // @subroutine
+    // def _store_key(self, key: Bytes32, purpose: UInt64, key_type: UInt64) -> None:
+    proto 3 1
+    // smart_contracts/onchainid/identity_base.py:121
+    // if key in self.key_purposes:
+    bytec 4 // 0x6b
+    frame_dig -3
+    concat
+    dup
+    box_len
+    bury 1
+    bz _store_key_else_body@6
+    // smart_contracts/onchainid/identity_base.py:122
+    // purposes = self.key_purposes.get(key, default=arc4.DynamicArray[arc4.UInt64]()).copy()
+    dup
+    box_get
+    bytec_2 // 0x0000
+    cover 2
+    select
+    dup
+    cover 2
+    // smart_contracts/onchainid/identity_base.py:123
+    // for p in purposes:
+    intc_1 // 0
+    extract_uint16 // on error: invalid array length header
+    swap
+    intc_1 // 0
+
+_store_key_for_header@2:
+    // smart_contracts/onchainid/identity_base.py:123
+    // for p in purposes:
+    dup
+    dig 3
+    <
+    bz _store_key_after_for@5
+    dig 3
+    extract 2 0
+    dig 1
+    pushint 8
+    *
+    // smart_contracts/onchainid/identity_base.py:124
+    // assert p.native != purpose, err.KEY_HAS_PURPOSE
+    extract_uint64
+    frame_dig -2
+    !=
+    assert // Conflict: Key already has purpose
+    intc_2 // 1
+    +
+    b _store_key_for_header@2
+
+_store_key_after_for@5:
+    pop
+    // smart_contracts/onchainid/identity_base.py:125
+    // purposes.append(arc4.UInt64(purpose))
+    frame_dig -2
+    itob
+    uncover 2
+    // smart_contracts/onchainid/identity_base.py:125
+    // purposes.append(arc4.UInt64(purpose))
+    intc_2 // 1
+    +
+    itob
+    extract 6 0
+    uncover 3
+    swap
+    replace2 0
+    swap
+    concat
+    // smart_contracts/onchainid/identity_base.py:126
+    // del self.key_purposes[key]
+    swap
+    dup
+    box_del
+    pop
+    // smart_contracts/onchainid/identity_base.py:127
+    // self.key_purposes[key] = purposes.copy()
+    dup
+    box_del
+    pop
+    swap
+    box_put
+
+_store_key_after_if_else@7:
+    // smart_contracts/onchainid/identity_base.py:131
+    // listed = self.keys_by_purpose.get(purpose, default=arc4.DynamicArray[Bytes32]()).copy()
+    frame_dig -2
+    itob
+    dup
+    bytec 11 // 0x70
+    swap
+    concat
+    dupn 2
+    box_get
+    bytec_2 // 0x0000
+    cover 2
+    select
+    dup
+    intc_1 // 0
+    extract_uint16
+    // smart_contracts/onchainid/identity_base.py:132
+    // listed.append(key.copy())
+    intc_2 // 1
+    +
+    itob
+    extract 6 0
+    replace2 0
+    frame_dig -3
+    concat
+    swap
+    // smart_contracts/onchainid/identity_base.py:133
+    // if purpose in self.keys_by_purpose:
+    box_len
+    bury 1
+    bz _store_key_after_if_else@9
+    // smart_contracts/onchainid/identity_base.py:134
+    // del self.keys_by_purpose[purpose]
+    dig 1
+    box_del
+    pop
+
+_store_key_after_if_else@9:
+    // smart_contracts/onchainid/identity_base.py:135
+    // self.keys_by_purpose[purpose] = listed.copy()
+    swap
+    dup
+    box_del
+    pop
+    swap
+    box_put
+    // smart_contracts/onchainid/identity_base.py:136
+    // arc4.emit("KeyAdded(byte[32],uint64,uint64)", key, arc4.UInt64(purpose), arc4.UInt64(key_type))
+    frame_dig -1
+    itob
+    frame_dig -3
+    uncover 2
+    concat
+    swap
+    concat
+    pushbytes 0x555572ec // method "KeyAdded(byte[32],uint64,uint64)"
+    swap
+    concat
+    log
+    frame_dig -3
+    retsub
+
+_store_key_else_body@6:
+    // smart_contracts/onchainid/identity_base.py:129
+    // self.key_purposes[key] = arc4.DynamicArray(arc4.UInt64(purpose))
+    frame_dig -2
+    itob
+    pushbytes 0x0001
+    swap
+    concat
+    swap
+    dup
+    box_del
+    pop
+    swap
+    box_put
+    // smart_contracts/onchainid/identity_base.py:130
+    // self.key_types[key] = key_type
+    bytec 10 // 0x74
+    frame_dig -3
+    concat
+    frame_dig -1
+    itob
+    box_put
+    b _store_key_after_if_else@7
+
+
+// smart_contracts.onchainid.identity_base.IdentityBase._remove_key(key: bytes, purpose: uint64) -> bytes:
+_remove_key:
+    // smart_contracts/onchainid/identity_base.py:138-139
+    // @subroutine
+    // def _remove_key(self, key: Bytes32, purpose: UInt64) -> None:
+    proto 2 1
+    intc_1 // 0
+    dupn 2
+    bytec_1 // ""
+    // smart_contracts/onchainid/identity_base.py:140
+    // assert key in self.key_purposes, err.KEY_NOT_REGISTERED
+    bytec 4 // 0x6b
+    frame_dig -2
+    concat
+    dupn 2
+    box_len
+    bury 1
+    assert // NonExisting: Key isn't registered
+    // smart_contracts/onchainid/identity_base.py:142
+    // kept = arc4.DynamicArray[arc4.UInt64]()
+    bytec_2 // 0x0000
+    swap
+    // smart_contracts/onchainid/identity_base.py:143
+    // found = False
+    intc_1 // 0
+    cover 3
+    // smart_contracts/onchainid/identity_base.py:144
+    // for p in purposes:
+    intc_1 // 0
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_1 // 0
+
+_remove_key_for_header@1:
+    // smart_contracts/onchainid/identity_base.py:144
+    // for p in purposes:
+    dup
+    dig 2
+    <
+    bz _remove_key_after_for@7
+    dup
+    pushint 8
+    *
+    intc_0 // 2
+    +
+    dig 4
+    swap
+    pushint 8
+    box_extract // on error: index out of bounds
+    dup
+    // smart_contracts/onchainid/identity_base.py:145
+    // if p.native == purpose:
+    btoi
+    frame_dig -1
+    ==
+    bz _remove_key_else_body@4
+    pop
+    // smart_contracts/onchainid/identity_base.py:146
+    // found = True
+    intc_2 // 1
+    frame_bury 4
+
+_remove_key_after_if_else@5:
+    intc_2 // 1
+    +
+    b _remove_key_for_header@1
+
+_remove_key_else_body@4:
+    uncover 3
+    dup
+    intc_1 // 0
+    extract_uint16
+    // smart_contracts/onchainid/identity_base.py:148
+    // kept.append(p)
+    intc_2 // 1
+    +
+    itob
+    extract 6 0
+    replace2 0
+    swap
+    concat
+    cover 2
+    b _remove_key_after_if_else@5
+
+_remove_key_after_for@7:
+    popn 2
+    // smart_contracts/onchainid/identity_base.py:149
+    // assert found, err.KEY_NO_PURPOSE
+    frame_dig 4
+    assert // NonExisting: Key doesn't have such purpose
+    // smart_contracts/onchainid/identity_base.py:150
+    // key_type = self.key_types.get(key, default=UInt64(0))
+    bytec 10 // 0x74
+    frame_dig -2
+    concat
+    dup
+    box_get
+    swap
+    btoi
+    intc_1 // 0
+    swap
+    uncover 2
+    select
+    frame_bury 3
+    // smart_contracts/onchainid/identity_base.py:151
+    // del self.key_purposes[key]
+    dig 2
+    box_del
+    pop
+    // smart_contracts/onchainid/identity_base.py:152
+    // if kept.length == 0:
+    dig 1
+    intc_1 // 0
+    extract_uint16 // on error: invalid array length header
+    bnz _remove_key_else_body@9
+    bury 1
+    bury 1
+    // smart_contracts/onchainid/identity_base.py:153
+    // del self.key_types[key]
+    box_del
+    pop
+
+_remove_key_after_if_else@10:
+    // smart_contracts/onchainid/identity_base.py:156
+    // listed = self.keys_by_purpose[purpose].copy()
+    frame_dig -1
+    itob
+    dup
+    bytec 11 // 0x70
+    swap
+    concat
+    dup
+    frame_bury 0
+    // smart_contracts/onchainid/identity_base.py:157
+    // rest = arc4.DynamicArray[Bytes32]()
+    bytec_2 // 0x0000
+    frame_bury 2
+    // smart_contracts/onchainid/identity_base.py:158
+    // for i in urange(listed.length):
+    intc_1 // 0
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_1 // 0
+
+_remove_key_for_header@11:
+    // smart_contracts/onchainid/identity_base.py:158
+    // for i in urange(listed.length):
+    dup
+    dig 2
+    <
+    bz _remove_key_after_for@16
+    // smart_contracts/onchainid/identity_base.py:159
+    // if listed[i] != key:
+    dup
+    intc_3 // 32
+    *
+    intc_0 // 2
+    +
+    frame_dig 0
+    swap
+    intc_3 // 32
+    box_extract // on error: index out of bounds
+    dup
+    frame_bury 1
+    frame_dig -2
+    !=
+    bz _remove_key_after_if_else@14
+    frame_dig 2
+    dup
+    intc_1 // 0
+    extract_uint16
+    // smart_contracts/onchainid/identity_base.py:160
+    // rest.append(listed[i].copy())
+    intc_2 // 1
+    +
+    itob
+    extract 6 0
+    replace2 0
+    frame_dig 1
+    concat
+    frame_bury 2
+
+_remove_key_after_if_else@14:
+    // smart_contracts/onchainid/identity_base.py:158
+    // for i in urange(listed.length):
+    intc_2 // 1
+    +
+    b _remove_key_for_header@11
+
+_remove_key_after_for@16:
+    popn 2
+    // smart_contracts/onchainid/identity_base.py:161
+    // del self.keys_by_purpose[purpose]
+    frame_dig 0
+    box_del
+    pop
+    // smart_contracts/onchainid/identity_base.py:162
+    // if rest.length > 0:
+    frame_dig 2
+    intc_1 // 0
+    extract_uint16 // on error: invalid array length header
+    bz _remove_key_after_if_else@18
+    // smart_contracts/onchainid/identity_base.py:163
+    // self.keys_by_purpose[purpose] = rest.copy()
+    frame_dig 0
+    dup
+    box_del
+    pop
+    frame_dig 2
+    box_put
+
+_remove_key_after_if_else@18:
+    // smart_contracts/onchainid/identity_base.py:164
+    // arc4.emit("KeyRemoved(byte[32],uint64,uint64)", key, arc4.UInt64(purpose), arc4.UInt64(key_type))
+    frame_dig 3
+    itob
+    frame_dig -2
+    uncover 2
+    concat
+    swap
+    concat
+    pushbytes 0xe443778e // method "KeyRemoved(byte[32],uint64,uint64)"
+    swap
+    concat
+    log
+    frame_dig -2
+    frame_bury 0
+    retsub
+
+_remove_key_else_body@9:
+    pop
+    // smart_contracts/onchainid/identity_base.py:155
+    // self.key_purposes[key] = kept.copy()
+    swap
+    dup
+    box_del
+    pop
+    swap
+    box_put
+    b _remove_key_after_if_else@10
+
+
+// smart_contracts.onchainid.identity_base.IdentityBase._store_claim(topic: bytes, scheme: bytes, issuer: bytes, signature: bytes, data: bytes, uri: bytes) -> bytes, bytes, bytes:
+_store_claim:
+    // smart_contracts/onchainid/identity_base.py:201-202
+    // @subroutine
+    // def _store_claim(self, topic: arc4.UInt256, scheme: arc4.UInt64, issuer: arc4.UInt64, signature: arc4.DynamicBytes,
+    proto 6 3
+    bytec_1 // ""
+    // smart_contracts/onchainid/identity_base.py:204
+    // if issuer.native != Global.current_application_id.id:
+    frame_dig -4
+    btoi
+    dup
+    global CurrentApplicationID
+    !=
+    bz _store_claim_after_if_else@3
+    // smart_contracts/onchainid/identity_base.py:205-206
+    // valid, _t = arc4.abi_call(IIdentity.is_claim_valid, arc4.UInt64(Global.current_application_id.id), topic, signature,
+    //                           data, app_id=issuer.native, fee=0)
+    itxn_begin
+    // smart_contracts/onchainid/identity_base.py:205
+    // valid, _t = arc4.abi_call(IIdentity.is_claim_valid, arc4.UInt64(Global.current_application_id.id), topic, signature,
+    global CurrentApplicationID
+    itob
+    dig 1
+    itxn_field ApplicationID
+    bytec 15 // method "is_claim_valid(uint64,uint256,byte[],byte[])bool"
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    frame_dig -6
+    itxn_field ApplicationArgs
+    frame_dig -3
+    itxn_field ApplicationArgs
+    frame_dig -2
+    itxn_field ApplicationArgs
+    // smart_contracts/onchainid/identity_base.py:205-206
+    // valid, _t = arc4.abi_call(IIdentity.is_claim_valid, arc4.UInt64(Global.current_application_id.id), topic, signature,
+    //                           data, app_id=issuer.native, fee=0)
+    pushint 6 // appl
+    itxn_field TypeEnum
+    // smart_contracts/onchainid/identity_base.py:206
+    // data, app_id=issuer.native, fee=0)
+    intc_1 // 0
+    itxn_field Fee
+    // smart_contracts/onchainid/identity_base.py:205-206
+    // valid, _t = arc4.abi_call(IIdentity.is_claim_valid, arc4.UInt64(Global.current_application_id.id), topic, signature,
+    //                           data, app_id=issuer.native, fee=0)
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    extract 4 0
+    dup
+    len
+    intc_2 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    // smart_contracts/onchainid/identity_base.py:207
+    // assert valid.native, err.INVALID_CLAIM
+    intc_1 // 0
+    getbit
+    assert // invalid claim
+
+_store_claim_after_if_else@3:
+    // smart_contracts/onchainid/identity_base.py:208
+    // cid = Bytes32.from_bytes(claim_id(Application(issuer.native).address.bytes, topic.bytes))
+    app_params_get AppAddress
+    assert // application exists
+    // smart_contracts/common/crypto.py:30
+    // return op.keccak256(word(issuer32) + topic32)
+    callsub word
+    frame_dig -6
+    concat
+    keccak256
+    dup
+    // smart_contracts/onchainid/identity_base.py:209
+    // is_new = True
+    intc_2 // 1
+    frame_bury 0
+    // smart_contracts/onchainid/identity_base.py:210
+    // if cid in self.claims:
+    bytec 12 // 0x63
+    swap
+    concat
+    dup
+    box_len
+    bury 1
+    bz _store_claim_after_if_else@5
+    // smart_contracts/onchainid/identity_base.py:211
+    // is_new = self.claims[cid].issuer != issuer
+    dupn 2
+    pushints 40 8
+    box_extract // on error: index out of bounds
+    frame_dig -4
+    b!=
+    frame_bury 0
+    // smart_contracts/onchainid/identity_base.py:212
+    // del self.claims[cid]
+    box_del
+    pop
+
+_store_claim_after_if_else@5:
+    // smart_contracts/onchainid/identity_base.py:213
+    // self.claims[cid] = Claim(topic=topic, scheme=scheme, issuer=issuer, signature=signature.copy(), data=data.copy(), uri=uri)
+    frame_dig -6
+    frame_dig -5
+    concat
+    frame_dig -4
+    concat
+    bytec 20 // 0x0036
+    concat
+    frame_dig -3
+    len
+    dup
+    cover 4
+    pushint 54
+    +
+    dup
+    itob
+    extract 6 2
+    uncover 2
+    swap
+    concat
+    frame_dig -2
+    len
+    dup
+    cover 6
+    uncover 2
+    +
+    itob
+    extract 6 2
+    concat
+    frame_dig -3
+    concat
+    frame_dig -2
+    concat
+    frame_dig -1
+    concat
+    swap
+    dup
+    box_del
+    pop
+    swap
+    box_put
+    // smart_contracts/onchainid/identity_base.py:214
+    // if is_new:
+    frame_dig 0
+    bz _store_claim_else_body@9
+    // smart_contracts/onchainid/identity_base.py:215
+    // ids = self.claims_by_topic.get(topic, default=arc4.DynamicArray[Bytes32]()).copy()
+    bytec 13 // 0x73
+    frame_dig -6
+    concat
+    dupn 2
+    box_get
+    bytec_2 // 0x0000
+    cover 2
+    select
+    dup
+    intc_1 // 0
+    extract_uint16
+    // smart_contracts/onchainid/identity_base.py:216
+    // ids.append(cid.copy())
+    intc_2 // 1
+    +
+    itob
+    extract 6 0
+    replace2 0
+    dig 3
+    concat
+    swap
+    // smart_contracts/onchainid/identity_base.py:217
+    // if topic in self.claims_by_topic:
+    box_len
+    bury 1
+    bz _store_claim_after_if_else@8
+    // smart_contracts/onchainid/identity_base.py:218
+    // del self.claims_by_topic[topic]
+    dig 1
+    box_del
+    pop
+
+_store_claim_after_if_else@8:
+    // smart_contracts/onchainid/identity_base.py:219
+    // self.claims_by_topic[topic] = ids.copy()
+    swap
+    dup
+    box_del
+    pop
+    swap
+    box_put
+    // smart_contracts/onchainid/identity_base.py:220
+    // arc4.emit("ClaimAdded(byte[32],uint256,uint64,uint64,byte[],byte[],string)", cid, topic, scheme, issuer, signature, data, uri)
+    dup
+    frame_dig -6
+    concat
+    frame_dig -5
+    concat
+    frame_dig -4
+    concat
+    bytec 14 // 0x0056
+    concat
+    pushint 86
+    uncover 3
+    +
+    dup
+    itob
+    extract 6 2
+    uncover 2
+    swap
+    concat
+    swap
+    uncover 3
+    +
+    itob
+    extract 6 2
+    concat
+    frame_dig -3
+    concat
+    frame_dig -2
+    concat
+    frame_dig -1
+    concat
+    pushbytes 0xc67b5dec // method "ClaimAdded(byte[32],uint256,uint64,uint64,byte[],byte[],string)"
+    swap
+    concat
+    log
+
+_store_claim_after_if_else@10:
+    // smart_contracts/onchainid/identity_base.py:223
+    // return cid
+    frame_dig -3
+    frame_dig -2
+    uncover 3
+    retsub
+
+_store_claim_else_body@9:
+    // smart_contracts/onchainid/identity_base.py:222
+    // arc4.emit("ClaimChanged(byte[32],uint256,uint64,uint64,byte[],byte[],string)", cid, topic, scheme, issuer, signature, data, uri)
+    dup
+    frame_dig -6
+    concat
+    frame_dig -5
+    concat
+    frame_dig -4
+    concat
+    bytec 14 // 0x0056
+    concat
+    pushint 86
+    uncover 3
+    +
+    dup
+    itob
+    extract 6 2
+    uncover 2
+    swap
+    concat
+    swap
+    uncover 3
+    +
+    itob
+    extract 6 2
+    concat
+    frame_dig -3
+    concat
+    frame_dig -2
+    concat
+    frame_dig -1
+    concat
+    pushbytes 0x7af3b26d // method "ClaimChanged(byte[32],uint256,uint64,uint64,byte[],byte[],string)"
+    swap
+    concat
+    log
+    b _store_claim_after_if_else@10
+
+
+// smart_contracts.onchainid.identity_base.IdentityBase._remove_claim(cid: bytes) -> bytes:
+_remove_claim:
+    // smart_contracts/onchainid/identity_base.py:225-226
+    // @subroutine
+    // def _remove_claim(self, cid: Bytes32) -> None:
+    proto 1 1
+    intc_1 // 0
+    // smart_contracts/onchainid/identity_base.py:227
+    // assert cid in self.claims, err.NO_SUCH_CLAIM
+    bytec 12 // 0x63
+    frame_dig -1
+    concat
+    dupn 2
+    box_len
+    bury 1
+    assert // NonExisting: There is no claim with this ID
+    // smart_contracts/onchainid/identity_base.py:228-229
+    // claim = self.claims[cid].copy()
+    // ids = self.claims_by_topic[claim.topic].copy()
+    intc_1 // 0
+    intc_3 // 32
+    box_extract // on error: index out of bounds
+    dup
+    // smart_contracts/onchainid/identity_base.py:229
+    // ids = self.claims_by_topic[claim.topic].copy()
+    bytec 13 // 0x73
+    swap
+    concat
+    dup
+    cover 3
+    // smart_contracts/onchainid/identity_base.py:230
+    // rest = arc4.DynamicArray[Bytes32]()
+    bytec_2 // 0x0000
+    cover 3
+    // smart_contracts/onchainid/identity_base.py:231
+    // for j in urange(ids.length):
+    intc_1 // 0
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_1 // 0
+
+_remove_claim_for_header@1:
+    // smart_contracts/onchainid/identity_base.py:231
+    // for j in urange(ids.length):
+    dup
+    dig 2
+    <
+    bz _remove_claim_after_for@6
+    // smart_contracts/onchainid/identity_base.py:232
+    // if ids[j] != cid:
+    dup
+    intc_3 // 32
+    *
+    intc_0 // 2
+    +
+    frame_dig 1
+    swap
+    intc_3 // 32
+    box_extract // on error: index out of bounds
+    dup
+    frame_bury 0
+    frame_dig -1
+    !=
+    bz _remove_claim_after_if_else@4
+    frame_dig 2
+    dup
+    intc_1 // 0
+    extract_uint16
+    // smart_contracts/onchainid/identity_base.py:233
+    // rest.append(ids[j].copy())
+    intc_2 // 1
+    +
+    itob
+    extract 6 0
+    replace2 0
+    frame_dig 0
+    concat
+    frame_bury 2
+
+_remove_claim_after_if_else@4:
+    // smart_contracts/onchainid/identity_base.py:231
+    // for j in urange(ids.length):
+    intc_2 // 1
+    +
+    b _remove_claim_for_header@1
+
+_remove_claim_after_for@6:
+    popn 2
+    // smart_contracts/onchainid/identity_base.py:234
+    // del self.claims_by_topic[claim.topic]
+    frame_dig 1
+    box_del
+    pop
+    // smart_contracts/onchainid/identity_base.py:235
+    // if rest.length > 0:
+    frame_dig 2
+    intc_1 // 0
+    extract_uint16 // on error: invalid array length header
+    bz _remove_claim_after_if_else@8
+    // smart_contracts/onchainid/identity_base.py:236
+    // self.claims_by_topic[claim.topic] = rest.copy()
+    frame_dig 1
+    dup
+    box_del
+    pop
+    frame_dig 2
+    box_put
+
+_remove_claim_after_if_else@8:
+    // smart_contracts/onchainid/identity_base.py:237
+    // arc4.emit("ClaimRemoved(byte[32],uint256,uint64,uint64,byte[],byte[],string)", cid, claim.topic, claim.scheme, claim.issuer,
+    swap
+    dup
+    intc_3 // 32
+    pushint 8
+    box_extract // on error: index out of bounds
+    dig 1
+    pushints 40 8
+    box_extract // on error: index out of bounds
+    // smart_contracts/onchainid/identity_base.py:238
+    // claim.signature, claim.data, claim.uri)
+    dig 2
+    pushint 54
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_0 // 2
+    +
+    dig 3
+    pushint 54
+    uncover 2
+    box_extract
+    dig 3
+    pushint 50
+    intc_0 // 2
+    box_extract
+    btoi
+    dig 4
+    dig 1
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_0 // 2
+    +
+    dig 5
+    cover 2
+    box_extract
+    dig 4
+    pushint 52
+    intc_0 // 2
+    box_extract
+    btoi
+    dig 5
+    dig 1
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_0 // 2
+    +
+    dig 6
+    cover 2
+    box_extract
+    // smart_contracts/onchainid/identity_base.py:237-238
+    // arc4.emit("ClaimRemoved(byte[32],uint256,uint64,uint64,byte[],byte[],string)", cid, claim.topic, claim.scheme, claim.issuer,
+    //           claim.signature, claim.data, claim.uri)
+    frame_dig -1
+    uncover 7
+    concat
+    uncover 5
+    concat
+    uncover 4
+    concat
+    bytec 14 // 0x0056
+    concat
+    dig 3
+    len
+    pushint 86
+    +
+    dup
+    itob
+    extract 6 2
+    uncover 2
+    swap
+    concat
+    dig 3
+    len
+    uncover 2
+    +
+    itob
+    extract 6 2
+    concat
+    uncover 3
+    concat
+    uncover 2
+    concat
+    swap
+    concat
+    pushbytes 0x3a08f568 // method "ClaimRemoved(byte[32],uint256,uint64,uint64,byte[],byte[],string)"
+    swap
+    concat
+    log
+    // smart_contracts/onchainid/identity_base.py:239
+    // del self.claims[cid]
+    box_del
+    pop
+    frame_dig -1
+    frame_bury 0
+    retsub
+
+
+// smart_contracts.onchainid.identity_base.IdentityBase._approve(id: uint64, approve: uint64) -> uint64:
+_approve:
+    // smart_contracts/onchainid/identity_base.py:301-302
+    // @subroutine
+    // def _approve(self, id: UInt64, approve: bool) -> bool:
+    proto 2 1
+    // smart_contracts/onchainid/identity_base.py:303
+    // assert id < self.execution_nonce.value, err.NO_SUCH_EXECUTION
+    intc_1 // 0
+    bytec 6 // "nonce"
+    app_global_get_ex
+    assert // check self.execution_nonce exists
+    frame_dig -2
+    >
+    assert // Cannot approve a non-existing execution
+    // smart_contracts/onchainid/identity_base.py:304
+    // ex = self.executions[id].copy()
+    frame_dig -2
+    itob
+    dup
+    pushbytes 0x78
+    swap
+    concat
+    dupn 2
+    box_get
+    swap
+    cover 2
+    assert // check self.executions entry exists
+    // smart_contracts/onchainid/identity_base.py:304-305
+    // ex = self.executions[id].copy()
+    // assert not ex.executed.native, err.ALREADY_EXECUTED
+    dup
+    pushint 10
+    intc_2 // 1
+    box_extract // on error: index out of bounds
+    intc_2 // 1
+    getbit
+    // smart_contracts/onchainid/identity_base.py:305
+    // assert not ex.executed.native, err.ALREADY_EXECUTED
+    bytec_3 // 0x00
+    intc_1 // 0
+    uncover 2
+    setbit
+    intc_1 // 0
+    getbit
+    !
+    assert // Request already executed
+    // smart_contracts/onchainid/identity_base.py:98
+    // return Bytes32.from_bytes(address_key(Txn.sender.bytes))
+    txn Sender
+    // smart_contracts/common/crypto.py:24
+    // return op.keccak256(word(account32))
+    callsub word
+    keccak256
+    swap
+    // smart_contracts/onchainid/identity_base.py:307
+    // if ex.to.native == Global.current_application_id.id:
+    intc_1 // 0
+    pushint 8
+    box_extract // on error: index out of bounds
+    dup
+    cover 2
+    btoi
+    dup
+    cover 2
+    global CurrentApplicationID
+    ==
+    bz _approve_else_body@2
+    // smart_contracts/onchainid/identity_base.py:308
+    // assert self._key_has_purpose(key, UInt64(MANAGEMENT)), err.NO_MANAGEMENT_KEY
+    intc_2 // 1
+    callsub _key_has_purpose
+    pop
+    assert // Sender does not have management key
+
+_approve_after_if_else@3:
+    // smart_contracts/onchainid/identity_base.py:311
+    // arc4.emit("Approved(uint64,bool)", arc4.UInt64(id), arc4.Bool(approve))
+    bytec_3 // 0x00
+    intc_1 // 0
+    frame_dig -1
+    setbit
+    frame_dig 0
+    dig 1
+    concat
+    pushbytes 0xf24143b8 // method "Approved(uint64,bool)"
+    swap
+    concat
+    log
+    // smart_contracts/onchainid/identity_base.py:312
+    // self.executions[id].approved = arc4.Bool(approve)
+    intc_1 // 0
+    getbit
+    frame_dig 1
+    dup
+    cover 2
+    pushint 10
+    intc_2 // 1
+    box_extract
+    intc_1 // 0
+    uncover 2
+    setbit
+    pushint 10
+    swap
+    box_replace // on error: index out of bounds
+    // smart_contracts/onchainid/identity_base.py:313
+    // if approve:
+    frame_dig -1
+    bz _approve_after_if_else@12
+    // smart_contracts/onchainid/identity_base.py:314
+    // if ex.to.native == Global.current_application_id.id:
+    frame_dig 4
+    global CurrentApplicationID
+    ==
+    bz _approve_else_body@6
+    // smart_contracts/onchainid/identity_base.py:330
+    // selector = args[0].native
+    frame_dig 1
+    dup
+    pushint 11
+    intc_0 // 2
+    box_extract
+    btoi
+    assert // index out of bounds
+    dup
+    pushint 13
+    intc_0 // 2
+    box_extract
+    btoi
+    pushint 13
+    +
+    dup2
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_0 // 2
+    +
+    box_extract
+    extract 2 0
+    dup
+    // smart_contracts/onchainid/identity_base.py:331
+    // if selector == arc4.arc4_signature("add_key(byte[32],uint64,uint64)bool"):
+    bytec 16 // method "add_key(byte[32],uint64,uint64)bool"
+    ==
+    bz _approve_else_body@15
+    pop
+    // smart_contracts/onchainid/identity_base.py:332
+    // self._store_key(Bytes32.from_bytes(args[1].native), arc4.UInt64.from_bytes(args[2].native).native,
+    frame_dig 1
+    dup
+    pushint 11
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_2 // 1
+    dig 1
+    <
+    assert // index out of bounds
+    dig 1
+    pushint 15
+    intc_0 // 2
+    box_extract
+    btoi
+    pushint 13
+    +
+    dig 2
+    dig 1
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_0 // 2
+    +
+    dig 3
+    cover 2
+    box_extract
+    extract 2 0
+    intc_0 // 2
+    dig 2
+    <
+    assert // index out of bounds
+    dig 2
+    pushint 17
+    intc_0 // 2
+    box_extract
+    btoi
+    pushint 13
+    +
+    dig 3
+    dig 1
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_0 // 2
+    +
+    dig 4
+    cover 2
+    box_extract
+    extract 2 0
+    btoi
+    // smart_contracts/onchainid/identity_base.py:333
+    // arc4.UInt64.from_bytes(args[3].native).native)
+    pushint 3
+    uncover 3
+    <
+    assert // index out of bounds
+    dig 2
+    pushint 19
+    intc_0 // 2
+    box_extract
+    btoi
+    pushint 13
+    +
+    dig 3
+    dig 1
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_0 // 2
+    +
+    uncover 4
+    cover 2
+    box_extract
+    extract 2 0
+    btoi
+    // smart_contracts/onchainid/identity_base.py:332-333
+    // self._store_key(Bytes32.from_bytes(args[1].native), arc4.UInt64.from_bytes(args[2].native).native,
+    //                 arc4.UInt64.from_bytes(args[3].native).native)
+    callsub _store_key
+    pop
+
+_approve_after_if_else@11:
+    // smart_contracts/onchainid/identity_base.py:324
+    // self.executions[id].executed = arc4.Bool(True)
+    frame_dig 1
+    dup
+    pushint 10
+    intc_2 // 1
+    box_extract
+    intc_2 // 1
+    dup
+    setbit
+    pushint 10
+    swap
+    box_replace // on error: index out of bounds
+    // smart_contracts/onchainid/identity_base.py:325
+    // arc4.emit("Executed(uint64,uint64,byte[][])", arc4.UInt64(id), ex.to, ex.app_args)
+    frame_dig 2
+    dup
+    pushint 8
+    extract_uint16
+    dig 1
+    len
+    substring3
+    frame_dig 0
+    frame_dig 3
+    concat
+    bytec 21 // 0x0012
+    concat
+    swap
+    concat
+    pushbytes 0x6be4730e // method "Executed(uint64,uint64,byte[][])"
+    swap
+    concat
+    log
+
+_approve_after_if_else@12:
+    // smart_contracts/onchainid/identity_base.py:326
+    // return approve
+    frame_dig -1
+    frame_bury 0
+    retsub
+
+_approve_else_body@15:
+    // smart_contracts/onchainid/identity_base.py:334
+    // elif selector == arc4.arc4_signature("remove_key(byte[32],uint64)bool"):
+    dup
+    bytec 17 // method "remove_key(byte[32],uint64)bool"
+    ==
+    bz _approve_else_body@17
+    pop
+    // smart_contracts/onchainid/identity_base.py:335
+    // self._remove_key(Bytes32.from_bytes(args[1].native), arc4.UInt64.from_bytes(args[2].native).native)
+    frame_dig 1
+    dup
+    pushint 11
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_2 // 1
+    dig 1
+    <
+    assert // index out of bounds
+    dig 1
+    pushint 15
+    intc_0 // 2
+    box_extract
+    btoi
+    pushint 13
+    +
+    dig 2
+    dig 1
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_0 // 2
+    +
+    dig 3
+    cover 2
+    box_extract
+    extract 2 0
+    intc_0 // 2
+    uncover 2
+    <
+    assert // index out of bounds
+    dig 1
+    pushint 17
+    intc_0 // 2
+    box_extract
+    btoi
+    pushint 13
+    +
+    dig 2
+    dig 1
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_0 // 2
+    +
+    uncover 3
+    cover 2
+    box_extract
+    extract 2 0
+    btoi
+    callsub _remove_key
+    pop
+    b _approve_after_if_else@11
+
+_approve_else_body@17:
+    // smart_contracts/onchainid/identity_base.py:336
+    // elif selector == arc4.arc4_signature("add_claim(uint256,uint64,uint64,byte[],byte[],string)byte[32]"):
+    dup
+    bytec 18 // method "add_claim(uint256,uint64,uint64,byte[],byte[],string)byte[32]"
+    ==
+    bz _approve_else_body@19
+    pop
+    // smart_contracts/onchainid/identity_base.py:337
+    // _cid = self._store_claim(arc4.UInt256.from_bytes(args[1].native), arc4.UInt64.from_bytes(args[2].native),
+    frame_dig 1
+    dup
+    pushint 11
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_2 // 1
+    dig 1
+    <
+    assert // index out of bounds
+    dig 1
+    pushint 15
+    intc_0 // 2
+    box_extract
+    btoi
+    pushint 13
+    +
+    dig 2
+    dig 1
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_0 // 2
+    +
+    dig 3
+    cover 2
+    box_extract
+    extract 2 0
+    intc_0 // 2
+    dig 2
+    <
+    assert // index out of bounds
+    dig 2
+    pushint 17
+    intc_0 // 2
+    box_extract
+    btoi
+    pushint 13
+    +
+    dig 3
+    dig 1
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_0 // 2
+    +
+    dig 4
+    cover 2
+    box_extract
+    extract 2 0
+    // smart_contracts/onchainid/identity_base.py:338
+    // arc4.UInt64.from_bytes(args[3].native), arc4.DynamicBytes.from_bytes(args[4].native),
+    pushint 3
+    dig 3
+    <
+    assert // index out of bounds
+    dig 3
+    pushint 19
+    intc_0 // 2
+    box_extract
+    btoi
+    pushint 13
+    +
+    dig 4
+    dig 1
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_0 // 2
+    +
+    dig 5
+    cover 2
+    box_extract
+    extract 2 0
+    pushint 4
+    dig 4
+    <
+    assert // index out of bounds
+    dig 4
+    pushint 21
+    intc_0 // 2
+    box_extract
+    btoi
+    pushint 13
+    +
+    dig 5
+    dig 1
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_0 // 2
+    +
+    dig 6
+    cover 2
+    box_extract
+    extract 2 0
+    // smart_contracts/onchainid/identity_base.py:339
+    // arc4.DynamicBytes.from_bytes(args[5].native), arc4.String.from_bytes(args[6].native))
+    pushint 5
+    dig 5
+    <
+    assert // index out of bounds
+    dig 5
+    pushint 23
+    intc_0 // 2
+    box_extract
+    btoi
+    pushint 13
+    +
+    dig 6
+    dig 1
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_0 // 2
+    +
+    dig 7
+    cover 2
+    box_extract
+    extract 2 0
+    pushint 6
+    uncover 6
+    <
+    assert // index out of bounds
+    dig 5
+    pushint 25
+    intc_0 // 2
+    box_extract
+    btoi
+    pushint 13
+    +
+    dig 6
+    dig 1
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_0 // 2
+    +
+    uncover 7
+    cover 2
+    box_extract
+    extract 2 0
+    // smart_contracts/onchainid/identity_base.py:337-339
+    // _cid = self._store_claim(arc4.UInt256.from_bytes(args[1].native), arc4.UInt64.from_bytes(args[2].native),
+    //                   arc4.UInt64.from_bytes(args[3].native), arc4.DynamicBytes.from_bytes(args[4].native),
+    //                   arc4.DynamicBytes.from_bytes(args[5].native), arc4.String.from_bytes(args[6].native))
+    callsub _store_claim
+    popn 3
+    b _approve_after_if_else@11
+
+_approve_else_body@19:
+    // smart_contracts/onchainid/identity_base.py:340
+    // elif selector == arc4.arc4_signature("remove_claim(byte[32])bool"):
+    bytec 19 // method "remove_claim(byte[32])bool"
+    ==
+    assert // unsupported self execution
+    // smart_contracts/onchainid/identity_base.py:341
+    // self._remove_claim(Bytes32.from_bytes(args[1].native))
+    frame_dig 1
+    dup
+    pushint 11
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_2 // 1
+    >
+    assert // index out of bounds
+    dup
+    pushint 15
+    intc_0 // 2
+    box_extract
+    btoi
+    pushint 13
+    +
+    dup2
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_0 // 2
+    +
+    box_extract
+    extract 2 0
+    callsub _remove_claim
+    pop
+    b _approve_after_if_else@11
+
+_approve_else_body@6:
+    // smart_contracts/onchainid/identity_base.py:317
+    // op.ITxnCreate.begin()
+    itxn_begin
+    // smart_contracts/onchainid/identity_base.py:318
+    // op.ITxnCreate.set_type_enum(TransactionType.ApplicationCall)
+    pushint 6 // appl
+    itxn_field TypeEnum
+    // smart_contracts/onchainid/identity_base.py:319
+    // op.ITxnCreate.set_application_id(ex.to.native)
+    frame_dig 4
+    itxn_field ApplicationID
+    // smart_contracts/onchainid/identity_base.py:320
+    // for i in urange(ex.app_args.length):
+    frame_dig 1
+    pushint 11
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_1 // 0
+
+_approve_for_header@7:
+    // smart_contracts/onchainid/identity_base.py:320
+    // for i in urange(ex.app_args.length):
+    dup
+    dig 2
+    <
+    bz _approve_after_for@10
+    // smart_contracts/onchainid/identity_base.py:320-321
+    // for i in urange(ex.app_args.length):
+    //     op.ITxnCreate.set_application_args(ex.app_args[i].native)
+    frame_dig 1
+    dup
+    pushint 11
+    intc_0 // 2
+    box_extract
+    btoi
+    uncover 2
+    dup
+    uncover 2
+    <
+    assert // index out of bounds
+    intc_0 // 2
+    dig 1
+    *
+    pushint 13
+    +
+    dig 2
+    swap
+    intc_0 // 2
+    box_extract
+    btoi
+    pushint 13
+    +
+    dig 2
+    dig 1
+    intc_0 // 2
+    box_extract
+    btoi
+    intc_0 // 2
+    +
+    uncover 3
+    cover 2
+    box_extract
+    // smart_contracts/onchainid/identity_base.py:321
+    // op.ITxnCreate.set_application_args(ex.app_args[i].native)
+    extract 2 0
+    itxn_field ApplicationArgs
+    // smart_contracts/onchainid/identity_base.py:320
+    // for i in urange(ex.app_args.length):
+    intc_2 // 1
+    +
+    b _approve_for_header@7
+
+_approve_after_for@10:
+    popn 2
+    // smart_contracts/onchainid/identity_base.py:322
+    // op.ITxnCreate.set_fee(0)
+    intc_1 // 0
+    itxn_field Fee
+    // smart_contracts/onchainid/identity_base.py:323
+    // op.ITxnCreate.submit()
+    itxn_submit
+    b _approve_after_if_else@11
+
+_approve_else_body@2:
+    // smart_contracts/onchainid/identity_base.py:310
+    // assert self._key_has_purpose(key, UInt64(ACTION)), err.NOT_ACTION_KEY
+    intc_0 // 2
+    callsub _key_has_purpose
+    pop
+    assert // Sender does not have action key
+    b _approve_after_if_else@3

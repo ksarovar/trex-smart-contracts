@@ -1,0 +1,635 @@
+{
+    "name": "DefaultCompliance",
+    "structs": {},
+    "methods": [
+        {
+            "name": "create",
+            "args": [
+                {
+                    "type": "address",
+                    "name": "owner"
+                }
+            ],
+            "returns": {
+                "type": "void"
+            },
+            "actions": {
+                "create": [
+                    "NoOp"
+                ],
+                "call": []
+            },
+            "readonly": false,
+            "events": [
+                {
+                    "name": "OwnershipTransferred",
+                    "args": [
+                        {
+                            "type": "address",
+                            "name": "field1"
+                        },
+                        {
+                            "type": "address",
+                            "name": "field2"
+                        }
+                    ]
+                }
+            ],
+            "recommendations": {}
+        },
+        {
+            "name": "transferred",
+            "args": [
+                {
+                    "type": "address",
+                    "name": "from_"
+                },
+                {
+                    "type": "address",
+                    "name": "to"
+                },
+                {
+                    "type": "uint64",
+                    "name": "amount"
+                }
+            ],
+            "returns": {
+                "type": "void"
+            },
+            "actions": {
+                "create": [],
+                "call": [
+                    "NoOp"
+                ]
+            },
+            "readonly": false,
+            "events": [],
+            "recommendations": {}
+        },
+        {
+            "name": "created",
+            "args": [
+                {
+                    "type": "address",
+                    "name": "to"
+                },
+                {
+                    "type": "uint64",
+                    "name": "amount"
+                }
+            ],
+            "returns": {
+                "type": "void"
+            },
+            "actions": {
+                "create": [],
+                "call": [
+                    "NoOp"
+                ]
+            },
+            "readonly": false,
+            "events": [],
+            "recommendations": {}
+        },
+        {
+            "name": "destroyed",
+            "args": [
+                {
+                    "type": "address",
+                    "name": "from_"
+                },
+                {
+                    "type": "uint64",
+                    "name": "amount"
+                }
+            ],
+            "returns": {
+                "type": "void"
+            },
+            "actions": {
+                "create": [],
+                "call": [
+                    "NoOp"
+                ]
+            },
+            "readonly": false,
+            "events": [],
+            "recommendations": {}
+        },
+        {
+            "name": "can_transfer",
+            "args": [
+                {
+                    "type": "address",
+                    "name": "from_"
+                },
+                {
+                    "type": "address",
+                    "name": "to"
+                },
+                {
+                    "type": "uint64",
+                    "name": "amount"
+                }
+            ],
+            "returns": {
+                "type": "bool"
+            },
+            "actions": {
+                "create": [],
+                "call": [
+                    "NoOp"
+                ]
+            },
+            "readonly": true,
+            "events": [],
+            "recommendations": {}
+        },
+        {
+            "name": "add_token_agent",
+            "args": [
+                {
+                    "type": "address",
+                    "name": "agent_address"
+                }
+            ],
+            "returns": {
+                "type": "void"
+            },
+            "actions": {
+                "create": [],
+                "call": [
+                    "NoOp"
+                ]
+            },
+            "readonly": false,
+            "events": [
+                {
+                    "name": "TokenAgentAdded",
+                    "args": [
+                        {
+                            "type": "address",
+                            "name": "field1"
+                        }
+                    ]
+                }
+            ],
+            "recommendations": {}
+        },
+        {
+            "name": "remove_token_agent",
+            "args": [
+                {
+                    "type": "address",
+                    "name": "agent_address"
+                }
+            ],
+            "returns": {
+                "type": "void"
+            },
+            "actions": {
+                "create": [],
+                "call": [
+                    "NoOp"
+                ]
+            },
+            "readonly": false,
+            "events": [
+                {
+                    "name": "TokenAgentRemoved",
+                    "args": [
+                        {
+                            "type": "address",
+                            "name": "field1"
+                        }
+                    ]
+                }
+            ],
+            "recommendations": {}
+        },
+        {
+            "name": "is_token_agent",
+            "args": [
+                {
+                    "type": "address",
+                    "name": "agent_address"
+                }
+            ],
+            "returns": {
+                "type": "bool"
+            },
+            "actions": {
+                "create": [],
+                "call": [
+                    "NoOp"
+                ]
+            },
+            "readonly": true,
+            "events": [],
+            "recommendations": {}
+        },
+        {
+            "name": "is_token_bound",
+            "args": [
+                {
+                    "type": "uint64",
+                    "name": "token"
+                }
+            ],
+            "returns": {
+                "type": "bool"
+            },
+            "actions": {
+                "create": [],
+                "call": [
+                    "NoOp"
+                ]
+            },
+            "readonly": true,
+            "events": [],
+            "recommendations": {}
+        },
+        {
+            "name": "token_bound",
+            "args": [],
+            "returns": {
+                "type": "uint64"
+            },
+            "actions": {
+                "create": [],
+                "call": [
+                    "NoOp"
+                ]
+            },
+            "readonly": true,
+            "events": [],
+            "recommendations": {}
+        },
+        {
+            "name": "bind_token",
+            "args": [
+                {
+                    "type": "uint64",
+                    "name": "token"
+                }
+            ],
+            "returns": {
+                "type": "void"
+            },
+            "actions": {
+                "create": [],
+                "call": [
+                    "NoOp"
+                ]
+            },
+            "readonly": false,
+            "events": [
+                {
+                    "name": "TokenBound",
+                    "args": [
+                        {
+                            "type": "uint64",
+                            "name": "field1"
+                        }
+                    ]
+                }
+            ],
+            "recommendations": {}
+        },
+        {
+            "name": "unbind_token",
+            "args": [
+                {
+                    "type": "uint64",
+                    "name": "token"
+                }
+            ],
+            "returns": {
+                "type": "void"
+            },
+            "actions": {
+                "create": [],
+                "call": [
+                    "NoOp"
+                ]
+            },
+            "readonly": false,
+            "events": [
+                {
+                    "name": "TokenUnbound",
+                    "args": [
+                        {
+                            "type": "uint64",
+                            "name": "field1"
+                        }
+                    ]
+                }
+            ],
+            "recommendations": {}
+        },
+        {
+            "name": "owner",
+            "args": [],
+            "returns": {
+                "type": "address"
+            },
+            "actions": {
+                "create": [],
+                "call": [
+                    "NoOp"
+                ]
+            },
+            "readonly": true,
+            "events": [],
+            "recommendations": {}
+        },
+        {
+            "name": "transfer_ownership",
+            "args": [
+                {
+                    "type": "address",
+                    "name": "new_owner"
+                }
+            ],
+            "returns": {
+                "type": "void"
+            },
+            "actions": {
+                "create": [],
+                "call": [
+                    "NoOp"
+                ]
+            },
+            "readonly": false,
+            "events": [
+                {
+                    "name": "OwnershipTransferred",
+                    "args": [
+                        {
+                            "type": "address",
+                            "name": "field1"
+                        },
+                        {
+                            "type": "address",
+                            "name": "field2"
+                        }
+                    ]
+                }
+            ],
+            "recommendations": {}
+        },
+        {
+            "name": "renounce_ownership",
+            "args": [],
+            "returns": {
+                "type": "void"
+            },
+            "actions": {
+                "create": [],
+                "call": [
+                    "NoOp"
+                ]
+            },
+            "readonly": false,
+            "events": [
+                {
+                    "name": "OwnershipTransferred",
+                    "args": [
+                        {
+                            "type": "address",
+                            "name": "field1"
+                        },
+                        {
+                            "type": "address",
+                            "name": "field2"
+                        }
+                    ]
+                }
+            ],
+            "recommendations": {}
+        }
+    ],
+    "arcs": [
+        22,
+        28
+    ],
+    "networks": {},
+    "state": {
+        "schema": {
+            "global": {
+                "ints": 1,
+                "bytes": 1
+            },
+            "local": {
+                "ints": 0,
+                "bytes": 0
+            }
+        },
+        "keys": {
+            "global": {
+                "owner": {
+                    "keyType": "AVMString",
+                    "valueType": "address",
+                    "key": "b3duZXI="
+                },
+                "token_bound_app": {
+                    "keyType": "AVMString",
+                    "valueType": "AVMUint64",
+                    "key": "dG9rZW4="
+                }
+            },
+            "local": {},
+            "box": {}
+        },
+        "maps": {
+            "global": {},
+            "local": {},
+            "box": {
+                "token_agents": {
+                    "keyType": "address",
+                    "valueType": "uint64",
+                    "prefix": "dGE="
+                }
+            }
+        }
+    },
+    "bareActions": {
+        "create": [],
+        "call": [
+            "NoOp"
+        ]
+    },
+    "sourceInfo": {
+        "approval": {
+            "sourceInfo": [
+                {
+                    "pc": [
+                        677
+                    ],
+                    "errorMessage": "Ownable: caller is not the owner"
+                },
+                {
+                    "pc": [
+                        326
+                    ],
+                    "errorMessage": "This Agent is already registered"
+                },
+                {
+                    "pc": [
+                        366
+                    ],
+                    "errorMessage": "This Agent is not registered yet"
+                },
+                {
+                    "pc": [
+                        579
+                    ],
+                    "errorMessage": "This token is not bound"
+                },
+                {
+                    "pc": [
+                        497,
+                        570,
+                        601,
+                        627,
+                        651,
+                        675
+                    ],
+                    "errorMessage": "check self.owner exists"
+                },
+                {
+                    "pc": [
+                        429,
+                        457,
+                        505,
+                        577
+                    ],
+                    "errorMessage": "check self.token_bound_app exists"
+                },
+                {
+                    "pc": [
+                        199,
+                        517,
+                        623
+                    ],
+                    "errorMessage": "invalid argument - zero address"
+                },
+                {
+                    "pc": [
+                        194,
+                        220,
+                        227,
+                        243,
+                        259,
+                        275,
+                        282,
+                        307,
+                        348,
+                        387,
+                        615
+                    ],
+                    "errorMessage": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>"
+                },
+                {
+                    "pc": [
+                        234,
+                        250,
+                        266,
+                        289,
+                        420,
+                        475,
+                        550
+                    ],
+                    "errorMessage": "invalid number of bytes for arc4.uint64"
+                },
+                {
+                    "pc": [
+                        632,
+                        656
+                    ],
+                    "errorMessage": "invalid size"
+                },
+                {
+                    "pc": [
+                        515,
+                        573
+                    ],
+                    "errorMessage": "only owner or token can call"
+                }
+            ],
+            "pcOffsetMethod": "none"
+        },
+        "clear": {
+            "sourceInfo": [],
+            "pcOffsetMethod": "none"
+        }
+    },
+    "source": {
+        "approval": "I3ByYWdtYSB2ZXJzaW9uIDExCiNwcmFnbWEgdHlwZXRyYWNrIGZhbHNlCgovLyBhbGdvcHkuYXJjNC5BUkM0Q29udHJhY3QuYXBwcm92YWxfcHJvZ3JhbSgpIC0+IHVpbnQ2NDoKbWFpbjoKICAgIGludGNibG9jayAwIDEgMzIgOAogICAgYnl0ZWNibG9jayAib3duZXIiICJ0b2tlbiIgMHgxNTFmN2M3NSAweDlhMjIzZWZiIDB4NzQ2MQogICAgdHhuIEFwcGxpY2F0aW9uSUQKICAgIGJueiBtYWluX2FmdGVyX2lmX2Vsc2VAMgogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbW1vbi9yb2xlcy5weToxOAogICAgLy8gc2VsZi5vd25lciA9IEdsb2JhbFN0YXRlKEFjY291bnQoKSwga2V5PSJvd25lciIpCiAgICBieXRlY18wIC8vICJvd25lciIKICAgIGdsb2JhbCBaZXJvQWRkcmVzcwogICAgYXBwX2dsb2JhbF9wdXQKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9jb21wbGlhbmNlL2xlZ2FjeS9iYXNpY19jb21wbGlhbmNlLnB5OjE1CiAgICAvLyBzZWxmLnRva2VuX2JvdW5kX2FwcCA9IEdsb2JhbFN0YXRlKFVJbnQ2NCgwKSwga2V5PSJ0b2tlbiIpCiAgICBieXRlY18xIC8vICJ0b2tlbiIKICAgIGludGNfMCAvLyAwCiAgICBhcHBfZ2xvYmFsX3B1dAoKbWFpbl9hZnRlcl9pZl9lbHNlQDI6CiAgICAvLyBzbWFydF9jb250cmFjdHMvY29tcGxpYW5jZS9sZWdhY3kvZGVmYXVsdF9jb21wbGlhbmNlLnB5OjcKICAgIC8vIGNsYXNzIERlZmF1bHRDb21wbGlhbmNlKEJhc2ljQ29tcGxpYW5jZSk6CiAgICB0eG4gTnVtQXBwQXJncwogICAgYnogbWFpbl9wYWRAMjUKICAgIHR4biBPbkNvbXBsZXRpb24KICAgICEKICAgIGFzc2VydAogICAgdHhuIEFwcGxpY2F0aW9uSUQKICAgIGJ6IG1haW5fY3JlYXRlX05vT3BAMjEKICAgIHB1c2hieXRlc3MgMHg3Mjc5MWY0ZSAweDkzZmY1NDBhIDB4MzM2NjNkMWMgMHgxNzJiNzkwNiAweGFkN2U5MmU5IDB4MmJhMTAwNTYgMHgyZGFjOTZlZiAweGMwNDZkODg3IDB4NjE5MDNjNGIgMHhmMDYxM2MyZiAweDQwZTIzNmM3IDB4YjFiYmIwYTggMHg4NTI2NGQ3ZSAweGYyNWNiMmVlIC8vIG1ldGhvZCAidHJhbnNmZXJyZWQoYWRkcmVzcyxhZGRyZXNzLHVpbnQ2NCl2b2lkIiwgbWV0aG9kICJjcmVhdGVkKGFkZHJlc3MsdWludDY0KXZvaWQiLCBtZXRob2QgImRlc3Ryb3llZChhZGRyZXNzLHVpbnQ2NCl2b2lkIiwgbWV0aG9kICJjYW5fdHJhbnNmZXIoYWRkcmVzcyxhZGRyZXNzLHVpbnQ2NClib29sIiwgbWV0aG9kICJhZGRfdG9rZW5fYWdlbnQoYWRkcmVzcyl2b2lkIiwgbWV0aG9kICJyZW1vdmVfdG9rZW5fYWdlbnQoYWRkcmVzcyl2b2lkIiwgbWV0aG9kICJpc190b2tlbl9hZ2VudChhZGRyZXNzKWJvb2wiLCBtZXRob2QgImlzX3Rva2VuX2JvdW5kKHVpbnQ2NClib29sIiwgbWV0aG9kICJ0b2tlbl9ib3VuZCgpdWludDY0IiwgbWV0aG9kICJiaW5kX3Rva2VuKHVpbnQ2NCl2b2lkIiwgbWV0aG9kICJ1bmJpbmRfdG9rZW4odWludDY0KXZvaWQiLCBtZXRob2QgIm93bmVyKClhZGRyZXNzIiwgbWV0aG9kICJ0cmFuc2Zlcl9vd25lcnNoaXAoYWRkcmVzcyl2b2lkIiwgbWV0aG9kICJyZW5vdW5jZV9vd25lcnNoaXAoKXZvaWQiCiAgICB0eG5hIEFwcGxpY2F0aW9uQXJncyAwCiAgICBtYXRjaCB0cmFuc2ZlcnJlZCBjcmVhdGVkIGRlc3Ryb3llZCBjYW5fdHJhbnNmZXIgYWRkX3Rva2VuX2FnZW50IHJlbW92ZV90b2tlbl9hZ2VudCBpc190b2tlbl9hZ2VudCBpc190b2tlbl9ib3VuZCB0b2tlbl9ib3VuZCBiaW5kX3Rva2VuIHVuYmluZF90b2tlbiBnZXRfb3duZXIgdHJhbnNmZXJfb3duZXJzaGlwIHJlbm91bmNlX293bmVyc2hpcAogICAgZXJyCgptYWluX2NyZWF0ZV9Ob09wQDIxOgogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbXBsaWFuY2UvbGVnYWN5L2RlZmF1bHRfY29tcGxpYW5jZS5weTo3CiAgICAvLyBjbGFzcyBEZWZhdWx0Q29tcGxpYW5jZShCYXNpY0NvbXBsaWFuY2UpOgogICAgcHVzaGJ5dGVzIDB4Y2M2OTRlYWEgLy8gbWV0aG9kICJjcmVhdGUoYWRkcmVzcyl2b2lkIgogICAgdHhuYSBBcHBsaWNhdGlvbkFyZ3MgMAogICAgbWF0Y2ggY3JlYXRlCiAgICBlcnIKCm1haW5fcGFkQDI1OgogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbW1vbi9yb2xlcy5weTozMAogICAgLy8gQGFyYzQuYmFyZW1ldGhvZChhbGxvd19hY3Rpb25zPVsiTm9PcCJdKQogICAgdHhuIE9uQ29tcGxldGlvbgogICAgIQogICAgdHhuIEFwcGxpY2F0aW9uSUQKICAgICYmCiAgICByZXR1cm4KCgovLyBzbWFydF9jb250cmFjdHMuY29tcGxpYW5jZS5sZWdhY3kuZGVmYXVsdF9jb21wbGlhbmNlLkRlZmF1bHRDb21wbGlhbmNlLmNyZWF0ZVtyb3V0aW5nXSgpIC0+IHZvaWQ6CmNyZWF0ZToKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9jb21wbGlhbmNlL2xlZ2FjeS9kZWZhdWx0X2NvbXBsaWFuY2UucHk6MTEKICAgIC8vIEBhcmM0LmFiaW1ldGhvZChjcmVhdGU9InJlcXVpcmUiKQogICAgdHhuYSBBcHBsaWNhdGlvbkFyZ3MgMQogICAgZHVwCiAgICBsZW4KICAgIGludGNfMiAvLyAzMgogICAgPT0KICAgIGFzc2VydCAvLyBpbnZhbGlkIG51bWJlciBvZiBieXRlcyBmb3IgYXJjNC5zdGF0aWNfYXJyYXk8YXJjNC51aW50OCwgMzI+CiAgICAvLyBzbWFydF9jb250cmFjdHMvY29tbW9uL3JvbGVzLnB5OjIyCiAgICAvLyBhc3NlcnQgb3duZXIgIT0gR2xvYmFsLnplcm9fYWRkcmVzcywgZXJyLlpFUk9fQUREUkVTUwogICAgZHVwCiAgICBnbG9iYWwgWmVyb0FkZHJlc3MKICAgICE9CiAgICBhc3NlcnQgLy8gaW52YWxpZCBhcmd1bWVudCAtIHplcm8gYWRkcmVzcwogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbW1vbi9yb2xlcy5weToyMwogICAgLy8gc2VsZi5vd25lci52YWx1ZSA9IG93bmVyCiAgICBieXRlY18wIC8vICJvd25lciIKICAgIGRpZyAxCiAgICBhcHBfZ2xvYmFsX3B1dAogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbW1vbi9yb2xlcy5weToyNAogICAgLy8gYXJjNC5lbWl0KCJPd25lcnNoaXBUcmFuc2ZlcnJlZChhZGRyZXNzLGFkZHJlc3MpIiwgYXJjNC5BZGRyZXNzKEdsb2JhbC56ZXJvX2FkZHJlc3MpLCBhcmM0LkFkZHJlc3Mob3duZXIpKQogICAgZ2xvYmFsIFplcm9BZGRyZXNzCiAgICBzd2FwCiAgICBjb25jYXQKICAgIGJ5dGVjXzMgLy8gbWV0aG9kICJPd25lcnNoaXBUcmFuc2ZlcnJlZChhZGRyZXNzLGFkZHJlc3MpIgogICAgc3dhcAogICAgY29uY2F0CiAgICBsb2cKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9jb21wbGlhbmNlL2xlZ2FjeS9kZWZhdWx0X2NvbXBsaWFuY2UucHk6MTEKICAgIC8vIEBhcmM0LmFiaW1ldGhvZChjcmVhdGU9InJlcXVpcmUiKQogICAgaW50Y18xIC8vIDEKICAgIHJldHVybgoKCi8vIHNtYXJ0X2NvbnRyYWN0cy5jb21wbGlhbmNlLmxlZ2FjeS5kZWZhdWx0X2NvbXBsaWFuY2UuRGVmYXVsdENvbXBsaWFuY2UudHJhbnNmZXJyZWRbcm91dGluZ10oKSAtPiB2b2lkOgp0cmFuc2ZlcnJlZDoKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9jb21wbGlhbmNlL2xlZ2FjeS9kZWZhdWx0X2NvbXBsaWFuY2UucHk6MTUKICAgIC8vIEBhcmM0LmFiaW1ldGhvZAogICAgdHhuYSBBcHBsaWNhdGlvbkFyZ3MgMQogICAgbGVuCiAgICBpbnRjXzIgLy8gMzIKICAgID09CiAgICBhc3NlcnQgLy8gaW52YWxpZCBudW1iZXIgb2YgYnl0ZXMgZm9yIGFyYzQuc3RhdGljX2FycmF5PGFyYzQudWludDgsIDMyPgogICAgdHhuYSBBcHBsaWNhdGlvbkFyZ3MgMgogICAgbGVuCiAgICBpbnRjXzIgLy8gMzIKICAgID09CiAgICBhc3NlcnQgLy8gaW52YWxpZCBudW1iZXIgb2YgYnl0ZXMgZm9yIGFyYzQuc3RhdGljX2FycmF5PGFyYzQudWludDgsIDMyPgogICAgdHhuYSBBcHBsaWNhdGlvbkFyZ3MgMwogICAgbGVuCiAgICBpbnRjXzMgLy8gOAogICAgPT0KICAgIGFzc2VydCAvLyBpbnZhbGlkIG51bWJlciBvZiBieXRlcyBmb3IgYXJjNC51aW50NjQKICAgIGludGNfMSAvLyAxCiAgICByZXR1cm4KCgovLyBzbWFydF9jb250cmFjdHMuY29tcGxpYW5jZS5sZWdhY3kuZGVmYXVsdF9jb21wbGlhbmNlLkRlZmF1bHRDb21wbGlhbmNlLmNyZWF0ZWRbcm91dGluZ10oKSAtPiB2b2lkOgpjcmVhdGVkOgogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbXBsaWFuY2UvbGVnYWN5L2RlZmF1bHRfY29tcGxpYW5jZS5weToxOQogICAgLy8gQGFyYzQuYWJpbWV0aG9kCiAgICB0eG5hIEFwcGxpY2F0aW9uQXJncyAxCiAgICBsZW4KICAgIGludGNfMiAvLyAzMgogICAgPT0KICAgIGFzc2VydCAvLyBpbnZhbGlkIG51bWJlciBvZiBieXRlcyBmb3IgYXJjNC5zdGF0aWNfYXJyYXk8YXJjNC51aW50OCwgMzI+CiAgICB0eG5hIEFwcGxpY2F0aW9uQXJncyAyCiAgICBsZW4KICAgIGludGNfMyAvLyA4CiAgICA9PQogICAgYXNzZXJ0IC8vIGludmFsaWQgbnVtYmVyIG9mIGJ5dGVzIGZvciBhcmM0LnVpbnQ2NAogICAgaW50Y18xIC8vIDEKICAgIHJldHVybgoKCi8vIHNtYXJ0X2NvbnRyYWN0cy5jb21wbGlhbmNlLmxlZ2FjeS5kZWZhdWx0X2NvbXBsaWFuY2UuRGVmYXVsdENvbXBsaWFuY2UuZGVzdHJveWVkW3JvdXRpbmddKCkgLT4gdm9pZDoKZGVzdHJveWVkOgogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbXBsaWFuY2UvbGVnYWN5L2RlZmF1bHRfY29tcGxpYW5jZS5weToyMwogICAgLy8gQGFyYzQuYWJpbWV0aG9kCiAgICB0eG5hIEFwcGxpY2F0aW9uQXJncyAxCiAgICBsZW4KICAgIGludGNfMiAvLyAzMgogICAgPT0KICAgIGFzc2VydCAvLyBpbnZhbGlkIG51bWJlciBvZiBieXRlcyBmb3IgYXJjNC5zdGF0aWNfYXJyYXk8YXJjNC51aW50OCwgMzI+CiAgICB0eG5hIEFwcGxpY2F0aW9uQXJncyAyCiAgICBsZW4KICAgIGludGNfMyAvLyA4CiAgICA9PQogICAgYXNzZXJ0IC8vIGludmFsaWQgbnVtYmVyIG9mIGJ5dGVzIGZvciBhcmM0LnVpbnQ2NAogICAgaW50Y18xIC8vIDEKICAgIHJldHVybgoKCi8vIHNtYXJ0X2NvbnRyYWN0cy5jb21wbGlhbmNlLmxlZ2FjeS5kZWZhdWx0X2NvbXBsaWFuY2UuRGVmYXVsdENvbXBsaWFuY2UuY2FuX3RyYW5zZmVyW3JvdXRpbmddKCkgLT4gdm9pZDoKY2FuX3RyYW5zZmVyOgogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbXBsaWFuY2UvbGVnYWN5L2RlZmF1bHRfY29tcGxpYW5jZS5weToyNwogICAgLy8gQGFyYzQuYWJpbWV0aG9kKHJlYWRvbmx5PVRydWUpCiAgICB0eG5hIEFwcGxpY2F0aW9uQXJncyAxCiAgICBsZW4KICAgIGludGNfMiAvLyAzMgogICAgPT0KICAgIGFzc2VydCAvLyBpbnZhbGlkIG51bWJlciBvZiBieXRlcyBmb3IgYXJjNC5zdGF0aWNfYXJyYXk8YXJjNC51aW50OCwgMzI+CiAgICB0eG5hIEFwcGxpY2F0aW9uQXJncyAyCiAgICBsZW4KICAgIGludGNfMiAvLyAzMgogICAgPT0KICAgIGFzc2VydCAvLyBpbnZhbGlkIG51bWJlciBvZiBieXRlcyBmb3IgYXJjNC5zdGF0aWNfYXJyYXk8YXJjNC51aW50OCwgMzI+CiAgICB0eG5hIEFwcGxpY2F0aW9uQXJncyAzCiAgICBsZW4KICAgIGludGNfMyAvLyA4CiAgICA9PQogICAgYXNzZXJ0IC8vIGludmFsaWQgbnVtYmVyIG9mIGJ5dGVzIGZvciBhcmM0LnVpbnQ2NAogICAgcHVzaGJ5dGVzIDB4MTUxZjdjNzU4MAogICAgbG9nCiAgICBpbnRjXzEgLy8gMQogICAgcmV0dXJuCgoKLy8gc21hcnRfY29udHJhY3RzLmNvbXBsaWFuY2UubGVnYWN5LmJhc2ljX2NvbXBsaWFuY2UuQmFzaWNDb21wbGlhbmNlLmFkZF90b2tlbl9hZ2VudFtyb3V0aW5nXSgpIC0+IHZvaWQ6CmFkZF90b2tlbl9hZ2VudDoKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9jb21wbGlhbmNlL2xlZ2FjeS9iYXNpY19jb21wbGlhbmNlLnB5OjcxCiAgICAvLyBAYXJjNC5hYmltZXRob2QKICAgIHR4bmEgQXBwbGljYXRpb25BcmdzIDEKICAgIGR1cAogICAgbGVuCiAgICBpbnRjXzIgLy8gMzIKICAgID09CiAgICBhc3NlcnQgLy8gaW52YWxpZCBudW1iZXIgb2YgYnl0ZXMgZm9yIGFyYzQuc3RhdGljX2FycmF5PGFyYzQudWludDgsIDMyPgogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbXBsaWFuY2UvbGVnYWN5L2Jhc2ljX2NvbXBsaWFuY2UucHk6NzMKICAgIC8vIHNlbGYub25seV9vd25lcigpCiAgICBjYWxsc3ViIG9ubHlfb3duZXIKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9jb21wbGlhbmNlL2xlZ2FjeS9iYXNpY19jb21wbGlhbmNlLnB5Ojc0CiAgICAvLyBhc3NlcnQgbm90IHNlbGYudG9rZW5fYWdlbnRzLmdldChhZ2VudF9hZGRyZXNzLm5hdGl2ZSwgZGVmYXVsdD1GYWxzZSksIGVyci5BR0VOVF9SRUdJU1RFUkVECiAgICBieXRlYyA0IC8vIDB4NzQ2MQogICAgZGlnIDEKICAgIGNvbmNhdAogICAgZHVwCiAgICBib3hfZ2V0CiAgICBzd2FwCiAgICBidG9pCiAgICBpbnRjXzAgLy8gMAogICAgc3dhcAogICAgdW5jb3ZlciAyCiAgICBzZWxlY3QKICAgICEKICAgIGFzc2VydCAvLyBUaGlzIEFnZW50IGlzIGFscmVhZHkgcmVnaXN0ZXJlZAogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbXBsaWFuY2UvbGVnYWN5L2Jhc2ljX2NvbXBsaWFuY2UucHk6NzUKICAgIC8vIHNlbGYudG9rZW5fYWdlbnRzW2FnZW50X2FkZHJlc3MubmF0aXZlXSA9IFRydWUKICAgIGludGNfMSAvLyAxCiAgICBpdG9iCiAgICBib3hfcHV0CiAgICAvLyBzbWFydF9jb250cmFjdHMvY29tcGxpYW5jZS9sZWdhY3kvYmFzaWNfY29tcGxpYW5jZS5weTo3NgogICAgLy8gYXJjNC5lbWl0KCJUb2tlbkFnZW50QWRkZWQoYWRkcmVzcykiLCBhZ2VudF9hZGRyZXNzKQogICAgcHVzaGJ5dGVzIDB4ODAyZDRmNDIgLy8gbWV0aG9kICJUb2tlbkFnZW50QWRkZWQoYWRkcmVzcykiCiAgICBzd2FwCiAgICBjb25jYXQKICAgIGxvZwogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbXBsaWFuY2UvbGVnYWN5L2Jhc2ljX2NvbXBsaWFuY2UucHk6NzEKICAgIC8vIEBhcmM0LmFiaW1ldGhvZAogICAgaW50Y18xIC8vIDEKICAgIHJldHVybgoKCi8vIHNtYXJ0X2NvbnRyYWN0cy5jb21wbGlhbmNlLmxlZ2FjeS5iYXNpY19jb21wbGlhbmNlLkJhc2ljQ29tcGxpYW5jZS5yZW1vdmVfdG9rZW5fYWdlbnRbcm91dGluZ10oKSAtPiB2b2lkOgpyZW1vdmVfdG9rZW5fYWdlbnQ6CiAgICAvLyBzbWFydF9jb250cmFjdHMvY29tcGxpYW5jZS9sZWdhY3kvYmFzaWNfY29tcGxpYW5jZS5weTo3OAogICAgLy8gQGFyYzQuYWJpbWV0aG9kCiAgICB0eG5hIEFwcGxpY2F0aW9uQXJncyAxCiAgICBkdXAKICAgIGxlbgogICAgaW50Y18yIC8vIDMyCiAgICA9PQogICAgYXNzZXJ0IC8vIGludmFsaWQgbnVtYmVyIG9mIGJ5dGVzIGZvciBhcmM0LnN0YXRpY19hcnJheTxhcmM0LnVpbnQ4LCAzMj4KICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9jb21wbGlhbmNlL2xlZ2FjeS9iYXNpY19jb21wbGlhbmNlLnB5OjgwCiAgICAvLyBzZWxmLm9ubHlfb3duZXIoKQogICAgY2FsbHN1YiBvbmx5X293bmVyCiAgICAvLyBzbWFydF9jb250cmFjdHMvY29tcGxpYW5jZS9sZWdhY3kvYmFzaWNfY29tcGxpYW5jZS5weTo4MQogICAgLy8gYXNzZXJ0IHNlbGYudG9rZW5fYWdlbnRzLmdldChhZ2VudF9hZGRyZXNzLm5hdGl2ZSwgZGVmYXVsdD1GYWxzZSksIGVyci5BR0VOVF9OT1RfUkVHSVNURVJFRAogICAgYnl0ZWMgNCAvLyAweDc0NjEKICAgIGRpZyAxCiAgICBjb25jYXQKICAgIGR1cAogICAgYm94X2dldAogICAgc3dhcAogICAgYnRvaQogICAgaW50Y18wIC8vIDAKICAgIHN3YXAKICAgIHVuY292ZXIgMgogICAgc2VsZWN0CiAgICBhc3NlcnQgLy8gVGhpcyBBZ2VudCBpcyBub3QgcmVnaXN0ZXJlZCB5ZXQKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9jb21wbGlhbmNlL2xlZ2FjeS9iYXNpY19jb21wbGlhbmNlLnB5OjgyCiAgICAvLyBkZWwgc2VsZi50b2tlbl9hZ2VudHNbYWdlbnRfYWRkcmVzcy5uYXRpdmVdCiAgICBib3hfZGVsCiAgICBwb3AKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9jb21wbGlhbmNlL2xlZ2FjeS9iYXNpY19jb21wbGlhbmNlLnB5OjgzCiAgICAvLyBhcmM0LmVtaXQoIlRva2VuQWdlbnRSZW1vdmVkKGFkZHJlc3MpIiwgYWdlbnRfYWRkcmVzcykKICAgIHB1c2hieXRlcyAweGQ1YjczOWI2IC8vIG1ldGhvZCAiVG9rZW5BZ2VudFJlbW92ZWQoYWRkcmVzcykiCiAgICBzd2FwCiAgICBjb25jYXQKICAgIGxvZwogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbXBsaWFuY2UvbGVnYWN5L2Jhc2ljX2NvbXBsaWFuY2UucHk6NzgKICAgIC8vIEBhcmM0LmFiaW1ldGhvZAogICAgaW50Y18xIC8vIDEKICAgIHJldHVybgoKCi8vIHNtYXJ0X2NvbnRyYWN0cy5jb21wbGlhbmNlLmxlZ2FjeS5iYXNpY19jb21wbGlhbmNlLkJhc2ljQ29tcGxpYW5jZS5pc190b2tlbl9hZ2VudFtyb3V0aW5nXSgpIC0+IHZvaWQ6CmlzX3Rva2VuX2FnZW50OgogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbXBsaWFuY2UvbGVnYWN5L2Jhc2ljX2NvbXBsaWFuY2UucHk6ODUKICAgIC8vIEBhcmM0LmFiaW1ldGhvZChyZWFkb25seT1UcnVlKQogICAgdHhuYSBBcHBsaWNhdGlvbkFyZ3MgMQogICAgZHVwCiAgICBsZW4KICAgIGludGNfMiAvLyAzMgogICAgPT0KICAgIGFzc2VydCAvLyBpbnZhbGlkIG51bWJlciBvZiBieXRlcyBmb3IgYXJjNC5zdGF0aWNfYXJyYXk8YXJjNC51aW50OCwgMzI+CiAgICAvLyBzbWFydF9jb250cmFjdHMvY29tcGxpYW5jZS9sZWdhY3kvYmFzaWNfY29tcGxpYW5jZS5weTo4NwogICAgLy8gcmV0dXJuIHNlbGYudG9rZW5fYWdlbnRzLmdldChhZ2VudF9hZGRyZXNzLm5hdGl2ZSwgZGVmYXVsdD1GYWxzZSkKICAgIGJ5dGVjIDQgLy8gMHg3NDYxCiAgICBzd2FwCiAgICBjb25jYXQKICAgIGJveF9nZXQKICAgIHN3YXAKICAgIGJ0b2kKICAgIGludGNfMCAvLyAwCiAgICBzd2FwCiAgICB1bmNvdmVyIDIKICAgIHNlbGVjdAogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbXBsaWFuY2UvbGVnYWN5L2Jhc2ljX2NvbXBsaWFuY2UucHk6ODUKICAgIC8vIEBhcmM0LmFiaW1ldGhvZChyZWFkb25seT1UcnVlKQogICAgcHVzaGJ5dGVzIDB4MDAKICAgIGludGNfMCAvLyAwCiAgICB1bmNvdmVyIDIKICAgIHNldGJpdAogICAgYnl0ZWNfMiAvLyAweDE1MWY3Yzc1CiAgICBzd2FwCiAgICBjb25jYXQKICAgIGxvZwogICAgaW50Y18xIC8vIDEKICAgIHJldHVybgoKCi8vIHNtYXJ0X2NvbnRyYWN0cy5jb21wbGlhbmNlLmxlZ2FjeS5iYXNpY19jb21wbGlhbmNlLkJhc2ljQ29tcGxpYW5jZS5pc190b2tlbl9ib3VuZFtyb3V0aW5nXSgpIC0+IHZvaWQ6CmlzX3Rva2VuX2JvdW5kOgogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbXBsaWFuY2UvbGVnYWN5L2Jhc2ljX2NvbXBsaWFuY2UucHk6ODkKICAgIC8vIEBhcmM0LmFiaW1ldGhvZChyZWFkb25seT1UcnVlKQogICAgdHhuYSBBcHBsaWNhdGlvbkFyZ3MgMQogICAgZHVwCiAgICBsZW4KICAgIGludGNfMyAvLyA4CiAgICA9PQogICAgYXNzZXJ0IC8vIGludmFsaWQgbnVtYmVyIG9mIGJ5dGVzIGZvciBhcmM0LnVpbnQ2NAogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbXBsaWFuY2UvbGVnYWN5L2Jhc2ljX2NvbXBsaWFuY2UucHk6OTEKICAgIC8vIHJldHVybiB0b2tlbi5uYXRpdmUgIT0gMCBhbmQgdG9rZW4ubmF0aXZlID09IHNlbGYudG9rZW5fYm91bmRfYXBwLnZhbHVlCiAgICBidG9pCiAgICBkdXAKICAgIGJ6IGlzX3Rva2VuX2JvdW5kX2Jvb2xfZmFsc2VANAogICAgaW50Y18wIC8vIDAKICAgIGJ5dGVjXzEgLy8gInRva2VuIgogICAgYXBwX2dsb2JhbF9nZXRfZXgKICAgIGFzc2VydCAvLyBjaGVjayBzZWxmLnRva2VuX2JvdW5kX2FwcCBleGlzdHMKICAgIGRpZyAxCiAgICA9PQogICAgYnogaXNfdG9rZW5fYm91bmRfYm9vbF9mYWxzZUA0CiAgICBpbnRjXzEgLy8gMQoKaXNfdG9rZW5fYm91bmRfYm9vbF9tZXJnZUA1OgogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbXBsaWFuY2UvbGVnYWN5L2Jhc2ljX2NvbXBsaWFuY2UucHk6ODkKICAgIC8vIEBhcmM0LmFiaW1ldGhvZChyZWFkb25seT1UcnVlKQogICAgcHVzaGJ5dGVzIDB4MDAKICAgIGludGNfMCAvLyAwCiAgICB1bmNvdmVyIDIKICAgIHNldGJpdAogICAgYnl0ZWNfMiAvLyAweDE1MWY3Yzc1CiAgICBzd2FwCiAgICBjb25jYXQKICAgIGxvZwogICAgaW50Y18xIC8vIDEKICAgIHJldHVybgoKaXNfdG9rZW5fYm91bmRfYm9vbF9mYWxzZUA0OgogICAgaW50Y18wIC8vIDAKICAgIGIgaXNfdG9rZW5fYm91bmRfYm9vbF9tZXJnZUA1CgoKLy8gc21hcnRfY29udHJhY3RzLmNvbXBsaWFuY2UubGVnYWN5LmJhc2ljX2NvbXBsaWFuY2UuQmFzaWNDb21wbGlhbmNlLnRva2VuX2JvdW5kW3JvdXRpbmddKCkgLT4gdm9pZDoKdG9rZW5fYm91bmQ6CiAgICAvLyBzbWFydF9jb250cmFjdHMvY29tcGxpYW5jZS9sZWdhY3kvYmFzaWNfY29tcGxpYW5jZS5weTo5NQogICAgLy8gcmV0dXJuIHNlbGYudG9rZW5fYm91bmRfYXBwLnZhbHVlCiAgICBpbnRjXzAgLy8gMAogICAgYnl0ZWNfMSAvLyAidG9rZW4iCiAgICBhcHBfZ2xvYmFsX2dldF9leAogICAgYXNzZXJ0IC8vIGNoZWNrIHNlbGYudG9rZW5fYm91bmRfYXBwIGV4aXN0cwogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbXBsaWFuY2UvbGVnYWN5L2Jhc2ljX2NvbXBsaWFuY2UucHk6OTMKICAgIC8vIEBhcmM0LmFiaW1ldGhvZChyZWFkb25seT1UcnVlKQogICAgaXRvYgogICAgYnl0ZWNfMiAvLyAweDE1MWY3Yzc1CiAgICBzd2FwCiAgICBjb25jYXQKICAgIGxvZwogICAgaW50Y18xIC8vIDEKICAgIHJldHVybgoKCi8vIHNtYXJ0X2NvbnRyYWN0cy5jb21wbGlhbmNlLmxlZ2FjeS5iYXNpY19jb21wbGlhbmNlLkJhc2ljQ29tcGxpYW5jZS5iaW5kX3Rva2VuW3JvdXRpbmddKCkgLT4gdm9pZDoKYmluZF90b2tlbjoKICAgIHB1c2hieXRlcyAiIgogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbXBsaWFuY2UvbGVnYWN5L2Jhc2ljX2NvbXBsaWFuY2UucHk6OTcKICAgIC8vIEBhcmM0LmFiaW1ldGhvZAogICAgdHhuYSBBcHBsaWNhdGlvbkFyZ3MgMQogICAgZHVwbiAyCiAgICBsZW4KICAgIGludGNfMyAvLyA4CiAgICA9PQogICAgYXNzZXJ0IC8vIGludmFsaWQgbnVtYmVyIG9mIGJ5dGVzIGZvciBhcmM0LnVpbnQ2NAogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbXBsaWFuY2UvbGVnYWN5L2Jhc2ljX2NvbXBsaWFuY2UucHk6OTkKICAgIC8vIGlzX3Rva2VuID0gdG9rZW4ubmF0aXZlICE9IDAgYW5kIEdsb2JhbC5jYWxsZXJfYXBwbGljYXRpb25faWQgPT0gdG9rZW4ubmF0aXZlCiAgICBidG9pCiAgICBkdXAKICAgIGJ6IGJpbmRfdG9rZW5fYm9vbF9mYWxzZUA0CiAgICBnbG9iYWwgQ2FsbGVyQXBwbGljYXRpb25JRAogICAgZGlnIDEKICAgID09CiAgICBieiBiaW5kX3Rva2VuX2Jvb2xfZmFsc2VANAogICAgaW50Y18xIC8vIDEKICAgIGJ1cnkgMwoKYmluZF90b2tlbl9ib29sX21lcmdlQDU6CiAgICAvLyBzbWFydF9jb250cmFjdHMvY29tcGxpYW5jZS9sZWdhY3kvYmFzaWNfY29tcGxpYW5jZS5weToxMDAKICAgIC8vIGFzc2VydCBUeG4uc2VuZGVyID09IHNlbGYub3duZXIudmFsdWUgb3IgKHNlbGYudG9rZW5fYm91bmRfYXBwLnZhbHVlID09IDAgYW5kIGlzX3Rva2VuKSwgZXJyLk9OTFlfT1dORVJfT1JfVE9LRU4KICAgIHR4biBTZW5kZXIKICAgIGludGNfMCAvLyAwCiAgICBieXRlY18wIC8vICJvd25lciIKICAgIGFwcF9nbG9iYWxfZ2V0X2V4CiAgICBhc3NlcnQgLy8gY2hlY2sgc2VsZi5vd25lciBleGlzdHMKICAgID09CiAgICBibnogYmluZF90b2tlbl9ib29sX3RydWVAOAogICAgaW50Y18wIC8vIDAKICAgIGJ5dGVjXzEgLy8gInRva2VuIgogICAgYXBwX2dsb2JhbF9nZXRfZXgKICAgIGFzc2VydCAvLyBjaGVjayBzZWxmLnRva2VuX2JvdW5kX2FwcCBleGlzdHMKICAgIGJueiBiaW5kX3Rva2VuX2Jvb2xfZmFsc2VAOQogICAgZGlnIDIKICAgIGJ6IGJpbmRfdG9rZW5fYm9vbF9mYWxzZUA5CgpiaW5kX3Rva2VuX2Jvb2xfdHJ1ZUA4OgogICAgaW50Y18xIC8vIDEKCmJpbmRfdG9rZW5fYm9vbF9tZXJnZUAxMDoKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9jb21wbGlhbmNlL2xlZ2FjeS9iYXNpY19jb21wbGlhbmNlLnB5OjEwMAogICAgLy8gYXNzZXJ0IFR4bi5zZW5kZXIgPT0gc2VsZi5vd25lci52YWx1ZSBvciAoc2VsZi50b2tlbl9ib3VuZF9hcHAudmFsdWUgPT0gMCBhbmQgaXNfdG9rZW4pLCBlcnIuT05MWV9PV05FUl9PUl9UT0tFTgogICAgYXNzZXJ0IC8vIG9ubHkgb3duZXIgb3IgdG9rZW4gY2FuIGNhbGwKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9jb21wbGlhbmNlL2xlZ2FjeS9iYXNpY19jb21wbGlhbmNlLnB5OjEwMQogICAgLy8gYXNzZXJ0IHRva2VuLm5hdGl2ZSAhPSAwLCBlcnIuWkVST19BRERSRVNTCiAgICBkdXAKICAgIGFzc2VydCAvLyBpbnZhbGlkIGFyZ3VtZW50IC0gemVybyBhZGRyZXNzCiAgICAvLyBzbWFydF9jb250cmFjdHMvY29tcGxpYW5jZS9sZWdhY3kvYmFzaWNfY29tcGxpYW5jZS5weToxMDIKICAgIC8vIHNlbGYudG9rZW5fYm91bmRfYXBwLnZhbHVlID0gdG9rZW4ubmF0aXZlCiAgICBieXRlY18xIC8vICJ0b2tlbiIKICAgIHN3YXAKICAgIGFwcF9nbG9iYWxfcHV0CiAgICAvLyBzbWFydF9jb250cmFjdHMvY29tcGxpYW5jZS9sZWdhY3kvYmFzaWNfY29tcGxpYW5jZS5weToxMDMKICAgIC8vIGFyYzQuZW1pdCgiVG9rZW5Cb3VuZCh1aW50NjQpIiwgdG9rZW4pCiAgICBwdXNoYnl0ZXMgMHg2MzVmYjRjZCAvLyBtZXRob2QgIlRva2VuQm91bmQodWludDY0KSIKICAgIHN3YXAKICAgIGNvbmNhdAogICAgbG9nCiAgICAvLyBzbWFydF9jb250cmFjdHMvY29tcGxpYW5jZS9sZWdhY3kvYmFzaWNfY29tcGxpYW5jZS5weTo5NwogICAgLy8gQGFyYzQuYWJpbWV0aG9kCiAgICBpbnRjXzEgLy8gMQogICAgcmV0dXJuCgpiaW5kX3Rva2VuX2Jvb2xfZmFsc2VAOToKICAgIGludGNfMCAvLyAwCiAgICBiIGJpbmRfdG9rZW5fYm9vbF9tZXJnZUAxMAoKYmluZF90b2tlbl9ib29sX2ZhbHNlQDQ6CiAgICBpbnRjXzAgLy8gMAogICAgYnVyeSAzCiAgICBiIGJpbmRfdG9rZW5fYm9vbF9tZXJnZUA1CgoKLy8gc21hcnRfY29udHJhY3RzLmNvbXBsaWFuY2UubGVnYWN5LmJhc2ljX2NvbXBsaWFuY2UuQmFzaWNDb21wbGlhbmNlLnVuYmluZF90b2tlbltyb3V0aW5nXSgpIC0+IHZvaWQ6CnVuYmluZF90b2tlbjoKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9jb21wbGlhbmNlL2xlZ2FjeS9iYXNpY19jb21wbGlhbmNlLnB5OjEwNQogICAgLy8gQGFyYzQuYWJpbWV0aG9kCiAgICB0eG5hIEFwcGxpY2F0aW9uQXJncyAxCiAgICBkdXBuIDIKICAgIGxlbgogICAgaW50Y18zIC8vIDgKICAgID09CiAgICBhc3NlcnQgLy8gaW52YWxpZCBudW1iZXIgb2YgYnl0ZXMgZm9yIGFyYzQudWludDY0CiAgICAvLyBzbWFydF9jb250cmFjdHMvY29tcGxpYW5jZS9sZWdhY3kvYmFzaWNfY29tcGxpYW5jZS5weToxMDcKICAgIC8vIGlzX3Rva2VuID0gdG9rZW4ubmF0aXZlICE9IDAgYW5kIEdsb2JhbC5jYWxsZXJfYXBwbGljYXRpb25faWQgPT0gdG9rZW4ubmF0aXZlCiAgICBidG9pCiAgICBkdXAKICAgIGJ6IHVuYmluZF90b2tlbl9ib29sX2ZhbHNlQDQKICAgIGdsb2JhbCBDYWxsZXJBcHBsaWNhdGlvbklECiAgICBkaWcgMQogICAgPT0KICAgIGJ6IHVuYmluZF90b2tlbl9ib29sX2ZhbHNlQDQKICAgIGludGNfMSAvLyAxCgp1bmJpbmRfdG9rZW5fYm9vbF9tZXJnZUA1OgogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbXBsaWFuY2UvbGVnYWN5L2Jhc2ljX2NvbXBsaWFuY2UucHk6MTA4CiAgICAvLyBhc3NlcnQgVHhuLnNlbmRlciA9PSBzZWxmLm93bmVyLnZhbHVlIG9yIGlzX3Rva2VuLCBlcnIuT05MWV9PV05FUl9PUl9UT0tFTgogICAgdHhuIFNlbmRlcgogICAgaW50Y18wIC8vIDAKICAgIGJ5dGVjXzAgLy8gIm93bmVyIgogICAgYXBwX2dsb2JhbF9nZXRfZXgKICAgIGFzc2VydCAvLyBjaGVjayBzZWxmLm93bmVyIGV4aXN0cwogICAgPT0KICAgIHx8CiAgICBhc3NlcnQgLy8gb25seSBvd25lciBvciB0b2tlbiBjYW4gY2FsbAogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbXBsaWFuY2UvbGVnYWN5L2Jhc2ljX2NvbXBsaWFuY2UucHk6MTA5CiAgICAvLyBhc3NlcnQgdG9rZW4ubmF0aXZlID09IHNlbGYudG9rZW5fYm91bmRfYXBwLnZhbHVlLCBlcnIuVE9LRU5fTk9UX0JPVU5ECiAgICBpbnRjXzAgLy8gMAogICAgYnl0ZWNfMSAvLyAidG9rZW4iCiAgICBhcHBfZ2xvYmFsX2dldF9leAogICAgYXNzZXJ0IC8vIGNoZWNrIHNlbGYudG9rZW5fYm91bmRfYXBwIGV4aXN0cwogICAgPT0KICAgIGFzc2VydCAvLyBUaGlzIHRva2VuIGlzIG5vdCBib3VuZAogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbXBsaWFuY2UvbGVnYWN5L2Jhc2ljX2NvbXBsaWFuY2UucHk6MTEwCiAgICAvLyBzZWxmLnRva2VuX2JvdW5kX2FwcC52YWx1ZSA9IFVJbnQ2NCgwKQogICAgYnl0ZWNfMSAvLyAidG9rZW4iCiAgICBpbnRjXzAgLy8gMAogICAgYXBwX2dsb2JhbF9wdXQKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9jb21wbGlhbmNlL2xlZ2FjeS9iYXNpY19jb21wbGlhbmNlLnB5OjExMQogICAgLy8gYXJjNC5lbWl0KCJUb2tlblVuYm91bmQodWludDY0KSIsIHRva2VuKQogICAgcHVzaGJ5dGVzIDB4NWNiMzAwM2MgLy8gbWV0aG9kICJUb2tlblVuYm91bmQodWludDY0KSIKICAgIHN3YXAKICAgIGNvbmNhdAogICAgbG9nCiAgICAvLyBzbWFydF9jb250cmFjdHMvY29tcGxpYW5jZS9sZWdhY3kvYmFzaWNfY29tcGxpYW5jZS5weToxMDUKICAgIC8vIEBhcmM0LmFiaW1ldGhvZAogICAgaW50Y18xIC8vIDEKICAgIHJldHVybgoKdW5iaW5kX3Rva2VuX2Jvb2xfZmFsc2VANDoKICAgIGludGNfMCAvLyAwCiAgICBiIHVuYmluZF90b2tlbl9ib29sX21lcmdlQDUKCgovLyBzbWFydF9jb250cmFjdHMuY29tbW9uLnJvbGVzLk93bmFibGUuZ2V0X293bmVyW3JvdXRpbmddKCkgLT4gdm9pZDoKZ2V0X293bmVyOgogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbW1vbi9yb2xlcy5weTozNgogICAgLy8gcmV0dXJuIGFyYzQuQWRkcmVzcyhzZWxmLm93bmVyLnZhbHVlKQogICAgaW50Y18wIC8vIDAKICAgIGJ5dGVjXzAgLy8gIm93bmVyIgogICAgYXBwX2dsb2JhbF9nZXRfZXgKICAgIGFzc2VydCAvLyBjaGVjayBzZWxmLm93bmVyIGV4aXN0cwogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbW1vbi9yb2xlcy5weTozNAogICAgLy8gQGFyYzQuYWJpbWV0aG9kKHJlYWRvbmx5PVRydWUsIG5hbWU9Im93bmVyIikKICAgIGJ5dGVjXzIgLy8gMHgxNTFmN2M3NQogICAgc3dhcAogICAgY29uY2F0CiAgICBsb2cKICAgIGludGNfMSAvLyAxCiAgICByZXR1cm4KCgovLyBzbWFydF9jb250cmFjdHMuY29tbW9uLnJvbGVzLk93bmFibGUudHJhbnNmZXJfb3duZXJzaGlwW3JvdXRpbmddKCkgLT4gdm9pZDoKdHJhbnNmZXJfb3duZXJzaGlwOgogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbW1vbi9yb2xlcy5weTozOAogICAgLy8gQGFyYzQuYWJpbWV0aG9kCiAgICB0eG5hIEFwcGxpY2F0aW9uQXJncyAxCiAgICBkdXAKICAgIGxlbgogICAgaW50Y18yIC8vIDMyCiAgICA9PQogICAgYXNzZXJ0IC8vIGludmFsaWQgbnVtYmVyIG9mIGJ5dGVzIGZvciBhcmM0LnN0YXRpY19hcnJheTxhcmM0LnVpbnQ4LCAzMj4KICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9jb21tb24vcm9sZXMucHk6NDAKICAgIC8vIHNlbGYub25seV9vd25lcigpCiAgICBjYWxsc3ViIG9ubHlfb3duZXIKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9jb21tb24vcm9sZXMucHk6NDEKICAgIC8vIGFzc2VydCBuZXdfb3duZXIubmF0aXZlICE9IEdsb2JhbC56ZXJvX2FkZHJlc3MsIGVyci5aRVJPX0FERFJFU1MKICAgIGR1cAogICAgZ2xvYmFsIFplcm9BZGRyZXNzCiAgICAhPQogICAgYXNzZXJ0IC8vIGludmFsaWQgYXJndW1lbnQgLSB6ZXJvIGFkZHJlc3MKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9jb21tb24vcm9sZXMucHk6NDIKICAgIC8vIGFyYzQuZW1pdCgiT3duZXJzaGlwVHJhbnNmZXJyZWQoYWRkcmVzcyxhZGRyZXNzKSIsIGFyYzQuQWRkcmVzcyhzZWxmLm93bmVyLnZhbHVlKSwgbmV3X293bmVyKQogICAgaW50Y18wIC8vIDAKICAgIGJ5dGVjXzAgLy8gIm93bmVyIgogICAgYXBwX2dsb2JhbF9nZXRfZXgKICAgIGFzc2VydCAvLyBjaGVjayBzZWxmLm93bmVyIGV4aXN0cwogICAgZHVwCiAgICBsZW4KICAgIGludGNfMiAvLyAzMgogICAgPT0KICAgIGFzc2VydCAvLyBpbnZhbGlkIHNpemUKICAgIGRpZyAxCiAgICBjb25jYXQKICAgIGJ5dGVjXzMgLy8gbWV0aG9kICJPd25lcnNoaXBUcmFuc2ZlcnJlZChhZGRyZXNzLGFkZHJlc3MpIgogICAgc3dhcAogICAgY29uY2F0CiAgICBsb2cKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9jb21tb24vcm9sZXMucHk6NDMKICAgIC8vIHNlbGYub3duZXIudmFsdWUgPSBuZXdfb3duZXIubmF0aXZlCiAgICBieXRlY18wIC8vICJvd25lciIKICAgIHN3YXAKICAgIGFwcF9nbG9iYWxfcHV0CiAgICAvLyBzbWFydF9jb250cmFjdHMvY29tbW9uL3JvbGVzLnB5OjM4CiAgICAvLyBAYXJjNC5hYmltZXRob2QKICAgIGludGNfMSAvLyAxCiAgICByZXR1cm4KCgovLyBzbWFydF9jb250cmFjdHMuY29tbW9uLnJvbGVzLk93bmFibGUucmVub3VuY2Vfb3duZXJzaGlwW3JvdXRpbmddKCkgLT4gdm9pZDoKcmVub3VuY2Vfb3duZXJzaGlwOgogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbW1vbi9yb2xlcy5weTo0NwogICAgLy8gc2VsZi5vbmx5X293bmVyKCkKICAgIGNhbGxzdWIgb25seV9vd25lcgogICAgLy8gc21hcnRfY29udHJhY3RzL2NvbW1vbi9yb2xlcy5weTo0OAogICAgLy8gYXJjNC5lbWl0KCJPd25lcnNoaXBUcmFuc2ZlcnJlZChhZGRyZXNzLGFkZHJlc3MpIiwgYXJjNC5BZGRyZXNzKHNlbGYub3duZXIudmFsdWUpLCBhcmM0LkFkZHJlc3MoR2xvYmFsLnplcm9fYWRkcmVzcykpCiAgICBpbnRjXzAgLy8gMAogICAgYnl0ZWNfMCAvLyAib3duZXIiCiAgICBhcHBfZ2xvYmFsX2dldF9leAogICAgYXNzZXJ0IC8vIGNoZWNrIHNlbGYub3duZXIgZXhpc3RzCiAgICBkdXAKICAgIGxlbgogICAgaW50Y18yIC8vIDMyCiAgICA9PQogICAgYXNzZXJ0IC8vIGludmFsaWQgc2l6ZQogICAgZ2xvYmFsIFplcm9BZGRyZXNzCiAgICBjb25jYXQKICAgIGJ5dGVjXzMgLy8gbWV0aG9kICJPd25lcnNoaXBUcmFuc2ZlcnJlZChhZGRyZXNzLGFkZHJlc3MpIgogICAgc3dhcAogICAgY29uY2F0CiAgICBsb2cKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9jb21tb24vcm9sZXMucHk6NDkKICAgIC8vIHNlbGYub3duZXIudmFsdWUgPSBHbG9iYWwuemVyb19hZGRyZXNzCiAgICBieXRlY18wIC8vICJvd25lciIKICAgIGdsb2JhbCBaZXJvQWRkcmVzcwogICAgYXBwX2dsb2JhbF9wdXQKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9jb21tb24vcm9sZXMucHk6NDUKICAgIC8vIEBhcmM0LmFiaW1ldGhvZAogICAgaW50Y18xIC8vIDEKICAgIHJldHVybgoKCi8vIHNtYXJ0X2NvbnRyYWN0cy5jb21tb24ucm9sZXMuT3duYWJsZS5vbmx5X293bmVyKCkgLT4gdm9pZDoKb25seV9vd25lcjoKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9jb21tb24vcm9sZXMucHk6MjgKICAgIC8vIGFzc2VydCBUeG4uc2VuZGVyID09IHNlbGYub3duZXIudmFsdWUsIGVyci5OT1RfT1dORVIKICAgIHR4biBTZW5kZXIKICAgIGludGNfMCAvLyAwCiAgICBieXRlY18wIC8vICJvd25lciIKICAgIGFwcF9nbG9iYWxfZ2V0X2V4CiAgICBhc3NlcnQgLy8gY2hlY2sgc2VsZi5vd25lciBleGlzdHMKICAgID09CiAgICBhc3NlcnQgLy8gT3duYWJsZTogY2FsbGVyIGlzIG5vdCB0aGUgb3duZXIKICAgIHJldHN1Ygo=",
+        "clear": "I3ByYWdtYSB2ZXJzaW9uIDExCiNwcmFnbWEgdHlwZXRyYWNrIGZhbHNlCgovLyBhbGdvcHkuYXJjNC5BUkM0Q29udHJhY3QuY2xlYXJfc3RhdGVfcHJvZ3JhbSgpIC0+IHVpbnQ2NDoKbWFpbjoKICAgIHB1c2hpbnQgMQogICAgcmV0dXJuCg=="
+    },
+    "byteCode": {
+        "approval": "CyAEAAEgCCYFBW93bmVyBXRva2VuBBUffHUEmiI++wJ0YTEYQAAHKDIDZykiZzEbQQCBMRkURDEYQQBqgg4EcnkfTgST/1QKBDNmPRwEFyt5BgStfpLpBCuhAFYELayW7wTARtiHBGGQPEsE8GE8LwRA4jbHBLG7sKgEhSZNfgTyXLLuNhoAjg4AMQBIAFgAaACHALAA1wD4ASEBLAF5AbEBuwHgAIAEzGlOqjYaAI4BAAgAMRkUMRgQQzYaAUkVJBJESTIDE0QoSwFnMgNMUCtMULAjQzYaARUkEkQ2GgIVJBJENhoDFSUSRCNDNhoBFSQSRDYaAhUlEkQjQzYaARUkEkQ2GgIVJRJEI0M2GgEVJBJENhoCFSQSRDYaAxUlEkSABRUffHWAsCNDNhoBSRUkEkSIAWcnBEsBUEm+TBciTE8CTRREIxa/gASALU9CTFCwI0M2GgFJFSQSRIgBPicESwFQSb5MFyJMTwJNRLxIgATVtzm2TFCwI0M2GgFJFSQSRCcETFC+TBciTE8CTYABACJPAlQqTFCwI0M2GgFJFSUSRBdJQQAYIillREsBEkEADiOAAQAiTwJUKkxQsCNDIkL/7yIpZUQWKkxQsCNDgAA2GgFHAhUlEkQXSUEANzINSwESQQAvI0UDMQAiKGVEEkAADCIpZURAABdLAkEAEiNESUQpTGeABGNftM1MULAjQyJC/+siRQNC/842GgFHAhUlEkQXSUEAJjINSwESQQAeIzEAIihlRBIRRCIpZUQSRCkiZ4AEXLMAPExQsCNDIkL/3yIoZUQqTFCwI0M2GgFJFSQSRIgAM0kyAxNEIihlREkVJBJESwFQK0xQsChMZyNDiAAWIihlREkVJBJEMgNQK0xQsCgyA2cjQzEAIihlRBJEiQ==",
+        "clear": "C4EBQw=="
+    },
+    "compilerInfo": {
+        "compiler": "puya",
+        "compilerVersion": {
+            "major": 5,
+            "minor": 10,
+            "patch": 1
+        }
+    },
+    "events": [
+        {
+            "name": "OwnershipTransferred",
+            "args": [
+                {
+                    "type": "address",
+                    "name": "field1"
+                },
+                {
+                    "type": "address",
+                    "name": "field2"
+                }
+            ]
+        },
+        {
+            "name": "TokenAgentAdded",
+            "args": [
+                {
+                    "type": "address",
+                    "name": "field1"
+                }
+            ]
+        },
+        {
+            "name": "TokenAgentRemoved",
+            "args": [
+                {
+                    "type": "address",
+                    "name": "field1"
+                }
+            ]
+        },
+        {
+            "name": "TokenBound",
+            "args": [
+                {
+                    "type": "uint64",
+                    "name": "field1"
+                }
+            ]
+        },
+        {
+            "name": "TokenUnbound",
+            "args": [
+                {
+                    "type": "uint64",
+                    "name": "field1"
+                }
+            ]
+        }
+    ],
+    "templateVariables": {}
+}

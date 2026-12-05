@@ -1,0 +1,7 @@
+{
+  "_readme": "Local rehearsal (AlgoKit LocalNet or a local DevMode algod). The demo script creates the KYC ClaimIssuer and investors; this config deploys the infrastructure and a gateway. Dummy data only.",
+  "network": "localnet",
+  "factoryFunding": 15,
+  "idFactoryFunding": 5,
+  "trexGateway": { "enabled": true, "public": false, "deployers": [] }
+}

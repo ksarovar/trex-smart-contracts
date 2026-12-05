@@ -1,0 +1,8168 @@
+{
+  "version": 3,
+  "sources": [
+    "../../../smart_contracts/common/crypto.py",
+    "../../../smart_contracts/common/roles.py",
+    "../../../smart_contracts/compliance/legacy/approve_transfer.py",
+    "../../../smart_contracts/compliance/legacy/basic_compliance.py"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;ACiBgD;AAAf;;AAAzB;AEHkD;AAAf;AAAnC;ADAR;;AAAA;;;AAAA;;AAAA;AAAA;AAAA;;AAAA;;;AAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;;;AAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;AAAA;;;;;;AAAA;;;AAAA;;;;AAAA;ADeK;;AAAA;AAAA;;AAAA;AAAA;ACPA;;;AAAA;AAAA;AAAA;AAAA;AAAA;ADDU;AAAS;;AAAT;AAAP;AACA;AAAA;;AAAA;AACgE;;AAAhE;AAAA;AAAA;;AAAA;AAAA;AAAA;ACDH;AAAA;AAQA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAEG;;;AACmC;AAAA;AAA7B;;AAAA;;AAAA;;AAAA;;;AACK;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAA+B;AAA/B;AAAA;;AAAA;AAAJ;AAAP;AACqB;AAArB;AAAA;AAC4F;AAAA;AAAA;AAAA;AAAZ;AAAhF;;AAAA;;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;;;;;;AAAA;AAAA;AAAA;AANH;AAAA;AAQA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAEG;;;AACmC;AAAA;AAA7B;;AAAA;;AAAA;;AAAA;;;AACC;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAA+B;AAA/B;AAAA;;AAAA;AAAP;AACA;;AAC2F;AAAA;AAAA;AAAA;AAAZ;AAA/E;;AAAA;;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AANH;AAAA;AAQA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAEyD;AAA7B;;;AAAlB;AAAA;AAAA;AAAA;AAAA;AAAA;AAAuE;AAAvE;AAAA;;AAAA;AAFV;;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAIA;;;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;AAEG;;;AACmC;AAA7B;;;AACH;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAA+B;AAA/B;AAAA;;AAAA;AAAX;;;AACY;AAAA;;AAC2F;AAAA;AAAA;AAAA;AAAZ;AAA/E;;AAAA;;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AANP;AAAA;AAQA;;;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAEG;;;AAFH;AAAA;AAIA;;;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAEG;;;AAFH;AAAA;AAIA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAEU;;;AAFV;;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAIA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;ACAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAEG;;;AACW;;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAoD;AAApD;AAAA;;AAAA;AAAJ;AAAP;AAC0C;AAA1C;AAAA;AACA;;;;;;AAAA;AAAA;AAAA;AALH;AAAA;AAOA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAEG;;;AACO;;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAoD;AAApD;AAAA;;AAAA;AAAP;AACA;;AACA;;;;;;AAAA;AAAA;AAAA;AALH;AAAA;AAOA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAEU;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAoD;AAApD;AAAA;;AAAA;AAFV;;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAIA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAEU;AAAA;AAAA;;;AAAsC;AAAA;AAAA;AAAA;AAAhB;;AAAA;AAAtB;;;;AAFV;;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;;;AAMU;AAAA;AAAA;AAAA;AAFV;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAIA;;;AAAA;;AAAA;AAAA;AAAA;AAAA;AAEc;AAAA;AAAA;;;AAAsB;;AAAA;;AAAA;AAAtB;;;;;;AACJ;;AAAc;AAAA;AAAA;AAAA;AAAd;AAAA;;;AAAmC;AAAA;AAAA;AAAA;AAAA;;;AAAA;;AAAA;;;;AAA1C;AACA;AAAA;AACA;AAAA;AAAA;AACA;;;;;;AAAA;AAAA;AAAA;AANH;AAAA;;;;;;;;;;;AAQA;;;AAAA;;AAAA;AAAA;AAAA;AAAA;AAEc;AAAA;AAAA;;;AAAsB;;AAAA;;AAAA;AAAtB;;;;AACJ;;AAAc;AAAA;AAAA;AAAA;AAAd;AAAA;AAAP;AACuB;AAAA;AAAA;AAAA;AAAhB;AAAP;AACA;AAA6B;AAA7B;AACA;;;;;;AAAA;AAAA;AAAA;AANH;AAAA;;;;;AFrEuB;AAAA;AAAA;AAAA;AAFvB;AAAA;AAAA;AAAA;AAAA;AAAA;AAIA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAEG;;;AACO;AAAoB;;AAApB;AAAP;AACgE;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAhE;;AAAA;AAAA;;AAAA;AAAA;AAAA;AACA;AAAA;AAAA;AALH;AAAA;AASG;;;AACgE;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAgC;;AAAhG;AAAA;;AAAA;AAAA;AAAA;AACA;AAAmB;;AAAnB;AAJH;AAAA;AClBD;;;AACwB;AAAA;AAAA;AAAA;AAAZ;;AAAA;AACY;;AAAA;;AAAA;AAA8B;;AAAA;AFlBtC;;AAAT;AAAA;AAAA;AEkBiB;AAAA;AAAA;AAAb;AAAP;AA0CH;;;ACrCM;;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAuC;AAAvC;AAAA;;AAAA;AAAX;;;AACmB;ADsCnB;;;AACmB;AAAP;AACkD;;AAAA;AAA7B;;AAAA;;AAAA;;AAAA;;;AAAlB;AAAA;AAAA;AAAA;AAAA;AAAA;AAAuE;AAAvE;AAAA;;AAAA;AAAP;ACvCQ;AAAA;AAAA;AAAA;AAAA;AAAA;;AAAA;AACL;;;AAAc;;AAAA;;AAAA;AAAd;;;;AACQ;ADmCR;;;AClCM;;;AAAc;;;;;;;;AAAd;;;;AAAwE;;;AAAxE;AAAA;;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AACF;AAAA;ADiCJ;;;AC/CI;AAAA;AAAA;AAAA;AAAA;;;AAAoC;;AAAgC;AAAA;AAAA;AAAA;AAAhC;AAApC;;;;AAAP;;;;;;AAgBH;;;AAGc;;AAAc;AAAA;AAAA;AAAA;AAAd;AAAA;AACR;;;AAAiB;AAAA;AAAA;AAAA;AAAjB;;;AACU;AAA4C;;AAAoB;AAAA;AAAA;AAAA;;;AAAlD;;;;;;AAAd;;;;AAAgG;;;AAAhG;AAAA;;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AACE;AAAA;AAAA;;AACf;;AAAA;;AFrBO;;AAAc;AAAA;AAAA;AAAA;AAAd;AAAP;",
+  "op_pc_offset": 0,
+  "pc_events": {
+    "1": {
+      "subroutine": "algopy.arc4.ARC4Contract.approval_program",
+      "params": {},
+      "block": "main",
+      "stack_in": [],
+      "op": "intcblock 0 1 32 8"
+    },
+    "7": {
+      "op": "bytecblock \"token\" \"owner\" 0x151f7c75 0x6170 0x00 0x7461 0x9a223efb 0x8f63f7ca 0x239e889b"
+    },
+    "49": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "51": {
+      "op": "bnz main_after_if_else@2",
+      "stack_out": []
+    },
+    "54": {
+      "op": "bytec_1 // \"owner\"",
+      "defined_out": [
+        "\"owner\""
+      ],
+      "stack_out": [
+        "\"owner\""
+      ]
+    },
+    "55": {
+      "op": "global ZeroAddress",
+      "defined_out": [
+        "\"owner\"",
+        "tmp%0#2"
+      ],
+      "stack_out": [
+        "\"owner\"",
+        "tmp%0#2"
+      ]
+    },
+    "57": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "58": {
+      "op": "bytec_0 // \"token\"",
+      "defined_out": [
+        "\"token\""
+      ],
+      "stack_out": [
+        "\"token\""
+      ]
+    },
+    "59": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "\"token\"",
+        "0"
+      ],
+      "stack_out": [
+        "\"token\"",
+        "0"
+      ]
+    },
+    "60": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "61": {
+      "block": "main_after_if_else@2",
+      "stack_in": [],
+      "op": "txn NumAppArgs",
+      "defined_out": [
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "tmp%0#1"
+      ]
+    },
+    "63": {
+      "op": "bz main_pad@29",
+      "stack_out": []
+    },
+    "66": {
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "tmp%2#0"
+      ]
+    },
+    "68": {
+      "op": "!",
+      "defined_out": [
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0"
+      ]
+    },
+    "69": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "70": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "tmp%4#0"
+      ]
+    },
+    "72": {
+      "op": "bz main_create_NoOp@25",
+      "stack_out": []
+    },
+    "75": {
+      "op": "pushbytess 0xcf886bca 0xdd619fd4 0x258d736c 0x72791f4e 0x93ff540a 0x33663d1c 0x172b7906 0x89666da7 0xad7e92e9 0x2ba10056 0x2dac96ef 0xc046d887 0x61903c4b 0xf0613c2f 0x40e236c7 0xb1bbb0a8 0x85264d7e 0xf25cb2ee // method \"approve_transfer(address,address,uint64)void\", method \"remove_approval(address,address,uint64)void\", method \"is_transfer_approved(address,address,uint64)bool\", method \"transferred(address,address,uint64)void\", method \"created(address,uint64)void\", method \"destroyed(address,uint64)void\", method \"can_transfer(address,address,uint64)bool\", method \"compliance_check_on_approve_transfer(address,address,uint64)bool\", method \"add_token_agent(address)void\", method \"remove_token_agent(address)void\", method \"is_token_agent(address)bool\", method \"is_token_bound(uint64)bool\", method \"token_bound()uint64\", method \"bind_token(uint64)void\", method \"unbind_token(uint64)void\", method \"owner()address\", method \"transfer_ownership(address)void\", method \"renounce_ownership()void\"",
+      "defined_out": [
+        "Method(add_token_agent(address)void)",
+        "Method(approve_transfer(address,address,uint64)void)",
+        "Method(bind_token(uint64)void)",
+        "Method(can_transfer(address,address,uint64)bool)",
+        "Method(compliance_check_on_approve_transfer(address,address,uint64)bool)",
+        "Method(created(address,uint64)void)",
+        "Method(destroyed(address,uint64)void)",
+        "Method(is_token_agent(address)bool)",
+        "Method(is_token_bound(uint64)bool)",
+        "Method(is_transfer_approved(address,address,uint64)bool)",
+        "Method(owner()address)",
+        "Method(remove_approval(address,address,uint64)void)",
+        "Method(remove_token_agent(address)void)",
+        "Method(renounce_ownership()void)",
+        "Method(token_bound()uint64)",
+        "Method(transfer_ownership(address)void)",
+        "Method(transferred(address,address,uint64)void)",
+        "Method(unbind_token(uint64)void)"
+      ],
+      "stack_out": [
+        "Method(approve_transfer(address,address,uint64)void)",
+        "Method(remove_approval(address,address,uint64)void)",
+        "Method(is_transfer_approved(address,address,uint64)bool)",
+        "Method(transferred(address,address,uint64)void)",
+        "Method(created(address,uint64)void)",
+        "Method(destroyed(address,uint64)void)",
+        "Method(can_transfer(address,address,uint64)bool)",
+        "Method(compliance_check_on_approve_transfer(address,address,uint64)bool)",
+        "Method(add_token_agent(address)void)",
+        "Method(remove_token_agent(address)void)",
+        "Method(is_token_agent(address)bool)",
+        "Method(is_token_bound(uint64)bool)",
+        "Method(token_bound()uint64)",
+        "Method(bind_token(uint64)void)",
+        "Method(unbind_token(uint64)void)",
+        "Method(owner()address)",
+        "Method(transfer_ownership(address)void)",
+        "Method(renounce_ownership()void)"
+      ]
+    },
+    "167": {
+      "op": "txna ApplicationArgs 0",
+      "defined_out": [
+        "Method(add_token_agent(address)void)",
+        "Method(approve_transfer(address,address,uint64)void)",
+        "Method(bind_token(uint64)void)",
+        "Method(can_transfer(address,address,uint64)bool)",
+        "Method(compliance_check_on_approve_transfer(address,address,uint64)bool)",
+        "Method(created(address,uint64)void)",
+        "Method(destroyed(address,uint64)void)",
+        "Method(is_token_agent(address)bool)",
+        "Method(is_token_bound(uint64)bool)",
+        "Method(is_transfer_approved(address,address,uint64)bool)",
+        "Method(owner()address)",
+        "Method(remove_approval(address,address,uint64)void)",
+        "Method(remove_token_agent(address)void)",
+        "Method(renounce_ownership()void)",
+        "Method(token_bound()uint64)",
+        "Method(transfer_ownership(address)void)",
+        "Method(transferred(address,address,uint64)void)",
+        "Method(unbind_token(uint64)void)",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "Method(approve_transfer(address,address,uint64)void)",
+        "Method(remove_approval(address,address,uint64)void)",
+        "Method(is_transfer_approved(address,address,uint64)bool)",
+        "Method(transferred(address,address,uint64)void)",
+        "Method(created(address,uint64)void)",
+        "Method(destroyed(address,uint64)void)",
+        "Method(can_transfer(address,address,uint64)bool)",
+        "Method(compliance_check_on_approve_transfer(address,address,uint64)bool)",
+        "Method(add_token_agent(address)void)",
+        "Method(remove_token_agent(address)void)",
+        "Method(is_token_agent(address)bool)",
+        "Method(is_token_bound(uint64)bool)",
+        "Method(token_bound()uint64)",
+        "Method(bind_token(uint64)void)",
+        "Method(unbind_token(uint64)void)",
+        "Method(owner()address)",
+        "Method(transfer_ownership(address)void)",
+        "Method(renounce_ownership()void)",
+        "tmp%6#0"
+      ]
+    },
+    "170": {
+      "op": "match approve_transfer remove_approval is_transfer_approved transferred created destroyed can_transfer compliance_check_on_approve_transfer add_token_agent remove_token_agent is_token_agent is_token_bound token_bound bind_token unbind_token get_owner transfer_ownership renounce_ownership",
+      "stack_out": []
+    },
+    "208": {
+      "op": "err"
+    },
+    "209": {
+      "block": "main_create_NoOp@25",
+      "stack_in": [],
+      "op": "pushbytes 0xcc694eaa // method \"create(address)void\"",
+      "defined_out": [
+        "Method(create(address)void)"
+      ],
+      "stack_out": [
+        "Method(create(address)void)"
+      ]
+    },
+    "215": {
+      "op": "txna ApplicationArgs 0",
+      "defined_out": [
+        "Method(create(address)void)",
+        "tmp%7#0"
+      ],
+      "stack_out": [
+        "Method(create(address)void)",
+        "tmp%7#0"
+      ]
+    },
+    "218": {
+      "op": "match create",
+      "stack_out": []
+    },
+    "222": {
+      "op": "err"
+    },
+    "223": {
+      "block": "main_pad@29",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%8#0"
+      ],
+      "stack_out": [
+        "tmp%8#0"
+      ]
+    },
+    "225": {
+      "op": "!",
+      "defined_out": [
+        "tmp%9#0"
+      ],
+      "stack_out": [
+        "tmp%9#0"
+      ]
+    },
+    "226": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%10#0",
+        "tmp%9#0"
+      ],
+      "stack_out": [
+        "tmp%9#0",
+        "tmp%10#0"
+      ]
+    },
+    "228": {
+      "op": "&&",
+      "defined_out": [
+        "tmp%12#0"
+      ],
+      "stack_out": [
+        "tmp%12#0"
+      ]
+    },
+    "229": {
+      "op": "return",
+      "defined_out": [],
+      "stack_out": []
+    },
+    "230": {
+      "subroutine": "smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance.create[routing]",
+      "params": {},
+      "block": "create",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "owner#0"
+      ],
+      "stack_out": [
+        "owner#0"
+      ]
+    },
+    "233": {
+      "op": "dup",
+      "defined_out": [
+        "owner#0",
+        "owner#0 (copy)"
+      ],
+      "stack_out": [
+        "owner#0",
+        "owner#0 (copy)"
+      ]
+    },
+    "234": {
+      "op": "len",
+      "defined_out": [
+        "len%0#0",
+        "owner#0"
+      ],
+      "stack_out": [
+        "owner#0",
+        "len%0#0"
+      ]
+    },
+    "235": {
+      "op": "intc_2 // 32",
+      "defined_out": [
+        "32",
+        "len%0#0",
+        "owner#0"
+      ],
+      "stack_out": [
+        "owner#0",
+        "len%0#0",
+        "32"
+      ]
+    },
+    "236": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0",
+        "owner#0"
+      ],
+      "stack_out": [
+        "owner#0",
+        "eq%0#0"
+      ]
+    },
+    "237": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": [
+        "owner#0"
+      ]
+    },
+    "238": {
+      "op": "dup"
+    },
+    "239": {
+      "op": "global ZeroAddress",
+      "defined_out": [
+        "owner#0",
+        "owner#0 (copy)",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "owner#0",
+        "owner#0 (copy)",
+        "tmp%0#0"
+      ]
+    },
+    "241": {
+      "op": "!=",
+      "defined_out": [
+        "owner#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "owner#0",
+        "tmp%1#0"
+      ]
+    },
+    "242": {
+      "error": "invalid argument - zero address",
+      "op": "assert // invalid argument - zero address",
+      "stack_out": [
+        "owner#0"
+      ]
+    },
+    "243": {
+      "op": "bytec_1 // \"owner\"",
+      "defined_out": [
+        "\"owner\"",
+        "owner#0"
+      ],
+      "stack_out": [
+        "owner#0",
+        "\"owner\""
+      ]
+    },
+    "244": {
+      "op": "dig 1",
+      "stack_out": [
+        "owner#0",
+        "\"owner\"",
+        "owner#0 (copy)"
+      ]
+    },
+    "246": {
+      "op": "app_global_put",
+      "stack_out": [
+        "owner#0"
+      ]
+    },
+    "247": {
+      "op": "global ZeroAddress",
+      "defined_out": [
+        "owner#0",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "owner#0",
+        "tmp%2#0"
+      ]
+    },
+    "249": {
+      "op": "swap",
+      "stack_out": [
+        "tmp%2#0",
+        "owner#0"
+      ]
+    },
+    "250": {
+      "op": "concat",
+      "defined_out": [
+        "aggregate%head%1#0"
+      ],
+      "stack_out": [
+        "aggregate%head%1#0"
+      ]
+    },
+    "251": {
+      "op": "bytec 6 // method \"OwnershipTransferred(address,address)\"",
+      "defined_out": [
+        "Method(OwnershipTransferred(address,address))",
+        "aggregate%head%1#0"
+      ],
+      "stack_out": [
+        "aggregate%head%1#0",
+        "Method(OwnershipTransferred(address,address))"
+      ]
+    },
+    "253": {
+      "op": "swap",
+      "stack_out": [
+        "Method(OwnershipTransferred(address,address))",
+        "aggregate%head%1#0"
+      ]
+    },
+    "254": {
+      "op": "concat",
+      "defined_out": [
+        "event%0#0"
+      ],
+      "stack_out": [
+        "event%0#0"
+      ]
+    },
+    "255": {
+      "op": "log",
+      "stack_out": []
+    },
+    "256": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "257": {
+      "op": "return",
+      "stack_out": []
+    },
+    "258": {
+      "subroutine": "smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance.approve_transfer[routing]",
+      "params": {},
+      "block": "approve_transfer",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "from_#0"
+      ],
+      "stack_out": [
+        "from_#0"
+      ]
+    },
+    "261": {
+      "op": "dup",
+      "defined_out": [
+        "from_#0",
+        "from_#0 (copy)"
+      ],
+      "stack_out": [
+        "from_#0",
+        "from_#0 (copy)"
+      ]
+    },
+    "262": {
+      "op": "len",
+      "defined_out": [
+        "from_#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "len%0#0"
+      ]
+    },
+    "263": {
+      "op": "intc_2 // 32",
+      "defined_out": [
+        "32",
+        "from_#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "len%0#0",
+        "32"
+      ]
+    },
+    "264": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0",
+        "from_#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "eq%0#0"
+      ]
+    },
+    "265": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": [
+        "from_#0"
+      ]
+    },
+    "266": {
+      "op": "txna ApplicationArgs 2",
+      "defined_out": [
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0"
+      ]
+    },
+    "269": {
+      "op": "dup",
+      "defined_out": [
+        "from_#0",
+        "to#0",
+        "to#0 (copy)"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "to#0 (copy)"
+      ]
+    },
+    "270": {
+      "op": "len",
+      "defined_out": [
+        "from_#0",
+        "len%1#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "len%1#0"
+      ]
+    },
+    "271": {
+      "op": "intc_2 // 32",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "len%1#0",
+        "32"
+      ]
+    },
+    "272": {
+      "op": "==",
+      "defined_out": [
+        "eq%1#0",
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "eq%1#0"
+      ]
+    },
+    "273": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": [
+        "from_#0",
+        "to#0"
+      ]
+    },
+    "274": {
+      "op": "txna ApplicationArgs 3",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0"
+      ]
+    },
+    "277": {
+      "op": "dup",
+      "defined_out": [
+        "amount#0",
+        "amount#0 (copy)",
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "amount#0 (copy)"
+      ]
+    },
+    "278": {
+      "op": "len",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "len%2#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "len%2#0"
+      ]
+    },
+    "279": {
+      "op": "intc_3 // 8",
+      "defined_out": [
+        "8",
+        "amount#0",
+        "from_#0",
+        "len%2#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "len%2#0",
+        "8"
+      ]
+    },
+    "280": {
+      "op": "==",
+      "defined_out": [
+        "amount#0",
+        "eq%2#0",
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "eq%2#0"
+      ]
+    },
+    "281": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0"
+      ]
+    },
+    "282": {
+      "callsub": "smart_contracts.compliance.legacy.basic_compliance.BasicCompliance.only_admin",
+      "op": "callsub only_admin"
+    },
+    "285": {
+      "op": "dup",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "amount#0 (copy)"
+      ]
+    },
+    "286": {
+      "op": "btoi",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "tmp%0#1",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "tmp%0#1"
+      ]
+    },
+    "287": {
+      "op": "dig 3",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "tmp%0#1",
+        "from_#0 (copy)"
+      ]
+    },
+    "289": {
+      "op": "dig 3",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "tmp%0#1",
+        "from_#0 (copy)",
+        "to#0 (copy)"
+      ]
+    },
+    "291": {
+      "op": "uncover 2",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "from_#0 (copy)",
+        "to#0 (copy)",
+        "tmp%0#1"
+      ]
+    },
+    "293": {
+      "callsub": "smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance._transfer_id",
+      "op": "callsub _transfer_id",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "tid#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "tid#0"
+      ]
+    },
+    "296": {
+      "op": "bytec_3 // 0x6170",
+      "defined_out": [
+        "0x6170",
+        "amount#0",
+        "from_#0",
+        "tid#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "tid#0",
+        "0x6170"
+      ]
+    },
+    "297": {
+      "op": "swap",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "0x6170",
+        "tid#0"
+      ]
+    },
+    "298": {
+      "op": "concat",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "299": {
+      "op": "dup",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "map_prefixed_key%0#0 (copy)",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "map_prefixed_key%0#0 (copy)"
+      ]
+    },
+    "300": {
+      "op": "box_get",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value%0#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "301": {
+      "op": "swap",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "302": {
+      "op": "btoi",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "303": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "amount#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0",
+        "0"
+      ]
+    },
+    "304": {
+      "op": "swap",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "305": {
+      "op": "uncover 2",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "0",
+        "maybe_value_converted%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "307": {
+      "op": "select",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "state_get%0#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "state_get%0#0"
+      ]
+    },
+    "308": {
+      "op": "!",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "tmp%2#1",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "tmp%2#1"
+      ]
+    },
+    "309": {
+      "error": "transfer already approved",
+      "op": "assert // transfer already approved",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "310": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1",
+        "amount#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "1"
+      ]
+    },
+    "311": {
+      "op": "itob",
+      "defined_out": [
+        "amount#0",
+        "encoded_value%0#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "encoded_value%0#0"
+      ]
+    },
+    "312": {
+      "op": "box_put",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0"
+      ]
+    },
+    "313": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "0"
+      ]
+    },
+    "314": {
+      "op": "bytec_0 // \"token\"",
+      "defined_out": [
+        "\"token\"",
+        "0",
+        "amount#0",
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "0",
+        "\"token\""
+      ]
+    },
+    "315": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "maybe_exists%1#0",
+        "maybe_value%1#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "maybe_value%1#0",
+        "maybe_exists%1#0"
+      ]
+    },
+    "316": {
+      "error": "check self.token_bound_app exists",
+      "op": "assert // check self.token_bound_app exists",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "maybe_value%1#0"
+      ]
+    },
+    "317": {
+      "op": "itob",
+      "defined_out": [
+        "aggregate%val_as_bytes%0#0",
+        "amount#0",
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "aggregate%val_as_bytes%0#0"
+      ]
+    },
+    "318": {
+      "op": "uncover 3",
+      "stack_out": [
+        "to#0",
+        "amount#0",
+        "aggregate%val_as_bytes%0#0",
+        "from_#0"
+      ]
+    },
+    "320": {
+      "op": "uncover 3",
+      "stack_out": [
+        "amount#0",
+        "aggregate%val_as_bytes%0#0",
+        "from_#0",
+        "to#0"
+      ]
+    },
+    "322": {
+      "op": "concat",
+      "defined_out": [
+        "aggregate%head%1#0",
+        "aggregate%val_as_bytes%0#0",
+        "amount#0"
+      ],
+      "stack_out": [
+        "amount#0",
+        "aggregate%val_as_bytes%0#0",
+        "aggregate%head%1#0"
+      ]
+    },
+    "323": {
+      "op": "uncover 2",
+      "stack_out": [
+        "aggregate%val_as_bytes%0#0",
+        "aggregate%head%1#0",
+        "amount#0"
+      ]
+    },
+    "325": {
+      "op": "concat",
+      "defined_out": [
+        "aggregate%head%2#0",
+        "aggregate%val_as_bytes%0#0"
+      ],
+      "stack_out": [
+        "aggregate%val_as_bytes%0#0",
+        "aggregate%head%2#0"
+      ]
+    },
+    "326": {
+      "op": "swap",
+      "stack_out": [
+        "aggregate%head%2#0",
+        "aggregate%val_as_bytes%0#0"
+      ]
+    },
+    "327": {
+      "op": "concat",
+      "defined_out": [
+        "aggregate%head%3#0"
+      ],
+      "stack_out": [
+        "aggregate%head%3#0"
+      ]
+    },
+    "328": {
+      "op": "pushbytes 0x4a5f5a90 // method \"TransferApproved(address,address,uint64,uint64)\"",
+      "defined_out": [
+        "Method(TransferApproved(address,address,uint64,uint64))",
+        "aggregate%head%3#0"
+      ],
+      "stack_out": [
+        "aggregate%head%3#0",
+        "Method(TransferApproved(address,address,uint64,uint64))"
+      ]
+    },
+    "334": {
+      "op": "swap",
+      "stack_out": [
+        "Method(TransferApproved(address,address,uint64,uint64))",
+        "aggregate%head%3#0"
+      ]
+    },
+    "335": {
+      "op": "concat",
+      "defined_out": [
+        "event%0#0"
+      ],
+      "stack_out": [
+        "event%0#0"
+      ]
+    },
+    "336": {
+      "op": "log",
+      "stack_out": []
+    },
+    "337": {
+      "op": "intc_1 // 1",
+      "stack_out": [
+        "1"
+      ]
+    },
+    "338": {
+      "op": "return",
+      "stack_out": []
+    },
+    "339": {
+      "subroutine": "smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance.remove_approval[routing]",
+      "params": {},
+      "block": "remove_approval",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "from_#0"
+      ],
+      "stack_out": [
+        "from_#0"
+      ]
+    },
+    "342": {
+      "op": "dup",
+      "defined_out": [
+        "from_#0",
+        "from_#0 (copy)"
+      ],
+      "stack_out": [
+        "from_#0",
+        "from_#0 (copy)"
+      ]
+    },
+    "343": {
+      "op": "len",
+      "defined_out": [
+        "from_#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "len%0#0"
+      ]
+    },
+    "344": {
+      "op": "intc_2 // 32",
+      "defined_out": [
+        "32",
+        "from_#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "len%0#0",
+        "32"
+      ]
+    },
+    "345": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0",
+        "from_#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "eq%0#0"
+      ]
+    },
+    "346": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": [
+        "from_#0"
+      ]
+    },
+    "347": {
+      "op": "txna ApplicationArgs 2",
+      "defined_out": [
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0"
+      ]
+    },
+    "350": {
+      "op": "dup",
+      "defined_out": [
+        "from_#0",
+        "to#0",
+        "to#0 (copy)"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "to#0 (copy)"
+      ]
+    },
+    "351": {
+      "op": "len",
+      "defined_out": [
+        "from_#0",
+        "len%1#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "len%1#0"
+      ]
+    },
+    "352": {
+      "op": "intc_2 // 32",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "len%1#0",
+        "32"
+      ]
+    },
+    "353": {
+      "op": "==",
+      "defined_out": [
+        "eq%1#0",
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "eq%1#0"
+      ]
+    },
+    "354": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": [
+        "from_#0",
+        "to#0"
+      ]
+    },
+    "355": {
+      "op": "txna ApplicationArgs 3",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0"
+      ]
+    },
+    "358": {
+      "op": "dup",
+      "defined_out": [
+        "amount#0",
+        "amount#0 (copy)",
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "amount#0 (copy)"
+      ]
+    },
+    "359": {
+      "op": "len",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "len%2#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "len%2#0"
+      ]
+    },
+    "360": {
+      "op": "intc_3 // 8",
+      "defined_out": [
+        "8",
+        "amount#0",
+        "from_#0",
+        "len%2#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "len%2#0",
+        "8"
+      ]
+    },
+    "361": {
+      "op": "==",
+      "defined_out": [
+        "amount#0",
+        "eq%2#0",
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "eq%2#0"
+      ]
+    },
+    "362": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0"
+      ]
+    },
+    "363": {
+      "callsub": "smart_contracts.compliance.legacy.basic_compliance.BasicCompliance.only_admin",
+      "op": "callsub only_admin"
+    },
+    "366": {
+      "op": "dup",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "amount#0 (copy)"
+      ]
+    },
+    "367": {
+      "op": "btoi",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "tmp%0#1",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "tmp%0#1"
+      ]
+    },
+    "368": {
+      "op": "dig 3",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "tmp%0#1",
+        "from_#0 (copy)"
+      ]
+    },
+    "370": {
+      "op": "dig 3",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "tmp%0#1",
+        "from_#0 (copy)",
+        "to#0 (copy)"
+      ]
+    },
+    "372": {
+      "op": "uncover 2",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "from_#0 (copy)",
+        "to#0 (copy)",
+        "tmp%0#1"
+      ]
+    },
+    "374": {
+      "callsub": "smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance._transfer_id",
+      "op": "callsub _transfer_id",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "tid#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "tid#0"
+      ]
+    },
+    "377": {
+      "op": "bytec_3 // 0x6170",
+      "defined_out": [
+        "0x6170",
+        "amount#0",
+        "from_#0",
+        "tid#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "tid#0",
+        "0x6170"
+      ]
+    },
+    "378": {
+      "op": "swap",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "0x6170",
+        "tid#0"
+      ]
+    },
+    "379": {
+      "op": "concat",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "380": {
+      "op": "dup",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "map_prefixed_key%0#0 (copy)",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "map_prefixed_key%0#0 (copy)"
+      ]
+    },
+    "381": {
+      "op": "box_get",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value%0#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "382": {
+      "op": "swap",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "383": {
+      "op": "btoi",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "384": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "amount#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0",
+        "0"
+      ]
+    },
+    "385": {
+      "op": "swap",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "386": {
+      "op": "uncover 2",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "0",
+        "maybe_value_converted%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "388": {
+      "op": "select",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "state_get%0#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "state_get%0#0"
+      ]
+    },
+    "389": {
+      "error": "transfer not approved yet",
+      "op": "assert // transfer not approved yet",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "390": {
+      "op": "box_del",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "to#0",
+        "{box_del}"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "{box_del}"
+      ]
+    },
+    "391": {
+      "op": "pop",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0"
+      ]
+    },
+    "392": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "0"
+      ]
+    },
+    "393": {
+      "op": "bytec_0 // \"token\"",
+      "defined_out": [
+        "\"token\"",
+        "0",
+        "amount#0",
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "0",
+        "\"token\""
+      ]
+    },
+    "394": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "maybe_exists%1#0",
+        "maybe_value%1#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "maybe_value%1#0",
+        "maybe_exists%1#0"
+      ]
+    },
+    "395": {
+      "error": "check self.token_bound_app exists",
+      "op": "assert // check self.token_bound_app exists",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "maybe_value%1#0"
+      ]
+    },
+    "396": {
+      "op": "itob",
+      "defined_out": [
+        "aggregate%val_as_bytes%0#0",
+        "amount#0",
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "aggregate%val_as_bytes%0#0"
+      ]
+    },
+    "397": {
+      "op": "uncover 3",
+      "stack_out": [
+        "to#0",
+        "amount#0",
+        "aggregate%val_as_bytes%0#0",
+        "from_#0"
+      ]
+    },
+    "399": {
+      "op": "uncover 3",
+      "stack_out": [
+        "amount#0",
+        "aggregate%val_as_bytes%0#0",
+        "from_#0",
+        "to#0"
+      ]
+    },
+    "401": {
+      "op": "concat",
+      "defined_out": [
+        "aggregate%head%1#0",
+        "aggregate%val_as_bytes%0#0",
+        "amount#0"
+      ],
+      "stack_out": [
+        "amount#0",
+        "aggregate%val_as_bytes%0#0",
+        "aggregate%head%1#0"
+      ]
+    },
+    "402": {
+      "op": "uncover 2",
+      "stack_out": [
+        "aggregate%val_as_bytes%0#0",
+        "aggregate%head%1#0",
+        "amount#0"
+      ]
+    },
+    "404": {
+      "op": "concat",
+      "defined_out": [
+        "aggregate%head%2#0",
+        "aggregate%val_as_bytes%0#0"
+      ],
+      "stack_out": [
+        "aggregate%val_as_bytes%0#0",
+        "aggregate%head%2#0"
+      ]
+    },
+    "405": {
+      "op": "swap",
+      "stack_out": [
+        "aggregate%head%2#0",
+        "aggregate%val_as_bytes%0#0"
+      ]
+    },
+    "406": {
+      "op": "concat",
+      "defined_out": [
+        "aggregate%head%3#0"
+      ],
+      "stack_out": [
+        "aggregate%head%3#0"
+      ]
+    },
+    "407": {
+      "op": "bytec 7 // method \"ApprovalRemoved(address,address,uint64,uint64)\"",
+      "defined_out": [
+        "Method(ApprovalRemoved(address,address,uint64,uint64))",
+        "aggregate%head%3#0"
+      ],
+      "stack_out": [
+        "aggregate%head%3#0",
+        "Method(ApprovalRemoved(address,address,uint64,uint64))"
+      ]
+    },
+    "409": {
+      "op": "swap",
+      "stack_out": [
+        "Method(ApprovalRemoved(address,address,uint64,uint64))",
+        "aggregate%head%3#0"
+      ]
+    },
+    "410": {
+      "op": "concat",
+      "defined_out": [
+        "event%0#0"
+      ],
+      "stack_out": [
+        "event%0#0"
+      ]
+    },
+    "411": {
+      "op": "log",
+      "stack_out": []
+    },
+    "412": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "413": {
+      "op": "return",
+      "stack_out": []
+    },
+    "414": {
+      "subroutine": "smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance.is_transfer_approved[routing]",
+      "params": {},
+      "block": "is_transfer_approved",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "from_#0"
+      ],
+      "stack_out": [
+        "from_#0"
+      ]
+    },
+    "417": {
+      "op": "dup",
+      "defined_out": [
+        "from_#0",
+        "from_#0 (copy)"
+      ],
+      "stack_out": [
+        "from_#0",
+        "from_#0 (copy)"
+      ]
+    },
+    "418": {
+      "op": "len",
+      "defined_out": [
+        "from_#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "len%0#0"
+      ]
+    },
+    "419": {
+      "op": "intc_2 // 32",
+      "defined_out": [
+        "32",
+        "from_#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "len%0#0",
+        "32"
+      ]
+    },
+    "420": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0",
+        "from_#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "eq%0#0"
+      ]
+    },
+    "421": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": [
+        "from_#0"
+      ]
+    },
+    "422": {
+      "op": "txna ApplicationArgs 2",
+      "defined_out": [
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0"
+      ]
+    },
+    "425": {
+      "op": "dup",
+      "defined_out": [
+        "from_#0",
+        "to#0",
+        "to#0 (copy)"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "to#0 (copy)"
+      ]
+    },
+    "426": {
+      "op": "len",
+      "defined_out": [
+        "from_#0",
+        "len%1#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "len%1#0"
+      ]
+    },
+    "427": {
+      "op": "intc_2 // 32",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "len%1#0",
+        "32"
+      ]
+    },
+    "428": {
+      "op": "==",
+      "defined_out": [
+        "eq%1#0",
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "eq%1#0"
+      ]
+    },
+    "429": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": [
+        "from_#0",
+        "to#0"
+      ]
+    },
+    "430": {
+      "op": "txna ApplicationArgs 3",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0"
+      ]
+    },
+    "433": {
+      "op": "dup",
+      "defined_out": [
+        "amount#0",
+        "amount#0 (copy)",
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "amount#0 (copy)"
+      ]
+    },
+    "434": {
+      "op": "len",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "len%2#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "len%2#0"
+      ]
+    },
+    "435": {
+      "op": "intc_3 // 8",
+      "defined_out": [
+        "8",
+        "amount#0",
+        "from_#0",
+        "len%2#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "len%2#0",
+        "8"
+      ]
+    },
+    "436": {
+      "op": "==",
+      "defined_out": [
+        "amount#0",
+        "eq%2#0",
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "eq%2#0"
+      ]
+    },
+    "437": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0"
+      ]
+    },
+    "438": {
+      "op": "btoi",
+      "defined_out": [
+        "from_#0",
+        "tmp%0#1",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "tmp%0#1"
+      ]
+    },
+    "439": {
+      "callsub": "smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance._transfer_id",
+      "op": "callsub _transfer_id",
+      "defined_out": [
+        "materialized_values%0#0"
+      ],
+      "stack_out": [
+        "materialized_values%0#0"
+      ]
+    },
+    "442": {
+      "op": "bytec_3 // 0x6170",
+      "defined_out": [
+        "0x6170",
+        "materialized_values%0#0"
+      ],
+      "stack_out": [
+        "materialized_values%0#0",
+        "0x6170"
+      ]
+    },
+    "443": {
+      "op": "swap",
+      "stack_out": [
+        "0x6170",
+        "materialized_values%0#0"
+      ]
+    },
+    "444": {
+      "op": "concat",
+      "defined_out": [
+        "map_prefixed_key%0#0"
+      ],
+      "stack_out": [
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "445": {
+      "op": "box_get",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "446": {
+      "op": "swap",
+      "stack_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "447": {
+      "op": "btoi",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ],
+      "stack_out": [
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "448": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ],
+      "stack_out": [
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0",
+        "0"
+      ]
+    },
+    "449": {
+      "op": "swap",
+      "stack_out": [
+        "maybe_exists%0#0",
+        "0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "450": {
+      "op": "uncover 2",
+      "stack_out": [
+        "0",
+        "maybe_value_converted%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "452": {
+      "op": "select",
+      "defined_out": [
+        "state_get%0#0"
+      ],
+      "stack_out": [
+        "state_get%0#0"
+      ]
+    },
+    "453": {
+      "op": "bytec 4 // 0x00",
+      "defined_out": [
+        "0x00",
+        "state_get%0#0"
+      ],
+      "stack_out": [
+        "state_get%0#0",
+        "0x00"
+      ]
+    },
+    "455": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "state_get%0#0",
+        "0x00",
+        "0"
+      ]
+    },
+    "456": {
+      "op": "uncover 2",
+      "stack_out": [
+        "0x00",
+        "0",
+        "state_get%0#0"
+      ]
+    },
+    "458": {
+      "op": "setbit",
+      "defined_out": [
+        "aggregate%encoded_bool%0#0"
+      ],
+      "stack_out": [
+        "aggregate%encoded_bool%0#0"
+      ]
+    },
+    "459": {
+      "op": "bytec_2 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "aggregate%encoded_bool%0#0"
+      ],
+      "stack_out": [
+        "aggregate%encoded_bool%0#0",
+        "0x151f7c75"
+      ]
+    },
+    "460": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "aggregate%encoded_bool%0#0"
+      ]
+    },
+    "461": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "tmp%5#0"
+      ]
+    },
+    "462": {
+      "op": "log",
+      "stack_out": []
+    },
+    "463": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "464": {
+      "op": "return",
+      "stack_out": []
+    },
+    "465": {
+      "subroutine": "smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance.transferred[routing]",
+      "params": {},
+      "block": "transferred",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1"
+    },
+    "468": {
+      "op": "dupn 2",
+      "defined_out": [
+        "from_#0",
+        "from_#0 (copy)"
+      ],
+      "stack_out": [
+        "from_#0",
+        "from_#0",
+        "from_#0 (copy)"
+      ]
+    },
+    "470": {
+      "op": "len",
+      "defined_out": [
+        "from_#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "from_#0",
+        "len%0#0"
+      ]
+    },
+    "471": {
+      "op": "intc_2 // 32",
+      "defined_out": [
+        "32",
+        "from_#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "from_#0",
+        "len%0#0",
+        "32"
+      ]
+    },
+    "472": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0",
+        "from_#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "from_#0",
+        "eq%0#0"
+      ]
+    },
+    "473": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": [
+        "from_#0",
+        "from_#0"
+      ]
+    },
+    "474": {
+      "op": "txna ApplicationArgs 2"
+    },
+    "477": {
+      "op": "dup",
+      "defined_out": [
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "from_#0",
+        "to#0",
+        "to#0"
+      ]
+    },
+    "478": {
+      "op": "cover 2",
+      "defined_out": [
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "from_#0",
+        "to#0"
+      ]
+    },
+    "480": {
+      "op": "dup",
+      "defined_out": [
+        "from_#0",
+        "to#0",
+        "to#0 (copy)"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "from_#0",
+        "to#0",
+        "to#0 (copy)"
+      ]
+    },
+    "481": {
+      "op": "len",
+      "defined_out": [
+        "from_#0",
+        "len%1#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "from_#0",
+        "to#0",
+        "len%1#0"
+      ]
+    },
+    "482": {
+      "op": "intc_2 // 32",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "from_#0",
+        "to#0",
+        "len%1#0",
+        "32"
+      ]
+    },
+    "483": {
+      "op": "==",
+      "defined_out": [
+        "eq%1#0",
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "from_#0",
+        "to#0",
+        "eq%1#0"
+      ]
+    },
+    "484": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "from_#0",
+        "to#0"
+      ]
+    },
+    "485": {
+      "op": "txna ApplicationArgs 3"
+    },
+    "488": {
+      "op": "dup",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "amount#0"
+      ]
+    },
+    "489": {
+      "op": "cover 3",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "from_#0",
+        "to#0",
+        "amount#0"
+      ]
+    },
+    "491": {
+      "op": "dup",
+      "defined_out": [
+        "amount#0",
+        "amount#0 (copy)",
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "amount#0 (copy)"
+      ]
+    },
+    "492": {
+      "op": "len",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "len%2#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "len%2#0"
+      ]
+    },
+    "493": {
+      "op": "intc_3 // 8",
+      "defined_out": [
+        "8",
+        "amount#0",
+        "from_#0",
+        "len%2#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "len%2#0",
+        "8"
+      ]
+    },
+    "494": {
+      "op": "==",
+      "defined_out": [
+        "amount#0",
+        "eq%2#0",
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "eq%2#0"
+      ]
+    },
+    "495": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "from_#0",
+        "to#0",
+        "amount#0"
+      ]
+    },
+    "496": {
+      "callsub": "smart_contracts.compliance.legacy.basic_compliance.BasicCompliance.only_token",
+      "op": "callsub only_token"
+    },
+    "499": {
+      "op": "btoi",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "tmp%0#1",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "from_#0",
+        "to#0",
+        "tmp%0#1"
+      ]
+    },
+    "500": {
+      "callsub": "smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance._transfer_id",
+      "op": "callsub _transfer_id",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "tid#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "tid#0"
+      ]
+    },
+    "503": {
+      "op": "bytec_3 // 0x6170",
+      "defined_out": [
+        "0x6170",
+        "amount#0",
+        "from_#0",
+        "tid#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "tid#0",
+        "0x6170"
+      ]
+    },
+    "504": {
+      "op": "swap",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "0x6170",
+        "tid#0"
+      ]
+    },
+    "505": {
+      "op": "concat",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "506": {
+      "op": "dup",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "507": {
+      "op": "box_get",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value%0#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "508": {
+      "op": "swap",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "509": {
+      "op": "btoi",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "510": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0",
+        "0"
+      ]
+    },
+    "511": {
+      "op": "swap",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "512": {
+      "op": "uncover 2",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "0",
+        "maybe_value_converted%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "514": {
+      "op": "select",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "state_get%0#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "state_get%0#0"
+      ]
+    },
+    "515": {
+      "op": "bz transferred_after_if_else@3",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "518": {
+      "op": "dup",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "519": {
+      "op": "box_del",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "to#0",
+        "{box_del}"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "{box_del}"
+      ]
+    },
+    "520": {
+      "op": "pop",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "521": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "0"
+      ]
+    },
+    "522": {
+      "op": "bytec_0 // \"token\"",
+      "defined_out": [
+        "\"token\"",
+        "0",
+        "amount#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "0",
+        "\"token\""
+      ]
+    },
+    "523": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%1#0",
+        "maybe_value%1#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "maybe_value%1#0",
+        "maybe_exists%1#0"
+      ]
+    },
+    "524": {
+      "error": "check self.token_bound_app exists",
+      "op": "assert // check self.token_bound_app exists",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "maybe_value%1#0"
+      ]
+    },
+    "525": {
+      "op": "itob",
+      "defined_out": [
+        "aggregate%val_as_bytes%0#0",
+        "amount#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "aggregate%val_as_bytes%0#0"
+      ]
+    },
+    "526": {
+      "op": "dig 4",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "aggregate%val_as_bytes%0#0",
+        "from_#0"
+      ]
+    },
+    "528": {
+      "op": "dig 4",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "aggregate%val_as_bytes%0#0",
+        "from_#0",
+        "to#0"
+      ]
+    },
+    "530": {
+      "op": "concat",
+      "defined_out": [
+        "aggregate%head%1#0",
+        "aggregate%val_as_bytes%0#0",
+        "amount#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "aggregate%val_as_bytes%0#0",
+        "aggregate%head%1#0"
+      ]
+    },
+    "531": {
+      "op": "dig 3",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "aggregate%val_as_bytes%0#0",
+        "aggregate%head%1#0",
+        "amount#0"
+      ]
+    },
+    "533": {
+      "op": "concat",
+      "defined_out": [
+        "aggregate%head%2#0",
+        "aggregate%val_as_bytes%0#0",
+        "amount#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "aggregate%val_as_bytes%0#0",
+        "aggregate%head%2#0"
+      ]
+    },
+    "534": {
+      "op": "swap",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "aggregate%head%2#0",
+        "aggregate%val_as_bytes%0#0"
+      ]
+    },
+    "535": {
+      "op": "concat",
+      "defined_out": [
+        "aggregate%head%3#0",
+        "amount#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "aggregate%head%3#0"
+      ]
+    },
+    "536": {
+      "op": "bytec 7 // method \"ApprovalRemoved(address,address,uint64,uint64)\"",
+      "defined_out": [
+        "Method(ApprovalRemoved(address,address,uint64,uint64))",
+        "aggregate%head%3#0",
+        "amount#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "aggregate%head%3#0",
+        "Method(ApprovalRemoved(address,address,uint64,uint64))"
+      ]
+    },
+    "538": {
+      "op": "swap",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "Method(ApprovalRemoved(address,address,uint64,uint64))",
+        "aggregate%head%3#0"
+      ]
+    },
+    "539": {
+      "op": "concat",
+      "defined_out": [
+        "amount#0",
+        "event%0#0",
+        "from_#0",
+        "map_prefixed_key%0#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "event%0#0"
+      ]
+    },
+    "540": {
+      "op": "log",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "541": {
+      "block": "transferred_after_if_else@3",
+      "stack_in": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0"
+      ],
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0",
+        "1"
+      ]
+    },
+    "542": {
+      "op": "return",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "543": {
+      "subroutine": "smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance.created[routing]",
+      "params": {},
+      "block": "created",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "to#0"
+      ],
+      "stack_out": [
+        "to#0"
+      ]
+    },
+    "546": {
+      "op": "len",
+      "defined_out": [
+        "len%0#0"
+      ],
+      "stack_out": [
+        "len%0#0"
+      ]
+    },
+    "547": {
+      "op": "intc_2 // 32",
+      "defined_out": [
+        "32",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "len%0#0",
+        "32"
+      ]
+    },
+    "548": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0"
+      ],
+      "stack_out": [
+        "eq%0#0"
+      ]
+    },
+    "549": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": []
+    },
+    "550": {
+      "op": "txna ApplicationArgs 2",
+      "defined_out": [
+        "amount#0"
+      ],
+      "stack_out": [
+        "amount#0"
+      ]
+    },
+    "553": {
+      "op": "len",
+      "defined_out": [
+        "len%1#0"
+      ],
+      "stack_out": [
+        "len%1#0"
+      ]
+    },
+    "554": {
+      "op": "intc_3 // 8",
+      "defined_out": [
+        "8",
+        "len%1#0"
+      ],
+      "stack_out": [
+        "len%1#0",
+        "8"
+      ]
+    },
+    "555": {
+      "op": "==",
+      "defined_out": [
+        "eq%1#0"
+      ],
+      "stack_out": [
+        "eq%1#0"
+      ]
+    },
+    "556": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": []
+    },
+    "557": {
+      "callsub": "smart_contracts.compliance.legacy.basic_compliance.BasicCompliance.only_token",
+      "op": "callsub only_token"
+    },
+    "560": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "561": {
+      "op": "return",
+      "stack_out": []
+    },
+    "562": {
+      "subroutine": "smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance.destroyed[routing]",
+      "params": {},
+      "block": "destroyed",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "from_#0"
+      ],
+      "stack_out": [
+        "from_#0"
+      ]
+    },
+    "565": {
+      "op": "len",
+      "defined_out": [
+        "len%0#0"
+      ],
+      "stack_out": [
+        "len%0#0"
+      ]
+    },
+    "566": {
+      "op": "intc_2 // 32",
+      "defined_out": [
+        "32",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "len%0#0",
+        "32"
+      ]
+    },
+    "567": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0"
+      ],
+      "stack_out": [
+        "eq%0#0"
+      ]
+    },
+    "568": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": []
+    },
+    "569": {
+      "op": "txna ApplicationArgs 2",
+      "defined_out": [
+        "amount#0"
+      ],
+      "stack_out": [
+        "amount#0"
+      ]
+    },
+    "572": {
+      "op": "len",
+      "defined_out": [
+        "len%1#0"
+      ],
+      "stack_out": [
+        "len%1#0"
+      ]
+    },
+    "573": {
+      "op": "intc_3 // 8",
+      "defined_out": [
+        "8",
+        "len%1#0"
+      ],
+      "stack_out": [
+        "len%1#0",
+        "8"
+      ]
+    },
+    "574": {
+      "op": "==",
+      "defined_out": [
+        "eq%1#0"
+      ],
+      "stack_out": [
+        "eq%1#0"
+      ]
+    },
+    "575": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": []
+    },
+    "576": {
+      "callsub": "smart_contracts.compliance.legacy.basic_compliance.BasicCompliance.only_token",
+      "op": "callsub only_token"
+    },
+    "579": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "580": {
+      "op": "return",
+      "stack_out": []
+    },
+    "581": {
+      "subroutine": "smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance.can_transfer[routing]",
+      "params": {},
+      "block": "can_transfer",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "from_#0"
+      ],
+      "stack_out": [
+        "from_#0"
+      ]
+    },
+    "584": {
+      "op": "dup",
+      "defined_out": [
+        "from_#0",
+        "from_#0 (copy)"
+      ],
+      "stack_out": [
+        "from_#0",
+        "from_#0 (copy)"
+      ]
+    },
+    "585": {
+      "op": "len",
+      "defined_out": [
+        "from_#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "len%0#0"
+      ]
+    },
+    "586": {
+      "op": "intc_2 // 32",
+      "defined_out": [
+        "32",
+        "from_#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "len%0#0",
+        "32"
+      ]
+    },
+    "587": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0",
+        "from_#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "eq%0#0"
+      ]
+    },
+    "588": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": [
+        "from_#0"
+      ]
+    },
+    "589": {
+      "op": "txna ApplicationArgs 2",
+      "defined_out": [
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0"
+      ]
+    },
+    "592": {
+      "op": "dup",
+      "defined_out": [
+        "from_#0",
+        "to#0",
+        "to#0 (copy)"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "to#0 (copy)"
+      ]
+    },
+    "593": {
+      "op": "len",
+      "defined_out": [
+        "from_#0",
+        "len%1#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "len%1#0"
+      ]
+    },
+    "594": {
+      "op": "intc_2 // 32",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "len%1#0",
+        "32"
+      ]
+    },
+    "595": {
+      "op": "==",
+      "defined_out": [
+        "eq%1#0",
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "eq%1#0"
+      ]
+    },
+    "596": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": [
+        "from_#0",
+        "to#0"
+      ]
+    },
+    "597": {
+      "op": "txna ApplicationArgs 3",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0"
+      ]
+    },
+    "600": {
+      "op": "dup",
+      "defined_out": [
+        "amount#0",
+        "amount#0 (copy)",
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "amount#0 (copy)"
+      ]
+    },
+    "601": {
+      "op": "len",
+      "defined_out": [
+        "amount#0",
+        "from_#0",
+        "len%2#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "len%2#0"
+      ]
+    },
+    "602": {
+      "op": "intc_3 // 8",
+      "defined_out": [
+        "8",
+        "amount#0",
+        "from_#0",
+        "len%2#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "len%2#0",
+        "8"
+      ]
+    },
+    "603": {
+      "op": "==",
+      "defined_out": [
+        "amount#0",
+        "eq%2#0",
+        "from_#0",
+        "to#0"
+      ],
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0",
+        "eq%2#0"
+      ]
+    },
+    "604": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": [
+        "from_#0",
+        "to#0",
+        "amount#0"
+      ]
+    },
+    "605": {
+      "callsub": "smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance.compliance_check_on_approve_transfer",
+      "op": "callsub smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance.compliance_check_on_approve_transfer",
+      "defined_out": [
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "tmp%0#1"
+      ]
+    },
+    "608": {
+      "op": "bytec 4 // 0x00",
+      "defined_out": [
+        "0x00",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "tmp%0#1",
+        "0x00"
+      ]
+    },
+    "610": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "0x00",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "tmp%0#1",
+        "0x00",
+        "0"
+      ]
+    },
+    "611": {
+      "op": "uncover 2",
+      "stack_out": [
+        "0x00",
+        "0",
+        "tmp%0#1"
+      ]
+    },
+    "613": {
+      "op": "setbit",
+      "defined_out": [
+        "aggregate%encoded_bool%0#0"
+      ],
+      "stack_out": [
+        "aggregate%encoded_bool%0#0"
+      ]
+    },
+    "614": {
+      "op": "bytec_2 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "aggregate%encoded_bool%0#0"
+      ],
+      "stack_out": [
+        "aggregate%encoded_bool%0#0",
+        "0x151f7c75"
+      ]
+    },
+    "615": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "aggregate%encoded_bool%0#0"
+      ]
+    },
+    "616": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "tmp%5#0"
+      ]
+    },
+    "617": {
+      "op": "log",
+      "stack_out": []
+    },
+    "618": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "619": {
+      "op": "return",
+      "stack_out": []
+    },
+    "620": {
+      "subroutine": "smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance.compliance_check_on_approve_transfer[routing]",
+      "params": {},
+      "block": "compliance_check_on_approve_transfer",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "623": {
+      "op": "dup",
+      "defined_out": [
+        "tmp%0#0",
+        "tmp%0#0 (copy)"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%0#0 (copy)"
+      ]
+    },
+    "624": {
+      "op": "len",
+      "defined_out": [
+        "len%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "len%0#0"
+      ]
+    },
+    "625": {
+      "op": "intc_2 // 32",
+      "defined_out": [
+        "32",
+        "len%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "len%0#0",
+        "32"
+      ]
+    },
+    "626": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "eq%0#0"
+      ]
+    },
+    "627": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "628": {
+      "op": "txna ApplicationArgs 2",
+      "defined_out": [
+        "tmp%0#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%1#0"
+      ]
+    },
+    "631": {
+      "op": "dup",
+      "defined_out": [
+        "tmp%0#0",
+        "tmp%1#0",
+        "tmp%1#0 (copy)"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%1#0",
+        "tmp%1#0 (copy)"
+      ]
+    },
+    "632": {
+      "op": "len",
+      "defined_out": [
+        "len%1#0",
+        "tmp%0#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%1#0",
+        "len%1#0"
+      ]
+    },
+    "633": {
+      "op": "intc_2 // 32",
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%1#0",
+        "len%1#0",
+        "32"
+      ]
+    },
+    "634": {
+      "op": "==",
+      "defined_out": [
+        "eq%1#0",
+        "tmp%0#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%1#0",
+        "eq%1#0"
+      ]
+    },
+    "635": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%1#0"
+      ]
+    },
+    "636": {
+      "op": "txna ApplicationArgs 3",
+      "defined_out": [
+        "tmp%0#0",
+        "tmp%1#0",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%1#0",
+        "tmp%2#0"
+      ]
+    },
+    "639": {
+      "op": "dup",
+      "defined_out": [
+        "tmp%0#0",
+        "tmp%1#0",
+        "tmp%2#0",
+        "tmp%2#0 (copy)"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%1#0",
+        "tmp%2#0",
+        "tmp%2#0 (copy)"
+      ]
+    },
+    "640": {
+      "op": "len",
+      "defined_out": [
+        "len%2#0",
+        "tmp%0#0",
+        "tmp%1#0",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%1#0",
+        "tmp%2#0",
+        "len%2#0"
+      ]
+    },
+    "641": {
+      "op": "intc_3 // 8",
+      "defined_out": [
+        "8",
+        "len%2#0",
+        "tmp%0#0",
+        "tmp%1#0",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%1#0",
+        "tmp%2#0",
+        "len%2#0",
+        "8"
+      ]
+    },
+    "642": {
+      "op": "==",
+      "defined_out": [
+        "eq%2#0",
+        "tmp%0#0",
+        "tmp%1#0",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%1#0",
+        "tmp%2#0",
+        "eq%2#0"
+      ]
+    },
+    "643": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%1#0",
+        "tmp%2#0"
+      ]
+    },
+    "644": {
+      "callsub": "smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance.compliance_check_on_approve_transfer",
+      "op": "callsub smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance.compliance_check_on_approve_transfer",
+      "defined_out": [
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0"
+      ]
+    },
+    "647": {
+      "op": "bytec 4 // 0x00",
+      "defined_out": [
+        "0x00",
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0",
+        "0x00"
+      ]
+    },
+    "649": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "0x00",
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0",
+        "0x00",
+        "0"
+      ]
+    },
+    "650": {
+      "op": "uncover 2",
+      "stack_out": [
+        "0x00",
+        "0",
+        "tmp%3#0"
+      ]
+    },
+    "652": {
+      "op": "setbit",
+      "defined_out": [
+        "aggregate%encoded_bool%0#0"
+      ],
+      "stack_out": [
+        "aggregate%encoded_bool%0#0"
+      ]
+    },
+    "653": {
+      "op": "bytec_2 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "aggregate%encoded_bool%0#0"
+      ],
+      "stack_out": [
+        "aggregate%encoded_bool%0#0",
+        "0x151f7c75"
+      ]
+    },
+    "654": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "aggregate%encoded_bool%0#0"
+      ]
+    },
+    "655": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "tmp%5#0"
+      ]
+    },
+    "656": {
+      "op": "log",
+      "stack_out": []
+    },
+    "657": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "658": {
+      "op": "return",
+      "stack_out": []
+    },
+    "659": {
+      "subroutine": "smart_contracts.compliance.legacy.basic_compliance.BasicCompliance.add_token_agent[routing]",
+      "params": {},
+      "block": "add_token_agent",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "agent_address#0"
+      ],
+      "stack_out": [
+        "agent_address#0"
+      ]
+    },
+    "662": {
+      "op": "dup",
+      "defined_out": [
+        "agent_address#0",
+        "agent_address#0 (copy)"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "agent_address#0 (copy)"
+      ]
+    },
+    "663": {
+      "op": "len",
+      "defined_out": [
+        "agent_address#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "len%0#0"
+      ]
+    },
+    "664": {
+      "op": "intc_2 // 32",
+      "defined_out": [
+        "32",
+        "agent_address#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "len%0#0",
+        "32"
+      ]
+    },
+    "665": {
+      "op": "==",
+      "defined_out": [
+        "agent_address#0",
+        "eq%0#0"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "eq%0#0"
+      ]
+    },
+    "666": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": [
+        "agent_address#0"
+      ]
+    },
+    "667": {
+      "callsub": "smart_contracts.common.roles.Ownable.only_owner",
+      "op": "callsub only_owner"
+    },
+    "670": {
+      "op": "bytec 5 // 0x7461",
+      "defined_out": [
+        "0x7461",
+        "agent_address#0"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "0x7461"
+      ]
+    },
+    "672": {
+      "op": "dig 1",
+      "stack_out": [
+        "agent_address#0",
+        "0x7461",
+        "agent_address#0 (copy)"
+      ]
+    },
+    "674": {
+      "op": "concat",
+      "defined_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "675": {
+      "op": "dup",
+      "defined_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "map_prefixed_key%0#0 (copy)"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "map_prefixed_key%0#0 (copy)"
+      ]
+    },
+    "676": {
+      "op": "box_get",
+      "defined_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "677": {
+      "op": "swap",
+      "stack_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "678": {
+      "op": "btoi",
+      "defined_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "679": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0",
+        "0"
+      ]
+    },
+    "680": {
+      "op": "swap",
+      "stack_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "681": {
+      "op": "uncover 2",
+      "stack_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "0",
+        "maybe_value_converted%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "683": {
+      "op": "select",
+      "defined_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "state_get%0#0"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "state_get%0#0"
+      ]
+    },
+    "684": {
+      "op": "!",
+      "defined_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "tmp%0#1"
+      ]
+    },
+    "685": {
+      "error": "This Agent is already registered",
+      "op": "assert // This Agent is already registered",
+      "stack_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "686": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1",
+        "agent_address#0",
+        "map_prefixed_key%0#0"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "1"
+      ]
+    },
+    "687": {
+      "op": "itob",
+      "defined_out": [
+        "agent_address#0",
+        "encoded_value%0#0",
+        "map_prefixed_key%0#0"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "encoded_value%0#0"
+      ]
+    },
+    "688": {
+      "op": "box_put",
+      "stack_out": [
+        "agent_address#0"
+      ]
+    },
+    "689": {
+      "op": "pushbytes 0x802d4f42 // method \"TokenAgentAdded(address)\"",
+      "defined_out": [
+        "Method(TokenAgentAdded(address))",
+        "agent_address#0"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "Method(TokenAgentAdded(address))"
+      ]
+    },
+    "695": {
+      "op": "swap",
+      "stack_out": [
+        "Method(TokenAgentAdded(address))",
+        "agent_address#0"
+      ]
+    },
+    "696": {
+      "op": "concat",
+      "defined_out": [
+        "event%0#0"
+      ],
+      "stack_out": [
+        "event%0#0"
+      ]
+    },
+    "697": {
+      "op": "log",
+      "stack_out": []
+    },
+    "698": {
+      "op": "intc_1 // 1",
+      "stack_out": [
+        "1"
+      ]
+    },
+    "699": {
+      "op": "return",
+      "stack_out": []
+    },
+    "700": {
+      "subroutine": "smart_contracts.compliance.legacy.basic_compliance.BasicCompliance.remove_token_agent[routing]",
+      "params": {},
+      "block": "remove_token_agent",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "agent_address#0"
+      ],
+      "stack_out": [
+        "agent_address#0"
+      ]
+    },
+    "703": {
+      "op": "dup",
+      "defined_out": [
+        "agent_address#0",
+        "agent_address#0 (copy)"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "agent_address#0 (copy)"
+      ]
+    },
+    "704": {
+      "op": "len",
+      "defined_out": [
+        "agent_address#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "len%0#0"
+      ]
+    },
+    "705": {
+      "op": "intc_2 // 32",
+      "defined_out": [
+        "32",
+        "agent_address#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "len%0#0",
+        "32"
+      ]
+    },
+    "706": {
+      "op": "==",
+      "defined_out": [
+        "agent_address#0",
+        "eq%0#0"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "eq%0#0"
+      ]
+    },
+    "707": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": [
+        "agent_address#0"
+      ]
+    },
+    "708": {
+      "callsub": "smart_contracts.common.roles.Ownable.only_owner",
+      "op": "callsub only_owner"
+    },
+    "711": {
+      "op": "bytec 5 // 0x7461",
+      "defined_out": [
+        "0x7461",
+        "agent_address#0"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "0x7461"
+      ]
+    },
+    "713": {
+      "op": "dig 1",
+      "stack_out": [
+        "agent_address#0",
+        "0x7461",
+        "agent_address#0 (copy)"
+      ]
+    },
+    "715": {
+      "op": "concat",
+      "defined_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "716": {
+      "op": "dup",
+      "defined_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "map_prefixed_key%0#0 (copy)"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "map_prefixed_key%0#0 (copy)"
+      ]
+    },
+    "717": {
+      "op": "box_get",
+      "defined_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "718": {
+      "op": "swap",
+      "stack_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "719": {
+      "op": "btoi",
+      "defined_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "720": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0",
+        "0"
+      ]
+    },
+    "721": {
+      "op": "swap",
+      "stack_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "722": {
+      "op": "uncover 2",
+      "stack_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "0",
+        "maybe_value_converted%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "724": {
+      "op": "select",
+      "defined_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "state_get%0#0"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0",
+        "state_get%0#0"
+      ]
+    },
+    "725": {
+      "error": "This Agent is not registered yet",
+      "op": "assert // This Agent is not registered yet",
+      "stack_out": [
+        "agent_address#0",
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "726": {
+      "op": "box_del",
+      "defined_out": [
+        "agent_address#0",
+        "{box_del}"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "{box_del}"
+      ]
+    },
+    "727": {
+      "op": "pop",
+      "stack_out": [
+        "agent_address#0"
+      ]
+    },
+    "728": {
+      "op": "pushbytes 0xd5b739b6 // method \"TokenAgentRemoved(address)\"",
+      "defined_out": [
+        "Method(TokenAgentRemoved(address))",
+        "agent_address#0"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "Method(TokenAgentRemoved(address))"
+      ]
+    },
+    "734": {
+      "op": "swap",
+      "stack_out": [
+        "Method(TokenAgentRemoved(address))",
+        "agent_address#0"
+      ]
+    },
+    "735": {
+      "op": "concat",
+      "defined_out": [
+        "event%0#0"
+      ],
+      "stack_out": [
+        "event%0#0"
+      ]
+    },
+    "736": {
+      "op": "log",
+      "stack_out": []
+    },
+    "737": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "738": {
+      "op": "return",
+      "stack_out": []
+    },
+    "739": {
+      "subroutine": "smart_contracts.compliance.legacy.basic_compliance.BasicCompliance.is_token_agent[routing]",
+      "params": {},
+      "block": "is_token_agent",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "agent_address#0"
+      ],
+      "stack_out": [
+        "agent_address#0"
+      ]
+    },
+    "742": {
+      "op": "dup",
+      "defined_out": [
+        "agent_address#0",
+        "agent_address#0 (copy)"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "agent_address#0 (copy)"
+      ]
+    },
+    "743": {
+      "op": "len",
+      "defined_out": [
+        "agent_address#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "len%0#0"
+      ]
+    },
+    "744": {
+      "op": "intc_2 // 32",
+      "defined_out": [
+        "32",
+        "agent_address#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "len%0#0",
+        "32"
+      ]
+    },
+    "745": {
+      "op": "==",
+      "defined_out": [
+        "agent_address#0",
+        "eq%0#0"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "eq%0#0"
+      ]
+    },
+    "746": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": [
+        "agent_address#0"
+      ]
+    },
+    "747": {
+      "op": "bytec 5 // 0x7461",
+      "defined_out": [
+        "0x7461",
+        "agent_address#0"
+      ],
+      "stack_out": [
+        "agent_address#0",
+        "0x7461"
+      ]
+    },
+    "749": {
+      "op": "swap",
+      "stack_out": [
+        "0x7461",
+        "agent_address#0"
+      ]
+    },
+    "750": {
+      "op": "concat",
+      "defined_out": [
+        "map_prefixed_key%0#0"
+      ],
+      "stack_out": [
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "751": {
+      "op": "box_get",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "752": {
+      "op": "swap",
+      "stack_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "753": {
+      "op": "btoi",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ],
+      "stack_out": [
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "754": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ],
+      "stack_out": [
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0",
+        "0"
+      ]
+    },
+    "755": {
+      "op": "swap",
+      "stack_out": [
+        "maybe_exists%0#0",
+        "0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "756": {
+      "op": "uncover 2",
+      "stack_out": [
+        "0",
+        "maybe_value_converted%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "758": {
+      "op": "select",
+      "defined_out": [
+        "state_get%0#0"
+      ],
+      "stack_out": [
+        "state_get%0#0"
+      ]
+    },
+    "759": {
+      "op": "bytec 4 // 0x00",
+      "defined_out": [
+        "0x00",
+        "state_get%0#0"
+      ],
+      "stack_out": [
+        "state_get%0#0",
+        "0x00"
+      ]
+    },
+    "761": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "state_get%0#0",
+        "0x00",
+        "0"
+      ]
+    },
+    "762": {
+      "op": "uncover 2",
+      "stack_out": [
+        "0x00",
+        "0",
+        "state_get%0#0"
+      ]
+    },
+    "764": {
+      "op": "setbit",
+      "defined_out": [
+        "aggregate%encoded_bool%0#0"
+      ],
+      "stack_out": [
+        "aggregate%encoded_bool%0#0"
+      ]
+    },
+    "765": {
+      "op": "bytec_2 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "aggregate%encoded_bool%0#0"
+      ],
+      "stack_out": [
+        "aggregate%encoded_bool%0#0",
+        "0x151f7c75"
+      ]
+    },
+    "766": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "aggregate%encoded_bool%0#0"
+      ]
+    },
+    "767": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0"
+      ]
+    },
+    "768": {
+      "op": "log",
+      "stack_out": []
+    },
+    "769": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "770": {
+      "op": "return",
+      "stack_out": []
+    },
+    "771": {
+      "subroutine": "smart_contracts.compliance.legacy.basic_compliance.BasicCompliance.is_token_bound[routing]",
+      "params": {},
+      "block": "is_token_bound",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "token#0"
+      ],
+      "stack_out": [
+        "token#0"
+      ]
+    },
+    "774": {
+      "op": "dup",
+      "defined_out": [
+        "token#0",
+        "token#0 (copy)"
+      ],
+      "stack_out": [
+        "token#0",
+        "token#0 (copy)"
+      ]
+    },
+    "775": {
+      "op": "len",
+      "defined_out": [
+        "len%0#0",
+        "token#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "len%0#0"
+      ]
+    },
+    "776": {
+      "op": "intc_3 // 8",
+      "defined_out": [
+        "8",
+        "len%0#0",
+        "token#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "len%0#0",
+        "8"
+      ]
+    },
+    "777": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0",
+        "token#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "eq%0#0"
+      ]
+    },
+    "778": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": [
+        "token#0"
+      ]
+    },
+    "779": {
+      "op": "btoi",
+      "defined_out": [
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "tmp%0#1"
+      ]
+    },
+    "780": {
+      "op": "dup",
+      "defined_out": [
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "tmp%0#1",
+        "tmp%0#1"
+      ]
+    },
+    "781": {
+      "op": "bz is_token_bound_bool_false@4",
+      "stack_out": [
+        "tmp%0#1"
+      ]
+    },
+    "784": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "tmp%0#1",
+        "0"
+      ]
+    },
+    "785": {
+      "op": "bytec_0 // \"token\"",
+      "defined_out": [
+        "\"token\"",
+        "0",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "tmp%0#1",
+        "0",
+        "\"token\""
+      ]
+    },
+    "786": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "tmp%0#1",
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "787": {
+      "error": "check self.token_bound_app exists",
+      "op": "assert // check self.token_bound_app exists",
+      "stack_out": [
+        "tmp%0#1",
+        "maybe_value%0#0"
+      ]
+    },
+    "788": {
+      "op": "dig 1",
+      "stack_out": [
+        "tmp%0#1",
+        "maybe_value%0#0",
+        "tmp%0#1"
+      ]
+    },
+    "790": {
+      "op": "==",
+      "defined_out": [
+        "tmp%0#1",
+        "tmp%3#1"
+      ],
+      "stack_out": [
+        "tmp%0#1",
+        "tmp%3#1"
+      ]
+    },
+    "791": {
+      "op": "bz is_token_bound_bool_false@4",
+      "stack_out": [
+        "tmp%0#1"
+      ]
+    },
+    "794": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "and_result%0#0",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "tmp%0#1",
+        "and_result%0#0"
+      ]
+    },
+    "795": {
+      "block": "is_token_bound_bool_merge@5",
+      "stack_in": [
+        "tmp%0#1",
+        "and_result%0#0"
+      ],
+      "op": "bytec 4 // 0x00",
+      "defined_out": [
+        "0x00"
+      ],
+      "stack_out": [
+        "tmp%0#1",
+        "and_result%0#0",
+        "0x00"
+      ]
+    },
+    "797": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "0x00"
+      ],
+      "stack_out": [
+        "tmp%0#1",
+        "and_result%0#0",
+        "0x00",
+        "0"
+      ]
+    },
+    "798": {
+      "op": "uncover 2",
+      "defined_out": [
+        "0",
+        "0x00",
+        "and_result%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#1",
+        "0x00",
+        "0",
+        "and_result%0#0"
+      ]
+    },
+    "800": {
+      "op": "setbit",
+      "defined_out": [
+        "aggregate%encoded_bool%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#1",
+        "aggregate%encoded_bool%0#0"
+      ]
+    },
+    "801": {
+      "op": "bytec_2 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "aggregate%encoded_bool%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#1",
+        "aggregate%encoded_bool%0#0",
+        "0x151f7c75"
+      ]
+    },
+    "802": {
+      "op": "swap",
+      "stack_out": [
+        "tmp%0#1",
+        "0x151f7c75",
+        "aggregate%encoded_bool%0#0"
+      ]
+    },
+    "803": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%0#1",
+        "tmp%3#0"
+      ]
+    },
+    "804": {
+      "op": "log",
+      "stack_out": [
+        "tmp%0#1"
+      ]
+    },
+    "805": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "tmp%0#1",
+        "1"
+      ]
+    },
+    "806": {
+      "op": "return",
+      "stack_out": [
+        "tmp%0#1"
+      ]
+    },
+    "807": {
+      "block": "is_token_bound_bool_false@4",
+      "stack_in": [
+        "tmp%0#1"
+      ],
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "and_result%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#1",
+        "and_result%0#0"
+      ]
+    },
+    "808": {
+      "op": "b is_token_bound_bool_merge@5"
+    },
+    "811": {
+      "subroutine": "smart_contracts.compliance.legacy.basic_compliance.BasicCompliance.token_bound[routing]",
+      "params": {},
+      "block": "token_bound",
+      "stack_in": [],
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "0"
+      ]
+    },
+    "812": {
+      "op": "bytec_0 // \"token\"",
+      "defined_out": [
+        "\"token\"",
+        "0"
+      ],
+      "stack_out": [
+        "0",
+        "\"token\""
+      ]
+    },
+    "813": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "814": {
+      "error": "check self.token_bound_app exists",
+      "op": "assert // check self.token_bound_app exists",
+      "stack_out": [
+        "maybe_value%0#0"
+      ]
+    },
+    "815": {
+      "op": "itob",
+      "defined_out": [
+        "aggregate%val_as_bytes%0#0"
+      ],
+      "stack_out": [
+        "aggregate%val_as_bytes%0#0"
+      ]
+    },
+    "816": {
+      "op": "bytec_2 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "aggregate%val_as_bytes%0#0"
+      ],
+      "stack_out": [
+        "aggregate%val_as_bytes%0#0",
+        "0x151f7c75"
+      ]
+    },
+    "817": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "aggregate%val_as_bytes%0#0"
+      ]
+    },
+    "818": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "tmp%2#0"
+      ]
+    },
+    "819": {
+      "op": "log",
+      "stack_out": []
+    },
+    "820": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "821": {
+      "op": "return",
+      "stack_out": []
+    },
+    "822": {
+      "subroutine": "smart_contracts.compliance.legacy.basic_compliance.BasicCompliance.bind_token[routing]",
+      "params": {},
+      "block": "bind_token",
+      "stack_in": [],
+      "op": "pushbytes \"\"",
+      "stack_out": [
+        "is_token#0"
+      ]
+    },
+    "824": {
+      "op": "txna ApplicationArgs 1"
+    },
+    "827": {
+      "op": "dupn 2",
+      "defined_out": [
+        "token#0",
+        "token#0 (copy)"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "token#0",
+        "token#0 (copy)"
+      ]
+    },
+    "829": {
+      "op": "len",
+      "defined_out": [
+        "len%0#0",
+        "token#0"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "token#0",
+        "len%0#0"
+      ]
+    },
+    "830": {
+      "op": "intc_3 // 8",
+      "defined_out": [
+        "8",
+        "len%0#0",
+        "token#0"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "token#0",
+        "len%0#0",
+        "8"
+      ]
+    },
+    "831": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0",
+        "token#0"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "token#0",
+        "eq%0#0"
+      ]
+    },
+    "832": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "token#0"
+      ]
+    },
+    "833": {
+      "op": "btoi",
+      "defined_out": [
+        "tmp%0#1",
+        "token#0"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1"
+      ]
+    },
+    "834": {
+      "op": "dup",
+      "defined_out": [
+        "tmp%0#1",
+        "token#0"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1",
+        "tmp%0#1"
+      ]
+    },
+    "835": {
+      "op": "bz bind_token_bool_false@4",
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1"
+      ]
+    },
+    "838": {
+      "op": "global CallerApplicationID",
+      "defined_out": [
+        "tmp%0#1",
+        "tmp%2#0",
+        "token#0"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1",
+        "tmp%2#0"
+      ]
+    },
+    "840": {
+      "op": "dig 1",
+      "defined_out": [
+        "tmp%0#1",
+        "tmp%0#1 (copy)",
+        "tmp%2#0",
+        "token#0"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1",
+        "tmp%2#0",
+        "tmp%0#1 (copy)"
+      ]
+    },
+    "842": {
+      "op": "==",
+      "defined_out": [
+        "tmp%0#1",
+        "tmp%4#0",
+        "token#0"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1",
+        "tmp%4#0"
+      ]
+    },
+    "843": {
+      "op": "bz bind_token_bool_false@4",
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1"
+      ]
+    },
+    "846": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "is_token#0",
+        "tmp%0#1",
+        "token#0"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1",
+        "is_token#0"
+      ]
+    },
+    "847": {
+      "op": "bury 3",
+      "defined_out": [
+        "is_token#0",
+        "tmp%0#1",
+        "token#0"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1"
+      ]
+    },
+    "849": {
+      "block": "bind_token_bool_merge@5",
+      "stack_in": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1"
+      ],
+      "op": "txn Sender",
+      "defined_out": [
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1",
+        "tmp%5#0"
+      ]
+    },
+    "851": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1",
+        "tmp%5#0",
+        "0"
+      ]
+    },
+    "852": {
+      "op": "bytec_1 // \"owner\"",
+      "defined_out": [
+        "\"owner\"",
+        "0",
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1",
+        "tmp%5#0",
+        "0",
+        "\"owner\""
+      ]
+    },
+    "853": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0",
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1",
+        "tmp%5#0",
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "854": {
+      "error": "check self.owner exists",
+      "op": "assert // check self.owner exists",
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1",
+        "tmp%5#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "855": {
+      "op": "==",
+      "defined_out": [
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1",
+        "tmp%6#0"
+      ]
+    },
+    "856": {
+      "op": "bnz bind_token_bool_true@8",
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1"
+      ]
+    },
+    "859": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1",
+        "0"
+      ]
+    },
+    "860": {
+      "op": "bytec_0 // \"token\"",
+      "defined_out": [
+        "\"token\"",
+        "0"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1",
+        "0",
+        "\"token\""
+      ]
+    },
+    "861": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%1#0",
+        "maybe_value%1#0"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1",
+        "maybe_value%1#0",
+        "maybe_exists%1#0"
+      ]
+    },
+    "862": {
+      "error": "check self.token_bound_app exists",
+      "op": "assert // check self.token_bound_app exists",
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1",
+        "maybe_value%1#0"
+      ]
+    },
+    "863": {
+      "op": "bnz bind_token_bool_false@9",
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1"
+      ]
+    },
+    "866": {
+      "op": "dig 2",
+      "defined_out": [
+        "is_token#0"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1",
+        "is_token#0"
+      ]
+    },
+    "868": {
+      "op": "bz bind_token_bool_false@9",
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1"
+      ]
+    },
+    "871": {
+      "block": "bind_token_bool_true@8",
+      "stack_in": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1"
+      ],
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "or_result%0#0"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1",
+        "or_result%0#0"
+      ]
+    },
+    "872": {
+      "error": "only owner or token can call",
+      "block": "bind_token_bool_merge@10",
+      "stack_in": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1",
+        "or_result%0#0"
+      ],
+      "op": "assert // only owner or token can call",
+      "defined_out": [
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1"
+      ]
+    },
+    "873": {
+      "op": "dup",
+      "defined_out": [
+        "tmp%0#1",
+        "tmp%0#1 (copy)"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1",
+        "tmp%0#1 (copy)"
+      ]
+    },
+    "874": {
+      "error": "invalid argument - zero address",
+      "op": "assert // invalid argument - zero address",
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1"
+      ]
+    },
+    "875": {
+      "op": "bytec_0 // \"token\"",
+      "defined_out": [
+        "\"token\"",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1",
+        "\"token\""
+      ]
+    },
+    "876": {
+      "op": "swap",
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "\"token\"",
+        "tmp%0#1"
+      ]
+    },
+    "877": {
+      "op": "app_global_put",
+      "stack_out": [
+        "is_token#0",
+        "token#0"
+      ]
+    },
+    "878": {
+      "op": "pushbytes 0x635fb4cd // method \"TokenBound(uint64)\"",
+      "defined_out": [
+        "Method(TokenBound(uint64))"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "Method(TokenBound(uint64))"
+      ]
+    },
+    "884": {
+      "op": "swap",
+      "defined_out": [
+        "Method(TokenBound(uint64))",
+        "token#0"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "Method(TokenBound(uint64))",
+        "token#0"
+      ]
+    },
+    "885": {
+      "op": "concat",
+      "defined_out": [
+        "event%0#0"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "event%0#0"
+      ]
+    },
+    "886": {
+      "op": "log",
+      "stack_out": [
+        "is_token#0"
+      ]
+    },
+    "887": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "1"
+      ]
+    },
+    "888": {
+      "op": "return",
+      "stack_out": [
+        "is_token#0"
+      ]
+    },
+    "889": {
+      "block": "bind_token_bool_false@9",
+      "stack_in": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1"
+      ],
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "or_result%0#0"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1",
+        "or_result%0#0"
+      ]
+    },
+    "890": {
+      "op": "b bind_token_bool_merge@10"
+    },
+    "893": {
+      "block": "bind_token_bool_false@4",
+      "stack_in": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1"
+      ],
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "is_token#0"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1",
+        "is_token#0"
+      ]
+    },
+    "894": {
+      "op": "bury 3",
+      "defined_out": [
+        "is_token#0"
+      ],
+      "stack_out": [
+        "is_token#0",
+        "token#0",
+        "tmp%0#1"
+      ]
+    },
+    "896": {
+      "op": "b bind_token_bool_merge@5"
+    },
+    "899": {
+      "subroutine": "smart_contracts.compliance.legacy.basic_compliance.BasicCompliance.unbind_token[routing]",
+      "params": {},
+      "block": "unbind_token",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1"
+    },
+    "902": {
+      "op": "dupn 2",
+      "defined_out": [
+        "token#0",
+        "token#0 (copy)"
+      ],
+      "stack_out": [
+        "token#0",
+        "token#0",
+        "token#0 (copy)"
+      ]
+    },
+    "904": {
+      "op": "len",
+      "defined_out": [
+        "len%0#0",
+        "token#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "token#0",
+        "len%0#0"
+      ]
+    },
+    "905": {
+      "op": "intc_3 // 8",
+      "defined_out": [
+        "8",
+        "len%0#0",
+        "token#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "token#0",
+        "len%0#0",
+        "8"
+      ]
+    },
+    "906": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0",
+        "token#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "token#0",
+        "eq%0#0"
+      ]
+    },
+    "907": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": [
+        "token#0",
+        "token#0"
+      ]
+    },
+    "908": {
+      "op": "btoi",
+      "defined_out": [
+        "tmp%0#1",
+        "token#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "tmp%0#1"
+      ]
+    },
+    "909": {
+      "op": "dup",
+      "defined_out": [
+        "tmp%0#1",
+        "token#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "tmp%0#1",
+        "tmp%0#1"
+      ]
+    },
+    "910": {
+      "op": "bz unbind_token_bool_false@4",
+      "stack_out": [
+        "token#0",
+        "tmp%0#1"
+      ]
+    },
+    "913": {
+      "op": "global CallerApplicationID",
+      "defined_out": [
+        "tmp%0#1",
+        "tmp%2#0",
+        "token#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "tmp%0#1",
+        "tmp%2#0"
+      ]
+    },
+    "915": {
+      "op": "dig 1",
+      "defined_out": [
+        "tmp%0#1",
+        "tmp%0#1 (copy)",
+        "tmp%2#0",
+        "token#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "tmp%0#1",
+        "tmp%2#0",
+        "tmp%0#1 (copy)"
+      ]
+    },
+    "917": {
+      "op": "==",
+      "defined_out": [
+        "tmp%0#1",
+        "tmp%4#0",
+        "token#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "tmp%0#1",
+        "tmp%4#0"
+      ]
+    },
+    "918": {
+      "op": "bz unbind_token_bool_false@4",
+      "stack_out": [
+        "token#0",
+        "tmp%0#1"
+      ]
+    },
+    "921": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "is_token#0",
+        "tmp%0#1",
+        "token#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "tmp%0#1",
+        "is_token#0"
+      ]
+    },
+    "922": {
+      "block": "unbind_token_bool_merge@5",
+      "stack_in": [
+        "token#0",
+        "tmp%0#1",
+        "is_token#0"
+      ],
+      "op": "txn Sender",
+      "defined_out": [
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "tmp%0#1",
+        "is_token#0",
+        "tmp%5#0"
+      ]
+    },
+    "924": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "tmp%0#1",
+        "is_token#0",
+        "tmp%5#0",
+        "0"
+      ]
+    },
+    "925": {
+      "op": "bytec_1 // \"owner\"",
+      "defined_out": [
+        "\"owner\"",
+        "0",
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "tmp%0#1",
+        "is_token#0",
+        "tmp%5#0",
+        "0",
+        "\"owner\""
+      ]
+    },
+    "926": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0",
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "tmp%0#1",
+        "is_token#0",
+        "tmp%5#0",
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "927": {
+      "error": "check self.owner exists",
+      "op": "assert // check self.owner exists",
+      "stack_out": [
+        "token#0",
+        "tmp%0#1",
+        "is_token#0",
+        "tmp%5#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "928": {
+      "op": "==",
+      "defined_out": [
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "tmp%0#1",
+        "is_token#0",
+        "tmp%6#0"
+      ]
+    },
+    "929": {
+      "op": "||",
+      "defined_out": [
+        "tmp%7#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "tmp%0#1",
+        "tmp%7#0"
+      ]
+    },
+    "930": {
+      "error": "only owner or token can call",
+      "op": "assert // only owner or token can call",
+      "stack_out": [
+        "token#0",
+        "tmp%0#1"
+      ]
+    },
+    "931": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "token#0",
+        "tmp%0#1",
+        "0"
+      ]
+    },
+    "932": {
+      "op": "bytec_0 // \"token\"",
+      "defined_out": [
+        "\"token\"",
+        "0"
+      ],
+      "stack_out": [
+        "token#0",
+        "tmp%0#1",
+        "0",
+        "\"token\""
+      ]
+    },
+    "933": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%1#0",
+        "maybe_value%1#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "tmp%0#1",
+        "maybe_value%1#0",
+        "maybe_exists%1#0"
+      ]
+    },
+    "934": {
+      "error": "check self.token_bound_app exists",
+      "op": "assert // check self.token_bound_app exists",
+      "defined_out": [
+        "maybe_value%1#0",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "token#0",
+        "tmp%0#1",
+        "maybe_value%1#0"
+      ]
+    },
+    "935": {
+      "op": "==",
+      "defined_out": [
+        "tmp%9#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "tmp%9#0"
+      ]
+    },
+    "936": {
+      "error": "This token is not bound",
+      "op": "assert // This token is not bound",
+      "stack_out": [
+        "token#0"
+      ]
+    },
+    "937": {
+      "op": "bytec_0 // \"token\"",
+      "stack_out": [
+        "token#0",
+        "\"token\""
+      ]
+    },
+    "938": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "token#0",
+        "\"token\"",
+        "0"
+      ]
+    },
+    "939": {
+      "op": "app_global_put",
+      "stack_out": [
+        "token#0"
+      ]
+    },
+    "940": {
+      "op": "pushbytes 0x5cb3003c // method \"TokenUnbound(uint64)\"",
+      "defined_out": [
+        "Method(TokenUnbound(uint64))"
+      ],
+      "stack_out": [
+        "token#0",
+        "Method(TokenUnbound(uint64))"
+      ]
+    },
+    "946": {
+      "op": "swap",
+      "defined_out": [
+        "Method(TokenUnbound(uint64))",
+        "token#0"
+      ],
+      "stack_out": [
+        "Method(TokenUnbound(uint64))",
+        "token#0"
+      ]
+    },
+    "947": {
+      "op": "concat",
+      "defined_out": [
+        "event%0#0"
+      ],
+      "stack_out": [
+        "event%0#0"
+      ]
+    },
+    "948": {
+      "op": "log",
+      "stack_out": []
+    },
+    "949": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "950": {
+      "op": "return",
+      "stack_out": []
+    },
+    "951": {
+      "block": "unbind_token_bool_false@4",
+      "stack_in": [
+        "token#0",
+        "tmp%0#1"
+      ],
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "is_token#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "tmp%0#1",
+        "is_token#0"
+      ]
+    },
+    "952": {
+      "op": "b unbind_token_bool_merge@5"
+    },
+    "955": {
+      "subroutine": "smart_contracts.common.roles.Ownable.get_owner[routing]",
+      "params": {},
+      "block": "get_owner",
+      "stack_in": [],
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "0"
+      ]
+    },
+    "956": {
+      "op": "bytec_1 // \"owner\"",
+      "defined_out": [
+        "\"owner\"",
+        "0"
+      ],
+      "stack_out": [
+        "0",
+        "\"owner\""
+      ]
+    },
+    "957": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "958": {
+      "error": "check self.owner exists",
+      "op": "assert // check self.owner exists",
+      "stack_out": [
+        "maybe_value%0#0"
+      ]
+    },
+    "959": {
+      "op": "bytec_2 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "0x151f7c75"
+      ]
+    },
+    "960": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "maybe_value%0#0"
+      ]
+    },
+    "961": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "tmp%1#0"
+      ]
+    },
+    "962": {
+      "op": "log",
+      "stack_out": []
+    },
+    "963": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "964": {
+      "op": "return",
+      "stack_out": []
+    },
+    "965": {
+      "subroutine": "smart_contracts.common.roles.Ownable.transfer_ownership[routing]",
+      "params": {},
+      "block": "transfer_ownership",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "new_owner#0"
+      ],
+      "stack_out": [
+        "new_owner#0"
+      ]
+    },
+    "968": {
+      "op": "dup",
+      "defined_out": [
+        "new_owner#0",
+        "new_owner#0 (copy)"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "new_owner#0 (copy)"
+      ]
+    },
+    "969": {
+      "op": "len",
+      "defined_out": [
+        "len%0#0",
+        "new_owner#0"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "len%0#0"
+      ]
+    },
+    "970": {
+      "op": "intc_2 // 32",
+      "defined_out": [
+        "32",
+        "len%0#0",
+        "new_owner#0"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "len%0#0",
+        "32"
+      ]
+    },
+    "971": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0",
+        "new_owner#0"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "eq%0#0"
+      ]
+    },
+    "972": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": [
+        "new_owner#0"
+      ]
+    },
+    "973": {
+      "callsub": "smart_contracts.common.roles.Ownable.only_owner",
+      "op": "callsub only_owner"
+    },
+    "976": {
+      "op": "dup"
+    },
+    "977": {
+      "op": "global ZeroAddress",
+      "defined_out": [
+        "new_owner#0",
+        "new_owner#0 (copy)",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "new_owner#0 (copy)",
+        "tmp%0#1"
+      ]
+    },
+    "979": {
+      "op": "!=",
+      "defined_out": [
+        "new_owner#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "tmp%1#0"
+      ]
+    },
+    "980": {
+      "error": "invalid argument - zero address",
+      "op": "assert // invalid argument - zero address",
+      "stack_out": [
+        "new_owner#0"
+      ]
+    },
+    "981": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "new_owner#0"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "0"
+      ]
+    },
+    "982": {
+      "op": "bytec_1 // \"owner\"",
+      "defined_out": [
+        "\"owner\"",
+        "0",
+        "new_owner#0"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "0",
+        "\"owner\""
+      ]
+    },
+    "983": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0",
+        "new_owner#0"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "984": {
+      "error": "check self.owner exists",
+      "op": "assert // check self.owner exists",
+      "stack_out": [
+        "new_owner#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "985": {
+      "op": "dup",
+      "defined_out": [
+        "maybe_value%0#0",
+        "maybe_value%0#0 (copy)",
+        "new_owner#0"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "maybe_value%0#0",
+        "maybe_value%0#0 (copy)"
+      ]
+    },
+    "986": {
+      "op": "len",
+      "defined_out": [
+        "aggregate%length%0#0",
+        "maybe_value%0#0",
+        "new_owner#0"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "maybe_value%0#0",
+        "aggregate%length%0#0"
+      ]
+    },
+    "987": {
+      "op": "intc_2 // 32",
+      "stack_out": [
+        "new_owner#0",
+        "maybe_value%0#0",
+        "aggregate%length%0#0",
+        "32"
+      ]
+    },
+    "988": {
+      "op": "==",
+      "defined_out": [
+        "aggregate%lengths_equal%0#0",
+        "maybe_value%0#0",
+        "new_owner#0"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "maybe_value%0#0",
+        "aggregate%lengths_equal%0#0"
+      ]
+    },
+    "989": {
+      "error": "invalid size",
+      "op": "assert // invalid size",
+      "stack_out": [
+        "new_owner#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "990": {
+      "op": "dig 1",
+      "stack_out": [
+        "new_owner#0",
+        "maybe_value%0#0",
+        "new_owner#0 (copy)"
+      ]
+    },
+    "992": {
+      "op": "concat",
+      "defined_out": [
+        "aggregate%head%1#0",
+        "new_owner#0"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "aggregate%head%1#0"
+      ]
+    },
+    "993": {
+      "op": "bytec 6 // method \"OwnershipTransferred(address,address)\"",
+      "defined_out": [
+        "Method(OwnershipTransferred(address,address))",
+        "aggregate%head%1#0",
+        "new_owner#0"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "aggregate%head%1#0",
+        "Method(OwnershipTransferred(address,address))"
+      ]
+    },
+    "995": {
+      "op": "swap",
+      "stack_out": [
+        "new_owner#0",
+        "Method(OwnershipTransferred(address,address))",
+        "aggregate%head%1#0"
+      ]
+    },
+    "996": {
+      "op": "concat",
+      "defined_out": [
+        "event%0#0",
+        "new_owner#0"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "event%0#0"
+      ]
+    },
+    "997": {
+      "op": "log",
+      "stack_out": [
+        "new_owner#0"
+      ]
+    },
+    "998": {
+      "op": "bytec_1 // \"owner\"",
+      "stack_out": [
+        "new_owner#0",
+        "\"owner\""
+      ]
+    },
+    "999": {
+      "op": "swap",
+      "stack_out": [
+        "\"owner\"",
+        "new_owner#0"
+      ]
+    },
+    "1000": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "1001": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "1002": {
+      "op": "return",
+      "stack_out": []
+    },
+    "1003": {
+      "subroutine": "smart_contracts.common.roles.Ownable.renounce_ownership[routing]",
+      "params": {},
+      "block": "renounce_ownership",
+      "stack_in": [],
+      "callsub": "smart_contracts.common.roles.Ownable.only_owner",
+      "op": "callsub only_owner"
+    },
+    "1006": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "0"
+      ]
+    },
+    "1007": {
+      "op": "bytec_1 // \"owner\"",
+      "defined_out": [
+        "\"owner\"",
+        "0"
+      ],
+      "stack_out": [
+        "0",
+        "\"owner\""
+      ]
+    },
+    "1008": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "1009": {
+      "error": "check self.owner exists",
+      "op": "assert // check self.owner exists",
+      "stack_out": [
+        "maybe_value%0#0"
+      ]
+    },
+    "1010": {
+      "op": "dup",
+      "defined_out": [
+        "maybe_value%0#0",
+        "maybe_value%0#0 (copy)"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_value%0#0 (copy)"
+      ]
+    },
+    "1011": {
+      "op": "len",
+      "defined_out": [
+        "aggregate%length%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "aggregate%length%0#0"
+      ]
+    },
+    "1012": {
+      "op": "intc_2 // 32",
+      "defined_out": [
+        "32",
+        "aggregate%length%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "aggregate%length%0#0",
+        "32"
+      ]
+    },
+    "1013": {
+      "op": "==",
+      "defined_out": [
+        "aggregate%lengths_equal%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "aggregate%lengths_equal%0#0"
+      ]
+    },
+    "1014": {
+      "error": "invalid size",
+      "op": "assert // invalid size",
+      "stack_out": [
+        "maybe_value%0#0"
+      ]
+    },
+    "1015": {
+      "op": "global ZeroAddress",
+      "defined_out": [
+        "maybe_value%0#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "tmp%1#0"
+      ]
+    },
+    "1017": {
+      "op": "concat",
+      "defined_out": [
+        "aggregate%head%1#0"
+      ],
+      "stack_out": [
+        "aggregate%head%1#0"
+      ]
+    },
+    "1018": {
+      "op": "bytec 6 // method \"OwnershipTransferred(address,address)\"",
+      "defined_out": [
+        "Method(OwnershipTransferred(address,address))",
+        "aggregate%head%1#0"
+      ],
+      "stack_out": [
+        "aggregate%head%1#0",
+        "Method(OwnershipTransferred(address,address))"
+      ]
+    },
+    "1020": {
+      "op": "swap",
+      "stack_out": [
+        "Method(OwnershipTransferred(address,address))",
+        "aggregate%head%1#0"
+      ]
+    },
+    "1021": {
+      "op": "concat",
+      "defined_out": [
+        "event%0#0"
+      ],
+      "stack_out": [
+        "event%0#0"
+      ]
+    },
+    "1022": {
+      "op": "log",
+      "stack_out": []
+    },
+    "1023": {
+      "op": "bytec_1 // \"owner\"",
+      "stack_out": [
+        "\"owner\""
+      ]
+    },
+    "1024": {
+      "op": "global ZeroAddress",
+      "defined_out": [
+        "\"owner\"",
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "\"owner\"",
+        "tmp%4#0"
+      ]
+    },
+    "1026": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "1027": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "1028": {
+      "op": "return",
+      "stack_out": []
+    },
+    "1029": {
+      "subroutine": "smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance._transfer_id",
+      "params": {
+        "from_#0": "bytes",
+        "to#0": "bytes",
+        "amount#0": "uint64"
+      },
+      "block": "_transfer_id",
+      "stack_in": [],
+      "op": "proto 3 1"
+    },
+    "1032": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "0"
+      ]
+    },
+    "1033": {
+      "op": "bytec_0 // \"token\"",
+      "defined_out": [
+        "\"token\"",
+        "0"
+      ],
+      "stack_out": [
+        "0",
+        "\"token\""
+      ]
+    },
+    "1034": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "1035": {
+      "error": "check self.token_bound_app exists",
+      "op": "assert // check self.token_bound_app exists",
+      "stack_out": [
+        "maybe_value%0#0"
+      ]
+    },
+    "1036": {
+      "op": "app_params_get AppAddress",
+      "defined_out": [
+        "check%0#0",
+        "token#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "check%0#0"
+      ]
+    },
+    "1038": {
+      "error": "application exists",
+      "op": "assert // application exists",
+      "stack_out": [
+        "token#0"
+      ]
+    },
+    "1039": {
+      "op": "frame_dig -3",
+      "defined_out": [
+        "from_#0 (copy)",
+        "token#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "from_#0 (copy)"
+      ]
+    },
+    "1041": {
+      "op": "frame_dig -2",
+      "defined_out": [
+        "from_#0 (copy)",
+        "to#0 (copy)",
+        "token#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "from_#0 (copy)",
+        "to#0 (copy)"
+      ]
+    },
+    "1043": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%0#0",
+        "token#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "tmp%0#0"
+      ]
+    },
+    "1044": {
+      "op": "frame_dig -1",
+      "defined_out": [
+        "amount#0 (copy)",
+        "tmp%0#0",
+        "token#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "tmp%0#0",
+        "amount#0 (copy)"
+      ]
+    },
+    "1046": {
+      "op": "itob",
+      "defined_out": [
+        "tmp%0#0",
+        "token#0",
+        "v#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "tmp%0#0",
+        "v#0"
+      ]
+    },
+    "1047": {
+      "op": "pushint 24",
+      "defined_out": [
+        "24",
+        "tmp%0#0",
+        "token#0",
+        "v#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "tmp%0#0",
+        "v#0",
+        "24"
+      ]
+    },
+    "1049": {
+      "op": "bzero",
+      "defined_out": [
+        "tmp%0#0",
+        "tmp%2#1",
+        "token#0",
+        "v#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "tmp%0#0",
+        "v#0",
+        "tmp%2#1"
+      ]
+    },
+    "1050": {
+      "op": "swap",
+      "stack_out": [
+        "token#0",
+        "tmp%0#0",
+        "tmp%2#1",
+        "v#0"
+      ]
+    },
+    "1051": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%0#0",
+        "tmp%3#0",
+        "token#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "tmp%0#0",
+        "tmp%3#0"
+      ]
+    },
+    "1052": {
+      "op": "concat",
+      "stack_out": [
+        "token#0",
+        "tmp%3#0"
+      ]
+    },
+    "1053": {
+      "op": "swap",
+      "stack_out": [
+        "tmp%3#0",
+        "token#0"
+      ]
+    },
+    "1054": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "tmp%4#0"
+      ]
+    },
+    "1055": {
+      "op": "keccak256",
+      "defined_out": [
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "tmp%5#0"
+      ]
+    },
+    "1056": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "1057": {
+      "subroutine": "smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance.compliance_check_on_approve_transfer",
+      "params": {
+        "from_#0": "bytes",
+        "to#0": "bytes",
+        "amount#0": "bytes"
+      },
+      "block": "smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance.compliance_check_on_approve_transfer",
+      "stack_in": [],
+      "op": "proto 3 1"
+    },
+    "1060": {
+      "op": "bytec 5 // 0x7461",
+      "defined_out": [
+        "0x7461"
+      ],
+      "stack_out": [
+        "0x7461"
+      ]
+    },
+    "1062": {
+      "op": "frame_dig -3",
+      "defined_out": [
+        "0x7461",
+        "from_#0 (copy)"
+      ],
+      "stack_out": [
+        "0x7461",
+        "from_#0 (copy)"
+      ]
+    },
+    "1064": {
+      "op": "concat",
+      "defined_out": [
+        "map_prefixed_key%0#0"
+      ],
+      "stack_out": [
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "1065": {
+      "op": "box_get",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "1066": {
+      "op": "swap",
+      "stack_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "1067": {
+      "op": "btoi",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ],
+      "stack_out": [
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "1068": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ],
+      "stack_out": [
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0",
+        "0"
+      ]
+    },
+    "1069": {
+      "op": "swap",
+      "stack_out": [
+        "maybe_exists%0#0",
+        "0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "1070": {
+      "op": "uncover 2",
+      "stack_out": [
+        "0",
+        "maybe_value_converted%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "1072": {
+      "op": "select",
+      "defined_out": [
+        "state_get%0#0"
+      ],
+      "stack_out": [
+        "state_get%0#0"
+      ]
+    },
+    "1073": {
+      "op": "bz smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance.compliance_check_on_approve_transfer_after_if_else@5",
+      "stack_out": []
+    },
+    "1076": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "1077": {
+      "block": "smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance.compliance_check_on_approve_transfer_after_inlined_smart_contracts.compliance.legacy.basic_compliance.BasicCompliance._is_token_agent@10",
+      "stack_in": [
+        "tmp%0#0"
+      ],
+      "op": "bz smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance.compliance_check_on_approve_transfer_after_if_else@2",
+      "defined_out": [],
+      "stack_out": []
+    },
+    "1080": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "1081": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "1082": {
+      "block": "smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance.compliance_check_on_approve_transfer_after_if_else@2",
+      "stack_in": [],
+      "op": "frame_dig -1",
+      "defined_out": [
+        "amount#0 (copy)"
+      ],
+      "stack_out": [
+        "amount#0 (copy)"
+      ]
+    },
+    "1084": {
+      "op": "btoi",
+      "defined_out": [
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "tmp%1#0"
+      ]
+    },
+    "1085": {
+      "op": "frame_dig -3",
+      "defined_out": [
+        "from_#0 (copy)",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "tmp%1#0",
+        "from_#0 (copy)"
+      ]
+    },
+    "1087": {
+      "op": "frame_dig -2",
+      "defined_out": [
+        "from_#0 (copy)",
+        "tmp%1#0",
+        "to#0 (copy)"
+      ],
+      "stack_out": [
+        "tmp%1#0",
+        "from_#0 (copy)",
+        "to#0 (copy)"
+      ]
+    },
+    "1089": {
+      "op": "uncover 2",
+      "stack_out": [
+        "from_#0 (copy)",
+        "to#0 (copy)",
+        "tmp%1#0"
+      ]
+    },
+    "1091": {
+      "callsub": "smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance._transfer_id",
+      "op": "callsub _transfer_id",
+      "defined_out": [
+        "materialized_values%0#0"
+      ],
+      "stack_out": [
+        "materialized_values%0#0"
+      ]
+    },
+    "1094": {
+      "op": "bytec_3 // 0x6170",
+      "defined_out": [
+        "0x6170",
+        "materialized_values%0#0"
+      ],
+      "stack_out": [
+        "materialized_values%0#0",
+        "0x6170"
+      ]
+    },
+    "1095": {
+      "op": "swap",
+      "stack_out": [
+        "0x6170",
+        "materialized_values%0#0"
+      ]
+    },
+    "1096": {
+      "op": "concat",
+      "defined_out": [
+        "map_prefixed_key%0#0"
+      ],
+      "stack_out": [
+        "map_prefixed_key%0#0"
+      ]
+    },
+    "1097": {
+      "op": "box_get",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "1098": {
+      "op": "swap",
+      "stack_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "1099": {
+      "op": "btoi",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ],
+      "stack_out": [
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "1100": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0"
+      ],
+      "stack_out": [
+        "maybe_exists%0#0",
+        "maybe_value_converted%0#0",
+        "0"
+      ]
+    },
+    "1101": {
+      "op": "swap",
+      "stack_out": [
+        "maybe_exists%0#0",
+        "0",
+        "maybe_value_converted%0#0"
+      ]
+    },
+    "1102": {
+      "op": "uncover 2",
+      "stack_out": [
+        "0",
+        "maybe_value_converted%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "1104": {
+      "op": "select",
+      "defined_out": [
+        "state_get%0#0"
+      ],
+      "stack_out": [
+        "state_get%0#0"
+      ]
+    },
+    "1105": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "1106": {
+      "block": "smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance.compliance_check_on_approve_transfer_after_if_else@5",
+      "stack_in": [],
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "0"
+      ]
+    },
+    "1107": {
+      "op": "bytec_0 // \"token\"",
+      "defined_out": [
+        "\"token\"",
+        "0"
+      ],
+      "stack_out": [
+        "0",
+        "\"token\""
+      ]
+    },
+    "1108": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%1#0",
+        "token#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "maybe_exists%1#0"
+      ]
+    },
+    "1109": {
+      "op": "swap",
+      "stack_out": [
+        "maybe_exists%1#0",
+        "token#0"
+      ]
+    },
+    "1110": {
+      "op": "dup",
+      "stack_out": [
+        "maybe_exists%1#0",
+        "token#0",
+        "token#0 (copy)"
+      ]
+    },
+    "1111": {
+      "op": "uncover 2",
+      "defined_out": [
+        "maybe_exists%1#0",
+        "token#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "token#0",
+        "maybe_exists%1#0"
+      ]
+    },
+    "1113": {
+      "error": "check self.token_bound_app exists",
+      "op": "assert // check self.token_bound_app exists",
+      "stack_out": [
+        "token#0",
+        "token#0"
+      ]
+    },
+    "1114": {
+      "op": "bz smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance.compliance_check_on_approve_transfer_if_body@7",
+      "stack_out": [
+        "token#0"
+      ]
+    },
+    "1117": {
+      "op": "global CallerApplicationID",
+      "defined_out": [
+        "tmp%1#0",
+        "token#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "tmp%1#0"
+      ]
+    },
+    "1119": {
+      "op": "dig 1",
+      "defined_out": [
+        "tmp%1#0",
+        "token#0",
+        "token#0 (copy)"
+      ],
+      "stack_out": [
+        "token#0",
+        "tmp%1#0",
+        "token#0 (copy)"
+      ]
+    },
+    "1121": {
+      "op": "==",
+      "defined_out": [
+        "tmp%2#0",
+        "token#0"
+      ],
+      "stack_out": [
+        "token#0",
+        "tmp%2#0"
+      ]
+    },
+    "1122": {
+      "op": "bz smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance.compliance_check_on_approve_transfer_after_if_else@8",
+      "stack_out": [
+        "token#0"
+      ]
+    },
+    "1125": {
+      "block": "smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance.compliance_check_on_approve_transfer_if_body@7",
+      "stack_in": [
+        "token#0"
+      ],
+      "op": "pop",
+      "defined_out": [],
+      "stack_out": []
+    },
+    "1126": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "1127": {
+      "op": "b smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance.compliance_check_on_approve_transfer_after_inlined_smart_contracts.compliance.legacy.basic_compliance.BasicCompliance._is_token_agent@10"
+    },
+    "1130": {
+      "block": "smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance.compliance_check_on_approve_transfer_after_if_else@8",
+      "stack_in": [
+        "token#0"
+      ],
+      "op": "itxn_begin",
+      "defined_out": [
+        "token#0"
+      ]
+    },
+    "1131": {
+      "op": "itxn_field ApplicationID",
+      "stack_out": []
+    },
+    "1133": {
+      "op": "bytec 8 // method \"is_agent(address)bool\"",
+      "defined_out": [
+        "Method(is_agent(address)bool)"
+      ],
+      "stack_out": [
+        "Method(is_agent(address)bool)"
+      ]
+    },
+    "1135": {
+      "op": "itxn_field ApplicationArgs",
+      "stack_out": []
+    },
+    "1137": {
+      "op": "frame_dig -3",
+      "defined_out": [
+        "from_#0 (copy)"
+      ],
+      "stack_out": [
+        "from_#0 (copy)"
+      ]
+    },
+    "1139": {
+      "op": "itxn_field ApplicationArgs",
+      "stack_out": []
+    },
+    "1141": {
+      "op": "pushint 6 // appl",
+      "defined_out": [
+        "appl"
+      ],
+      "stack_out": [
+        "appl"
+      ]
+    },
+    "1143": {
+      "op": "itxn_field TypeEnum",
+      "stack_out": []
+    },
+    "1145": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "0"
+      ]
+    },
+    "1146": {
+      "op": "itxn_field Fee",
+      "stack_out": []
+    },
+    "1148": {
+      "op": "itxn_submit"
+    },
+    "1149": {
+      "op": "itxn LastLog",
+      "defined_out": [
+        "awst_tmp%0#0"
+      ],
+      "stack_out": [
+        "awst_tmp%0#0"
+      ]
+    },
+    "1151": {
+      "op": "dup",
+      "defined_out": [
+        "awst_tmp%0#0",
+        "awst_tmp%0#0 (copy)"
+      ],
+      "stack_out": [
+        "awst_tmp%0#0",
+        "awst_tmp%0#0 (copy)"
+      ]
+    },
+    "1152": {
+      "op": "extract 0 4",
+      "defined_out": [
+        "awst_tmp%0#0",
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "awst_tmp%0#0",
+        "tmp%3#0"
+      ]
+    },
+    "1155": {
+      "op": "bytec_2 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "awst_tmp%0#0",
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "awst_tmp%0#0",
+        "tmp%3#0",
+        "0x151f7c75"
+      ]
+    },
+    "1156": {
+      "op": "==",
+      "defined_out": [
+        "awst_tmp%0#0",
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "awst_tmp%0#0",
+        "tmp%4#0"
+      ]
+    },
+    "1157": {
+      "error": "application log value is not the result of an ABI return",
+      "op": "assert // application log value is not the result of an ABI return",
+      "stack_out": [
+        "awst_tmp%0#0"
+      ]
+    },
+    "1158": {
+      "op": "extract 4 0",
+      "defined_out": [
+        "ok#0"
+      ],
+      "stack_out": [
+        "ok#0"
+      ]
+    },
+    "1161": {
+      "op": "dup",
+      "defined_out": [
+        "ok#0",
+        "ok#0 (copy)"
+      ],
+      "stack_out": [
+        "ok#0",
+        "ok#0 (copy)"
+      ]
+    },
+    "1162": {
+      "op": "len",
+      "defined_out": [
+        "len%0#0",
+        "ok#0"
+      ],
+      "stack_out": [
+        "ok#0",
+        "len%0#0"
+      ]
+    },
+    "1163": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1",
+        "len%0#0",
+        "ok#0"
+      ],
+      "stack_out": [
+        "ok#0",
+        "len%0#0",
+        "1"
+      ]
+    },
+    "1164": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0",
+        "ok#0"
+      ],
+      "stack_out": [
+        "ok#0",
+        "eq%0#0"
+      ]
+    },
+    "1165": {
+      "error": "invalid number of bytes for arc4.bool",
+      "op": "assert // invalid number of bytes for arc4.bool",
+      "stack_out": [
+        "ok#0"
+      ]
+    },
+    "1166": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "ok#0",
+        "0"
+      ]
+    },
+    "1167": {
+      "op": "getbit",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "1168": {
+      "op": "b smart_contracts.compliance.legacy.approve_transfer.ApproveTransferCompliance.compliance_check_on_approve_transfer_after_inlined_smart_contracts.compliance.legacy.basic_compliance.BasicCompliance._is_token_agent@10"
+    },
+    "1171": {
+      "subroutine": "smart_contracts.compliance.legacy.basic_compliance.BasicCompliance.only_token",
+      "params": {},
+      "block": "only_token",
+      "stack_in": [],
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "0"
+      ]
+    },
+    "1172": {
+      "op": "bytec_0 // \"token\"",
+      "defined_out": [
+        "\"token\"",
+        "0"
+      ],
+      "stack_out": [
+        "0",
+        "\"token\""
+      ]
+    },
+    "1173": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "1174": {
+      "error": "check self.token_bound_app exists",
+      "op": "assert // check self.token_bound_app exists",
+      "stack_out": [
+        "maybe_value%0#0"
+      ]
+    },
+    "1175": {
+      "op": "bz only_token_bool_false@3",
+      "stack_out": []
+    },
+    "1178": {
+      "op": "global CallerApplicationID",
+      "defined_out": [
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "tmp%1#0"
+      ]
+    },
+    "1180": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "tmp%1#0",
+        "0"
+      ]
+    },
+    "1181": {
+      "op": "bytec_0 // \"token\"",
+      "stack_out": [
+        "tmp%1#0",
+        "0",
+        "\"token\""
+      ]
+    },
+    "1182": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%1#0",
+        "maybe_value%1#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "tmp%1#0",
+        "maybe_value%1#0",
+        "maybe_exists%1#0"
+      ]
+    },
+    "1183": {
+      "error": "check self.token_bound_app exists",
+      "op": "assert // check self.token_bound_app exists",
+      "stack_out": [
+        "tmp%1#0",
+        "maybe_value%1#0"
+      ]
+    },
+    "1184": {
+      "op": "==",
+      "defined_out": [
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "tmp%2#0"
+      ]
+    },
+    "1185": {
+      "op": "bz only_token_bool_false@3",
+      "stack_out": []
+    },
+    "1188": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "and_result%0#0"
+      ],
+      "stack_out": [
+        "and_result%0#0"
+      ]
+    },
+    "1189": {
+      "error": "error : this address is not a token bound to the compliance contract",
+      "block": "only_token_bool_merge@4",
+      "stack_in": [
+        "and_result%0#0"
+      ],
+      "op": "assert // error : this address is not a token bound to the compliance contract",
+      "defined_out": [],
+      "stack_out": []
+    },
+    "1190": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "1191": {
+      "block": "only_token_bool_false@3",
+      "stack_in": [],
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "and_result%0#0"
+      ],
+      "stack_out": [
+        "and_result%0#0"
+      ]
+    },
+    "1192": {
+      "op": "b only_token_bool_merge@4"
+    },
+    "1195": {
+      "subroutine": "smart_contracts.compliance.legacy.basic_compliance.BasicCompliance.only_admin",
+      "params": {},
+      "block": "only_admin",
+      "stack_in": [],
+      "op": "proto 0 0"
+    },
+    "1198": {
+      "op": "txn Sender",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "1200": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "0"
+      ]
+    },
+    "1201": {
+      "op": "bytec_1 // \"owner\"",
+      "defined_out": [
+        "\"owner\"",
+        "0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "0",
+        "\"owner\""
+      ]
+    },
+    "1202": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "1203": {
+      "error": "check self.owner exists",
+      "op": "assert // check self.owner exists",
+      "stack_out": [
+        "tmp%0#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "1204": {
+      "op": "==",
+      "defined_out": [
+        "is_admin#0"
+      ],
+      "stack_out": [
+        "is_admin#0"
+      ]
+    },
+    "1205": {
+      "op": "dup",
+      "defined_out": [
+        "is_admin#0"
+      ],
+      "stack_out": [
+        "is_admin#0",
+        "is_admin#0"
+      ]
+    },
+    "1206": {
+      "op": "bnz only_admin_after_if_else@4",
+      "stack_out": [
+        "is_admin#0"
+      ]
+    },
+    "1209": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "is_admin#0",
+        "0"
+      ]
+    },
+    "1210": {
+      "op": "bytec_0 // \"token\"",
+      "defined_out": [
+        "\"token\"",
+        "0",
+        "is_admin#0"
+      ],
+      "stack_out": [
+        "is_admin#0",
+        "0",
+        "\"token\""
+      ]
+    },
+    "1211": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "is_admin#0",
+        "maybe_exists%1#0",
+        "maybe_value%1#0"
+      ],
+      "stack_out": [
+        "is_admin#0",
+        "maybe_value%1#0",
+        "maybe_exists%1#0"
+      ]
+    },
+    "1212": {
+      "error": "check self.token_bound_app exists",
+      "op": "assert // check self.token_bound_app exists",
+      "stack_out": [
+        "is_admin#0",
+        "maybe_value%1#0"
+      ]
+    },
+    "1213": {
+      "op": "bz only_admin_after_if_else@4",
+      "stack_out": [
+        "is_admin#0"
+      ]
+    },
+    "1216": {
+      "op": "itxn_begin"
+    },
+    "1217": {
+      "op": "txn Sender",
+      "defined_out": [
+        "is_admin#0",
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "is_admin#0",
+        "tmp%3#0"
+      ]
+    },
+    "1219": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "is_admin#0",
+        "tmp%3#0",
+        "0"
+      ]
+    },
+    "1220": {
+      "op": "bytec_0 // \"token\"",
+      "stack_out": [
+        "is_admin#0",
+        "tmp%3#0",
+        "0",
+        "\"token\""
+      ]
+    },
+    "1221": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "is_admin#0",
+        "maybe_exists%2#0",
+        "maybe_value%2#0",
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "is_admin#0",
+        "tmp%3#0",
+        "maybe_value%2#0",
+        "maybe_exists%2#0"
+      ]
+    },
+    "1222": {
+      "error": "check self.token_bound_app exists",
+      "op": "assert // check self.token_bound_app exists",
+      "stack_out": [
+        "is_admin#0",
+        "tmp%3#0",
+        "maybe_value%2#0"
+      ]
+    },
+    "1223": {
+      "op": "itxn_field ApplicationID",
+      "stack_out": [
+        "is_admin#0",
+        "tmp%3#0"
+      ]
+    },
+    "1225": {
+      "op": "bytec 8 // method \"is_agent(address)bool\"",
+      "defined_out": [
+        "Method(is_agent(address)bool)",
+        "is_admin#0",
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "is_admin#0",
+        "tmp%3#0",
+        "Method(is_agent(address)bool)"
+      ]
+    },
+    "1227": {
+      "op": "itxn_field ApplicationArgs",
+      "stack_out": [
+        "is_admin#0",
+        "tmp%3#0"
+      ]
+    },
+    "1229": {
+      "op": "itxn_field ApplicationArgs",
+      "stack_out": [
+        "is_admin#0"
+      ]
+    },
+    "1231": {
+      "op": "pushint 6 // appl",
+      "defined_out": [
+        "appl",
+        "is_admin#0"
+      ],
+      "stack_out": [
+        "is_admin#0",
+        "appl"
+      ]
+    },
+    "1233": {
+      "op": "itxn_field TypeEnum",
+      "stack_out": [
+        "is_admin#0"
+      ]
+    },
+    "1235": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "is_admin#0",
+        "0"
+      ]
+    },
+    "1236": {
+      "op": "itxn_field Fee",
+      "stack_out": [
+        "is_admin#0"
+      ]
+    },
+    "1238": {
+      "op": "itxn_submit"
+    },
+    "1239": {
+      "op": "itxn LastLog",
+      "defined_out": [
+        "awst_tmp%0#0",
+        "is_admin#0"
+      ],
+      "stack_out": [
+        "is_admin#0",
+        "awst_tmp%0#0"
+      ]
+    },
+    "1241": {
+      "op": "dup",
+      "defined_out": [
+        "awst_tmp%0#0",
+        "awst_tmp%0#0 (copy)",
+        "is_admin#0"
+      ],
+      "stack_out": [
+        "is_admin#0",
+        "awst_tmp%0#0",
+        "awst_tmp%0#0 (copy)"
+      ]
+    },
+    "1242": {
+      "op": "extract 0 4",
+      "defined_out": [
+        "awst_tmp%0#0",
+        "is_admin#0",
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "is_admin#0",
+        "awst_tmp%0#0",
+        "tmp%4#0"
+      ]
+    },
+    "1245": {
+      "op": "bytec_2 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "awst_tmp%0#0",
+        "is_admin#0",
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "is_admin#0",
+        "awst_tmp%0#0",
+        "tmp%4#0",
+        "0x151f7c75"
+      ]
+    },
+    "1246": {
+      "op": "==",
+      "defined_out": [
+        "awst_tmp%0#0",
+        "is_admin#0",
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "is_admin#0",
+        "awst_tmp%0#0",
+        "tmp%5#0"
+      ]
+    },
+    "1247": {
+      "error": "application log value is not the result of an ABI return",
+      "op": "assert // application log value is not the result of an ABI return",
+      "stack_out": [
+        "is_admin#0",
+        "awst_tmp%0#0"
+      ]
+    },
+    "1248": {
+      "op": "extract 4 0",
+      "defined_out": [
+        "is_admin#0",
+        "ok#0"
+      ],
+      "stack_out": [
+        "is_admin#0",
+        "ok#0"
+      ]
+    },
+    "1251": {
+      "op": "dup",
+      "defined_out": [
+        "is_admin#0",
+        "ok#0",
+        "ok#0 (copy)"
+      ],
+      "stack_out": [
+        "is_admin#0",
+        "ok#0",
+        "ok#0 (copy)"
+      ]
+    },
+    "1252": {
+      "op": "len",
+      "defined_out": [
+        "is_admin#0",
+        "len%0#0",
+        "ok#0"
+      ],
+      "stack_out": [
+        "is_admin#0",
+        "ok#0",
+        "len%0#0"
+      ]
+    },
+    "1253": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1",
+        "is_admin#0",
+        "len%0#0",
+        "ok#0"
+      ],
+      "stack_out": [
+        "is_admin#0",
+        "ok#0",
+        "len%0#0",
+        "1"
+      ]
+    },
+    "1254": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0",
+        "is_admin#0",
+        "ok#0"
+      ],
+      "stack_out": [
+        "is_admin#0",
+        "ok#0",
+        "eq%0#0"
+      ]
+    },
+    "1255": {
+      "error": "invalid number of bytes for arc4.bool",
+      "op": "assert // invalid number of bytes for arc4.bool",
+      "stack_out": [
+        "is_admin#0",
+        "ok#0"
+      ]
+    },
+    "1256": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "is_admin#0",
+        "ok#0",
+        "0"
+      ]
+    },
+    "1257": {
+      "op": "getbit",
+      "stack_out": [
+        "is_admin#0",
+        "is_admin#0"
+      ]
+    },
+    "1258": {
+      "op": "frame_bury 0",
+      "stack_out": [
+        "is_admin#0"
+      ]
+    },
+    "1260": {
+      "block": "only_admin_after_if_else@4",
+      "stack_in": [
+        "is_admin#0"
+      ],
+      "op": "frame_dig 0",
+      "defined_out": [
+        "is_admin#0"
+      ],
+      "stack_out": [
+        "is_admin#0",
+        "is_admin#0"
+      ]
+    },
+    "1262": {
+      "error": "can be called only by Admin address",
+      "op": "assert // can be called only by Admin address",
+      "stack_out": [
+        "is_admin#0"
+      ]
+    },
+    "1263": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "1264": {
+      "subroutine": "smart_contracts.common.roles.Ownable.only_owner",
+      "params": {},
+      "block": "only_owner",
+      "stack_in": [],
+      "op": "txn Sender",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "1266": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "0"
+      ]
+    },
+    "1267": {
+      "op": "bytec_1 // \"owner\"",
+      "defined_out": [
+        "\"owner\"",
+        "0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "0",
+        "\"owner\""
+      ]
+    },
+    "1268": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "1269": {
+      "error": "check self.owner exists",
+      "op": "assert // check self.owner exists",
+      "stack_out": [
+        "tmp%0#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "1270": {
+      "op": "==",
+      "defined_out": [
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "tmp%1#0"
+      ]
+    },
+    "1271": {
+      "error": "Ownable: caller is not the owner",
+      "op": "assert // Ownable: caller is not the owner",
+      "stack_out": []
+    },
+    "1272": {
+      "retsub": true,
+      "op": "retsub"
+    }
+  }
+}

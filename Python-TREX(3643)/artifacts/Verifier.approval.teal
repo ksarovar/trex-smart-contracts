@@ -1,0 +1,1602 @@
+#pragma version 11
+#pragma typetrack false
+
+// algopy.arc4.ARC4Contract.approval_program() -> uint64:
+main:
+    intcblock 0 1 32 8
+    bytecblock 0x0000 0x746f70696373 0x69737375657273 0x151f7c75 "owner" 0x69 0x74 0x00 0x9a223efb 0x000a
+    txn ApplicationID
+    bnz main_after_if_else@2
+    // smart_contracts/common/roles.py:18
+    // self.owner = GlobalState(Account(), key="owner")
+    bytec 4 // "owner"
+    global ZeroAddress
+    app_global_put
+
+main_after_if_else@2:
+    // smart_contracts/onchainid/verifier.py:191
+    // class Verifier(VerifierBase):
+    txn NumAppArgs
+    bz main_pad@27
+    txn OnCompletion
+    !
+    assert
+    txn ApplicationID
+    bz main_create_NoOp@23
+    pushbytess 0x3607364a 0xf82dfd38 0x8e5d5e26 0x25934f7d 0x25f8b76b 0x1de434bd 0x0a2b8557 0x5f24ac4b 0x84a133bc 0xb1e5a44b 0x7c301369 0xc6b45ac2 0xec072b64 0xb1bbb0a8 0x85264d7e 0xf25cb2ee // method "add_claim_topic(uint256)void", method "remove_claim_topic(uint256)void", method "add_trusted_issuer(uint64,uint256[])void", method "remove_trusted_issuer(uint64)void", method "update_issuer_claim_topics(uint64,uint256[])void", method "get_trusted_issuers()uint64[]", method "get_trusted_issuers_for_claim_topic(uint256)uint64[]", method "is_trusted_issuer(uint64)bool", method "get_trusted_issuer_claim_topics(uint64)uint256[]", method "has_claim_topic(uint64,uint256)bool", method "is_claim_topic_required(uint256)bool", method "required_claim_topics()uint256[]", method "verify(uint64)bool", method "owner()address", method "transfer_ownership(address)void", method "renounce_ownership()void"
+    txna ApplicationArgs 0
+    match add_claim_topic remove_claim_topic add_trusted_issuer remove_trusted_issuer update_issuer_claim_topics get_trusted_issuers get_trusted_issuers_for_claim_topic is_trusted_issuer get_trusted_issuer_claim_topics has_claim_topic is_claim_topic_required required_claim_topics verify get_owner transfer_ownership renounce_ownership
+    err
+
+main_create_NoOp@23:
+    // smart_contracts/onchainid/verifier.py:191
+    // class Verifier(VerifierBase):
+    pushbytes 0xcc694eaa // method "create(address)void"
+    txna ApplicationArgs 0
+    match create
+    err
+
+main_pad@27:
+    // smart_contracts/common/roles.py:30
+    // @arc4.baremethod(allow_actions=["NoOp"])
+    txn OnCompletion
+    !
+    txn ApplicationID
+    &&
+    return
+
+
+// smart_contracts.onchainid.verifier.Verifier.create[routing]() -> void:
+create:
+    // smart_contracts/onchainid/verifier.py:195
+    // @arc4.abimethod(create="require")
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/common/roles.py:22
+    // assert owner != Global.zero_address, err.ZERO_ADDRESS
+    dup
+    global ZeroAddress
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/common/roles.py:23
+    // self.owner.value = owner
+    bytec 4 // "owner"
+    dig 1
+    app_global_put
+    // smart_contracts/common/roles.py:24
+    // arc4.emit("OwnershipTransferred(address,address)", arc4.Address(Global.zero_address), arc4.Address(owner))
+    global ZeroAddress
+    swap
+    concat
+    bytec 8 // method "OwnershipTransferred(address,address)"
+    swap
+    concat
+    log
+    // smart_contracts/onchainid/verifier.py:195
+    // @arc4.abimethod(create="require")
+    intc_1 // 1
+    return
+
+
+// smart_contracts.onchainid.verifier.VerifierBase.add_claim_topic[routing]() -> void:
+add_claim_topic:
+    // smart_contracts/onchainid/verifier.py:51
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.uint256
+    // smart_contracts/onchainid/verifier.py:53
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/onchainid/verifier.py:54
+    // topics = self.required_topics.get(default=Topics()).copy()
+    bytec_1 // 0x746f70696373
+    box_get
+    bytec_0 // 0x0000
+    cover 2
+    select
+    dup
+    // smart_contracts/onchainid/verifier.py:55
+    // for i in urange(topics.length):
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    swap
+    intc_0 // 0
+
+add_claim_topic_for_header@2:
+    // smart_contracts/onchainid/verifier.py:55
+    // for i in urange(topics.length):
+    dup
+    dig 3
+    <
+    bz add_claim_topic_after_for@5
+    // smart_contracts/onchainid/verifier.py:56
+    // assert topics[i] != claim_topic, err.TOPIC_EXISTS
+    dig 1
+    extract 2 0
+    dig 1
+    intc_2 // 32
+    *
+    intc_2 // 32
+    extract3 // on error: index access is out of bounds
+    dig 4
+    b!=
+    assert // claimTopic already exists
+    // smart_contracts/onchainid/verifier.py:55
+    // for i in urange(topics.length):
+    intc_1 // 1
+    +
+    b add_claim_topic_for_header@2
+
+add_claim_topic_after_for@5:
+    pop
+    swap
+    // smart_contracts/onchainid/verifier.py:57
+    // topics.append(claim_topic)
+    intc_1 // 1
+    +
+    itob
+    extract 6 0
+    replace2 0
+    dig 1
+    concat
+    // smart_contracts/onchainid/verifier.py:58
+    // if self.required_topics:
+    bytec_1 // 0x746f70696373
+    box_len
+    bury 1
+    bz add_claim_topic_after_if_else@7
+    // smart_contracts/onchainid/verifier.py:59
+    // del self.required_topics.value
+    bytec_1 // 0x746f70696373
+    box_del
+    pop
+
+add_claim_topic_after_if_else@7:
+    // smart_contracts/onchainid/verifier.py:60
+    // self.required_topics.value = topics.copy()
+    bytec_1 // 0x746f70696373
+    box_del
+    pop
+    bytec_1 // 0x746f70696373
+    swap
+    box_put
+    // smart_contracts/onchainid/verifier.py:61
+    // arc4.emit("ClaimTopicAdded(uint256)", claim_topic)
+    pushbytes 0xbda6dbd7 // method "ClaimTopicAdded(uint256)"
+    swap
+    concat
+    log
+    // smart_contracts/onchainid/verifier.py:51
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.onchainid.verifier.VerifierBase.remove_claim_topic[routing]() -> void:
+remove_claim_topic:
+    intc_0 // 0
+    // smart_contracts/onchainid/verifier.py:63
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.uint256
+    // smart_contracts/onchainid/verifier.py:65
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/onchainid/verifier.py:66
+    // topics = self.required_topics.get(default=Topics()).copy()
+    bytec_0 // 0x0000
+    swap
+    bytec_1 // 0x746f70696373
+    box_get
+    bytec_0 // 0x0000
+    cover 2
+    select
+    dup
+    // smart_contracts/onchainid/verifier.py:68
+    // for i in urange(topics.length):
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_0 // 0
+
+remove_claim_topic_for_header@2:
+    // smart_contracts/onchainid/verifier.py:68
+    // for i in urange(topics.length):
+    dup
+    dig 2
+    <
+    bz remove_claim_topic_after_for@7
+    // smart_contracts/onchainid/verifier.py:69
+    // if topics[i] != claim_topic:
+    dig 2
+    extract 2 0
+    dig 1
+    intc_2 // 32
+    *
+    intc_2 // 32
+    extract3 // on error: index access is out of bounds
+    dup
+    bury 7
+    dig 4
+    b!=
+    bz remove_claim_topic_after_if_else@5
+    dig 4
+    dup
+    intc_0 // 0
+    extract_uint16
+    // smart_contracts/onchainid/verifier.py:70
+    // rest.append(topics[i])
+    intc_1 // 1
+    +
+    itob
+    extract 6 0
+    replace2 0
+    dig 6
+    concat
+    bury 5
+
+remove_claim_topic_after_if_else@5:
+    // smart_contracts/onchainid/verifier.py:68
+    // for i in urange(topics.length):
+    intc_1 // 1
+    +
+    b remove_claim_topic_for_header@2
+
+remove_claim_topic_after_for@7:
+    popn 3
+    // smart_contracts/onchainid/verifier.py:71
+    // if self.required_topics:
+    bytec_1 // 0x746f70696373
+    box_len
+    bury 1
+    bz remove_claim_topic_after_if_else@9
+    // smart_contracts/onchainid/verifier.py:72
+    // del self.required_topics.value
+    bytec_1 // 0x746f70696373
+    box_del
+    pop
+
+remove_claim_topic_after_if_else@9:
+    // smart_contracts/onchainid/verifier.py:73
+    // if rest.length > 0:
+    dig 1
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    bz remove_claim_topic_after_if_else@11
+    // smart_contracts/onchainid/verifier.py:74
+    // self.required_topics.value = rest.copy()
+    bytec_1 // 0x746f70696373
+    box_del
+    pop
+    bytec_1 // 0x746f70696373
+    dig 2
+    box_put
+
+remove_claim_topic_after_if_else@11:
+    // smart_contracts/onchainid/verifier.py:75
+    // arc4.emit("ClaimTopicRemoved(uint256)", claim_topic)
+    pushbytes 0x5178019a // method "ClaimTopicRemoved(uint256)"
+    swap
+    concat
+    log
+    // smart_contracts/onchainid/verifier.py:63
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.onchainid.verifier.VerifierBase.add_trusted_issuer[routing]() -> void:
+add_trusted_issuer:
+    // smart_contracts/onchainid/verifier.py:77
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    txna ApplicationArgs 2
+    dup
+    cover 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    intc_2 // 32
+    *
+    pushint 2
+    +
+    uncover 2
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint256>
+    // smart_contracts/onchainid/verifier.py:79
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/onchainid/verifier.py:80
+    // assert trusted_issuer.native != 0, err.ZERO_ADDRESS
+    dig 1
+    btoi
+    assert // invalid argument - zero address
+    // smart_contracts/onchainid/verifier.py:81
+    // assert trusted_issuer not in self.issuer_topics, err.ISSUER_EXISTS
+    bytec 5 // 0x69
+    dig 2
+    concat
+    dup
+    cover 3
+    box_len
+    bury 1
+    !
+    assert // trusted Issuer already exists
+    // smart_contracts/onchainid/verifier.py:82
+    // assert claim_topics.length > 0, err.EMPTY_TOPICS
+    dup
+    assert // trusted claim topics cannot be empty
+    // smart_contracts/onchainid/verifier.py:83
+    // assert claim_topics.length <= 15, err.TOO_MANY_ISSUER_TOPICS
+    pushint 15
+    <=
+    assert // cannot have more than 15 claim topics
+    // smart_contracts/onchainid/verifier.py:84
+    // issuers = self.issuers.get(default=Apps()).copy()
+    bytec_2 // 0x69737375657273
+    box_get
+    bytec_0 // 0x0000
+    cover 2
+    select
+    // smart_contracts/onchainid/verifier.py:85
+    // assert issuers.length < 50, err.TOO_MANY_ISSUERS
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    pushint 50
+    <
+    assert // cannot have more than 50 trusted issuers
+    // smart_contracts/onchainid/verifier.py:86
+    // issuers.append(trusted_issuer)
+    intc_1 // 1
+    +
+    itob
+    extract 6 0
+    replace2 0
+    swap
+    concat
+    // smart_contracts/onchainid/verifier.py:87
+    // if self.issuers:
+    bytec_2 // 0x69737375657273
+    box_len
+    bury 1
+    bz add_trusted_issuer_after_if_else@3
+    // smart_contracts/onchainid/verifier.py:88
+    // del self.issuers.value
+    bytec_2 // 0x69737375657273
+    box_del
+    pop
+
+add_trusted_issuer_after_if_else@3:
+    // smart_contracts/onchainid/verifier.py:89
+    // self.issuers.value = issuers.copy()
+    bytec_2 // 0x69737375657273
+    box_del
+    pop
+    bytec_2 // 0x69737375657273
+    swap
+    box_put
+    // smart_contracts/onchainid/verifier.py:90
+    // self.issuer_topics[trusted_issuer] = claim_topics.copy()
+    dup
+    box_del
+    pop
+    dig 1
+    box_put
+    // smart_contracts/onchainid/verifier.py:91
+    // self._link(trusted_issuer, claim_topics)
+    dig 1
+    swap
+    callsub _link
+    // smart_contracts/onchainid/verifier.py:92
+    // arc4.emit("TrustedIssuerAdded(uint64,uint256[])", trusted_issuer, claim_topics)
+    swap
+    bytec 9 // 0x000a
+    concat
+    swap
+    concat
+    pushbytes 0x8cda3b1e // method "TrustedIssuerAdded(uint64,uint256[])"
+    swap
+    concat
+    log
+    // smart_contracts/onchainid/verifier.py:77
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.onchainid.verifier.VerifierBase.remove_trusted_issuer[routing]() -> void:
+remove_trusted_issuer:
+    intc_0 // 0
+    // smart_contracts/onchainid/verifier.py:94
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dupn 2
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/onchainid/verifier.py:96
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/onchainid/verifier.py:97
+    // assert trusted_issuer.native != 0, err.ZERO_ADDRESS
+    dup
+    btoi
+    assert // invalid argument - zero address
+    // smart_contracts/onchainid/verifier.py:98
+    // assert trusted_issuer in self.issuer_topics, err.NOT_TRUSTED
+    bytec 5 // 0x69
+    dig 1
+    concat
+    dup
+    box_len
+    bury 1
+    assert // NOT a trusted issuer
+    // smart_contracts/onchainid/verifier.py:99
+    // self._unlink(trusted_issuer)
+    swap
+    callsub _unlink
+    // smart_contracts/onchainid/verifier.py:100
+    // del self.issuer_topics[trusted_issuer]
+    box_del
+    pop
+    // smart_contracts/onchainid/verifier.py:102
+    // rest = Apps()
+    bytec_0 // 0x0000
+    swap
+    // smart_contracts/onchainid/verifier.py:101
+    // issuers = self.issuers.value.copy()
+    bytec_2 // 0x69737375657273
+    // smart_contracts/onchainid/verifier.py:103
+    // for i in urange(issuers.length):
+    intc_0 // 0
+    pushint 2
+    box_extract
+    btoi
+    intc_0 // 0
+
+remove_trusted_issuer_for_header@2:
+    // smart_contracts/onchainid/verifier.py:103
+    // for i in urange(issuers.length):
+    dup
+    dig 2
+    <
+    bz remove_trusted_issuer_after_for@7
+    // smart_contracts/onchainid/verifier.py:104
+    // if issuers[i] != trusted_issuer:
+    dup
+    intc_3 // 8
+    *
+    pushint 2
+    +
+    // smart_contracts/onchainid/verifier.py:101
+    // issuers = self.issuers.value.copy()
+    bytec_2 // 0x69737375657273
+    // smart_contracts/onchainid/verifier.py:104
+    // if issuers[i] != trusted_issuer:
+    swap
+    intc_3 // 8
+    box_extract // on error: index out of bounds
+    dup
+    bury 6
+    dig 3
+    b!=
+    bz remove_trusted_issuer_after_if_else@5
+    dig 3
+    dup
+    intc_0 // 0
+    extract_uint16
+    // smart_contracts/onchainid/verifier.py:105
+    // rest.append(issuers[i])
+    intc_1 // 1
+    +
+    itob
+    extract 6 0
+    replace2 0
+    dig 5
+    concat
+    bury 4
+
+remove_trusted_issuer_after_if_else@5:
+    // smart_contracts/onchainid/verifier.py:103
+    // for i in urange(issuers.length):
+    intc_1 // 1
+    +
+    b remove_trusted_issuer_for_header@2
+
+remove_trusted_issuer_after_for@7:
+    popn 2
+    // smart_contracts/onchainid/verifier.py:106
+    // del self.issuers.value
+    bytec_2 // 0x69737375657273
+    box_del
+    pop
+    // smart_contracts/onchainid/verifier.py:107
+    // if rest.length > 0:
+    dig 1
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    bz remove_trusted_issuer_after_if_else@9
+    // smart_contracts/onchainid/verifier.py:108
+    // self.issuers.value = rest.copy()
+    bytec_2 // 0x69737375657273
+    box_del
+    pop
+    bytec_2 // 0x69737375657273
+    dig 2
+    box_put
+
+remove_trusted_issuer_after_if_else@9:
+    // smart_contracts/onchainid/verifier.py:109
+    // arc4.emit("TrustedIssuerRemoved(uint64)", trusted_issuer)
+    pushbytes 0xa3bfbc64 // method "TrustedIssuerRemoved(uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/onchainid/verifier.py:94
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.onchainid.verifier.VerifierBase.update_issuer_claim_topics[routing]() -> void:
+update_issuer_claim_topics:
+    // smart_contracts/onchainid/verifier.py:111
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    txna ApplicationArgs 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    intc_2 // 32
+    *
+    pushint 2
+    +
+    dig 2
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint256>
+    // smart_contracts/onchainid/verifier.py:113
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/onchainid/verifier.py:114
+    // assert trusted_issuer.native != 0, err.ZERO_ADDRESS
+    dig 2
+    btoi
+    assert // invalid argument - zero address
+    // smart_contracts/onchainid/verifier.py:115
+    // assert trusted_issuer in self.issuer_topics, err.NOT_TRUSTED
+    bytec 5 // 0x69
+    dig 3
+    concat
+    dup
+    box_len
+    bury 1
+    assert // NOT a trusted issuer
+    // smart_contracts/onchainid/verifier.py:116
+    // assert claim_topics.length <= 15, err.TOO_MANY_ISSUER_TOPICS
+    dig 1
+    pushint 15
+    <=
+    assert // cannot have more than 15 claim topics
+    // smart_contracts/onchainid/verifier.py:117
+    // assert claim_topics.length > 0, err.EMPTY_TOPICS
+    swap
+    assert // trusted claim topics cannot be empty
+    // smart_contracts/onchainid/verifier.py:118
+    // self._unlink(trusted_issuer)
+    dig 2
+    callsub _unlink
+    // smart_contracts/onchainid/verifier.py:119
+    // del self.issuer_topics[trusted_issuer]
+    dup
+    box_del
+    pop
+    // smart_contracts/onchainid/verifier.py:120
+    // self.issuer_topics[trusted_issuer] = claim_topics.copy()
+    dup
+    box_del
+    pop
+    dig 1
+    box_put
+    // smart_contracts/onchainid/verifier.py:121
+    // self._link(trusted_issuer, claim_topics)
+    dig 1
+    swap
+    callsub _link
+    // smart_contracts/onchainid/verifier.py:122
+    // arc4.emit("ClaimTopicsUpdated(uint64,uint256[])", trusted_issuer, claim_topics)
+    swap
+    bytec 9 // 0x000a
+    concat
+    swap
+    concat
+    pushbytes 0x3440b46b // method "ClaimTopicsUpdated(uint64,uint256[])"
+    swap
+    concat
+    log
+    // smart_contracts/onchainid/verifier.py:111
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.onchainid.verifier.VerifierBase.get_trusted_issuers[routing]() -> void:
+get_trusted_issuers:
+    // smart_contracts/onchainid/verifier.py:126
+    // return self.issuers.get(default=Apps()).copy()
+    bytec_2 // 0x69737375657273
+    box_get
+    bytec_0 // 0x0000
+    cover 2
+    select
+    // smart_contracts/onchainid/verifier.py:124
+    // @arc4.abimethod(readonly=True)
+    bytec_3 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.onchainid.verifier.VerifierBase.get_trusted_issuers_for_claim_topic[routing]() -> void:
+get_trusted_issuers_for_claim_topic:
+    // smart_contracts/onchainid/verifier.py:128
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.uint256
+    // smart_contracts/onchainid/verifier.py:130
+    // return self.topic_issuers.get(claim_topic, default=Apps()).copy()
+    bytec 6 // 0x74
+    swap
+    concat
+    box_get
+    bytec_0 // 0x0000
+    cover 2
+    select
+    // smart_contracts/onchainid/verifier.py:128
+    // @arc4.abimethod(readonly=True)
+    bytec_3 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.onchainid.verifier.VerifierBase.is_trusted_issuer[routing]() -> void:
+is_trusted_issuer:
+    // smart_contracts/onchainid/verifier.py:132
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/onchainid/verifier.py:134
+    // return issuer in self.issuer_topics
+    bytec 5 // 0x69
+    swap
+    concat
+    box_len
+    bury 1
+    // smart_contracts/onchainid/verifier.py:132
+    // @arc4.abimethod(readonly=True)
+    bytec 7 // 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_3 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.onchainid.verifier.VerifierBase.get_trusted_issuer_claim_topics[routing]() -> void:
+get_trusted_issuer_claim_topics:
+    // smart_contracts/onchainid/verifier.py:136
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/onchainid/verifier.py:138
+    // assert trusted_issuer in self.issuer_topics, err.ISSUER_DOES_NOT_EXIST
+    bytec 5 // 0x69
+    swap
+    concat
+    dup
+    box_len
+    bury 1
+    assert // trusted Issuer doesn't exist
+    // smart_contracts/onchainid/verifier.py:139
+    // return self.issuer_topics[trusted_issuer].copy()
+    box_get
+    pop
+    // smart_contracts/onchainid/verifier.py:136
+    // @arc4.abimethod(readonly=True)
+    bytec_3 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.onchainid.verifier.VerifierBase.has_claim_topic[routing]() -> void:
+has_claim_topic:
+    // smart_contracts/onchainid/verifier.py:141
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    txna ApplicationArgs 2
+    dup
+    cover 2
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.uint256
+    // smart_contracts/onchainid/verifier.py:143
+    // topics = self.issuer_topics.get(issuer, default=Topics()).copy()
+    bytec 5 // 0x69
+    swap
+    concat
+    box_get
+    bytec_0 // 0x0000
+    cover 2
+    select
+    dup
+    // smart_contracts/onchainid/verifier.py:144
+    // for i in urange(topics.length):
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_0 // 0
+
+has_claim_topic_for_header@2:
+    // smart_contracts/onchainid/verifier.py:144
+    // for i in urange(topics.length):
+    dup
+    dig 2
+    <
+    bz has_claim_topic_after_for@7
+    // smart_contracts/onchainid/verifier.py:145
+    // if topics[i] == claim_topic:
+    dig 2
+    extract 2 0
+    dig 1
+    intc_2 // 32
+    *
+    intc_2 // 32
+    extract3 // on error: index access is out of bounds
+    dig 4
+    b==
+    bz has_claim_topic_after_if_else@5
+    popn 4
+    // smart_contracts/onchainid/verifier.py:146
+    // return True
+    intc_1 // 1
+
+has_claim_topic_after_inlined_smart_contracts.onchainid.verifier.VerifierBase.has_claim_topic@8:
+    // smart_contracts/onchainid/verifier.py:141
+    // @arc4.abimethod(readonly=True)
+    bytec 7 // 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_3 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+has_claim_topic_after_if_else@5:
+    // smart_contracts/onchainid/verifier.py:144
+    // for i in urange(topics.length):
+    intc_1 // 1
+    +
+    b has_claim_topic_for_header@2
+
+has_claim_topic_after_for@7:
+    popn 4
+    // smart_contracts/onchainid/verifier.py:147
+    // return False
+    intc_0 // 0
+    // smart_contracts/onchainid/verifier.py:141
+    // @arc4.abimethod(readonly=True)
+    b has_claim_topic_after_inlined_smart_contracts.onchainid.verifier.VerifierBase.has_claim_topic@8
+
+
+// smart_contracts.onchainid.verifier.VerifierBase.is_claim_topic_required[routing]() -> void:
+is_claim_topic_required:
+    // smart_contracts/onchainid/verifier.py:149
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.uint256
+    // smart_contracts/onchainid/verifier.py:151
+    // topics = self.required_topics.get(default=Topics()).copy()
+    bytec_1 // 0x746f70696373
+    box_get
+    bytec_0 // 0x0000
+    cover 2
+    select
+    dup
+    // smart_contracts/onchainid/verifier.py:152
+    // for i in urange(topics.length):
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_0 // 0
+
+is_claim_topic_required_for_header@2:
+    // smart_contracts/onchainid/verifier.py:152
+    // for i in urange(topics.length):
+    dup
+    dig 2
+    <
+    bz is_claim_topic_required_after_for@7
+    // smart_contracts/onchainid/verifier.py:153
+    // if topics[i] == claim_topic:
+    dig 2
+    extract 2 0
+    dig 1
+    intc_2 // 32
+    *
+    intc_2 // 32
+    extract3 // on error: index access is out of bounds
+    dig 4
+    b==
+    bz is_claim_topic_required_after_if_else@5
+    popn 4
+    // smart_contracts/onchainid/verifier.py:154
+    // return True
+    intc_1 // 1
+
+is_claim_topic_required_after_inlined_smart_contracts.onchainid.verifier.VerifierBase.is_claim_topic_required@8:
+    // smart_contracts/onchainid/verifier.py:149
+    // @arc4.abimethod(readonly=True)
+    bytec 7 // 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_3 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+is_claim_topic_required_after_if_else@5:
+    // smart_contracts/onchainid/verifier.py:152
+    // for i in urange(topics.length):
+    intc_1 // 1
+    +
+    b is_claim_topic_required_for_header@2
+
+is_claim_topic_required_after_for@7:
+    popn 4
+    // smart_contracts/onchainid/verifier.py:155
+    // return False
+    intc_0 // 0
+    // smart_contracts/onchainid/verifier.py:149
+    // @arc4.abimethod(readonly=True)
+    b is_claim_topic_required_after_inlined_smart_contracts.onchainid.verifier.VerifierBase.is_claim_topic_required@8
+
+
+// smart_contracts.onchainid.verifier.VerifierBase.required_claim_topics[routing]() -> void:
+required_claim_topics:
+    // smart_contracts/onchainid/verifier.py:159
+    // return self.required_topics.get(default=Topics()).copy()
+    bytec_1 // 0x746f70696373
+    box_get
+    bytec_0 // 0x0000
+    cover 2
+    select
+    // smart_contracts/onchainid/verifier.py:157
+    // @arc4.abimethod(readonly=True)
+    bytec_3 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.onchainid.verifier.VerifierBase.verify[routing]() -> void:
+verify:
+    intc_0 // 0
+    pushbytes ""
+    dupn 4
+    // smart_contracts/onchainid/verifier.py:181
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dupn 2
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/onchainid/verifier.py:163
+    // topics = self.required_topics.get(default=Topics()).copy()
+    bytec_1 // 0x746f70696373
+    box_get
+    bytec_0 // 0x0000
+    cover 2
+    select
+    dup
+    // smart_contracts/onchainid/verifier.py:164
+    // for i in urange(topics.length):
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_0 // 0
+
+verify_for_header@2:
+    // smart_contracts/onchainid/verifier.py:164
+    // for i in urange(topics.length):
+    dup
+    dig 2
+    <
+    bz verify_after_for@13
+    // smart_contracts/onchainid/verifier.py:165
+    // topic = topics[i]
+    dig 2
+    extract 2 0
+    dig 1
+    intc_2 // 32
+    *
+    intc_2 // 32
+    extract3 // on error: index access is out of bounds
+    dup
+    cover 2
+    // smart_contracts/onchainid/verifier.py:166
+    // issuers = self.topic_issuers.get(topic, default=Apps()).copy()
+    bytec 6 // 0x74
+    swap
+    concat
+    box_get
+    bytec_0 // 0x0000
+    cover 2
+    select
+    dup
+    cover 2
+    // smart_contracts/onchainid/verifier.py:167
+    // found = False
+    intc_0 // 0
+    bury 10
+    // smart_contracts/onchainid/verifier.py:168
+    // for j in urange(issuers.length):
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    swap
+    intc_0 // 0
+    swap
+
+verify_for_header@4:
+    // smart_contracts/onchainid/verifier.py:168
+    // for j in urange(issuers.length):
+    dig 1
+    dig 3
+    <
+    bz verify_after_for@10
+    // smart_contracts/onchainid/verifier.py:169
+    // if not found:
+    dig 10
+    bnz verify_after_if_else@9
+    // smart_contracts/onchainid/verifier.py:170
+    // issuer = issuers[j].native
+    dig 3
+    extract 2 0
+    dig 2
+    intc_3 // 8
+    *
+    extract_uint64
+    dup
+    bury 11
+    // smart_contracts/onchainid/verifier.py:171
+    // cid = Bytes32.from_bytes(claim_id(Application(issuer).address.bytes, topic.bytes))
+    dup
+    app_params_get AppAddress
+    assert // application exists
+    // smart_contracts/common/crypto.py:11
+    // return op.bzero(32 - v.length) + v
+    dup
+    len
+    intc_2 // 32
+    swap
+    -
+    bzero
+    swap
+    concat
+    // smart_contracts/common/crypto.py:30
+    // return op.keccak256(word(issuer32) + topic32)
+    dig 6
+    concat
+    keccak256
+    // smart_contracts/onchainid/verifier.py:172
+    // claim, _t = arc4.abi_call(IIdentity.get_claim, cid, app_id=identity, fee=0)
+    itxn_begin
+    dig 9
+    itxn_field ApplicationID
+    pushbytes 0x08fa25d0 // method "get_claim(byte[32])(uint256,uint64,uint64,byte[],byte[],string)"
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 0 4
+    bytec_3 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    dup
+    extract 4 0
+    dup
+    bury 18
+    dup
+    len
+    dig 1
+    pushint 48
+    extract_uint16 // on error: invalid tuple encoding
+    dup
+    bury 19
+    dup
+    pushint 54
+    ==
+    assert // invalid tail pointer at index 3 of (uint256,uint64,uint64,(len+uint8[]),(len+uint8[]),(len+utf8[]))
+    dig 2
+    swap
+    dig 2
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 56
+    +
+    dig 2
+    pushint 50
+    extract_uint16 // on error: invalid tuple encoding
+    dup
+    bury 19
+    dup
+    dig 2
+    ==
+    assert // invalid tail pointer at index 4 of (uint256,uint64,uint64,(len+uint8[]),(len+uint8[]),(len+utf8[]))
+    dig 3
+    swap
+    dig 3
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 2
+    +
+    +
+    dig 2
+    pushint 52
+    extract_uint16 // on error: invalid tuple encoding
+    dup
+    bury 18
+    dup
+    dig 2
+    ==
+    assert // invalid tail pointer at index 5 of (uint256,uint64,uint64,(len+uint8[]),(len+uint8[]),(len+utf8[]))
+    uncover 3
+    swap
+    dig 3
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 2
+    +
+    +
+    ==
+    assert // invalid number of bytes for arc4.tuple<arc4.uint256,arc4.uint64,arc4.uint64,arc4.dynamic_array<arc4.uint8>,arc4.dynamic_array<arc4.uint8>,arc4.dynamic_array<arc4.uint8>>
+    pushint 44
+    // smart_contracts/onchainid/verifier.py:173
+    // if claim[2].native == issuer:
+    extract_uint64
+    ==
+    bz verify_after_if_else@9
+    // smart_contracts/onchainid/verifier.py:174-175
+    // valid, _t2 = arc4.abi_call(IIdentity.is_claim_valid, arc4.UInt64(identity), topic, claim[3].copy(),
+    //                            claim[4].copy(), app_id=issuer, fee=0)
+    itxn_begin
+    // smart_contracts/onchainid/verifier.py:174
+    // valid, _t2 = arc4.abi_call(IIdentity.is_claim_valid, arc4.UInt64(identity), topic, claim[3].copy(),
+    dig 14
+    dup
+    dig 15
+    dig 15
+    dup
+    cover 3
+    substring3
+    // smart_contracts/onchainid/verifier.py:175
+    // claim[4].copy(), app_id=issuer, fee=0)
+    cover 2
+    dig 14
+    substring3
+    dig 11
+    itxn_field ApplicationID
+    // smart_contracts/onchainid/verifier.py:174
+    // valid, _t2 = arc4.abi_call(IIdentity.is_claim_valid, arc4.UInt64(identity), topic, claim[3].copy(),
+    pushbytes 0xdd1d5dcc // method "is_claim_valid(uint64,uint256,byte[],byte[])bool"
+    itxn_field ApplicationArgs
+    dig 10
+    itxn_field ApplicationArgs
+    dig 6
+    itxn_field ApplicationArgs
+    swap
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    // smart_contracts/onchainid/verifier.py:174-175
+    // valid, _t2 = arc4.abi_call(IIdentity.is_claim_valid, arc4.UInt64(identity), topic, claim[3].copy(),
+    //                            claim[4].copy(), app_id=issuer, fee=0)
+    pushint 6 // appl
+    itxn_field TypeEnum
+    // smart_contracts/onchainid/verifier.py:175
+    // claim[4].copy(), app_id=issuer, fee=0)
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/onchainid/verifier.py:174-175
+    // valid, _t2 = arc4.abi_call(IIdentity.is_claim_valid, arc4.UInt64(identity), topic, claim[3].copy(),
+    //                            claim[4].copy(), app_id=issuer, fee=0)
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 0 4
+    bytec_3 // 0x151f7c75
+    ==
+    assert // application log value is not the result of an ABI return
+    extract 4 0
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    // smart_contracts/onchainid/verifier.py:176
+    // found = valid.native
+    intc_0 // 0
+    getbit
+    bury 11
+
+verify_after_if_else@9:
+    // smart_contracts/onchainid/verifier.py:168
+    // for j in urange(issuers.length):
+    swap
+    intc_1 // 1
+    +
+    swap
+    b verify_for_header@4
+
+verify_after_for@10:
+    bury 1
+    bury 1
+    bury 1
+    bury 1
+    // smart_contracts/onchainid/verifier.py:177
+    // if not found:
+    dig 6
+    bnz verify_after_if_else@12
+    pop
+    // smart_contracts/onchainid/verifier.py:178
+    // return False
+    intc_0 // 0
+
+verify_after_inlined_smart_contracts.onchainid.verifier.VerifierBase._verify@14:
+    // smart_contracts/onchainid/verifier.py:181
+    // @arc4.abimethod(readonly=True)
+    bytec 7 // 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_3 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+verify_after_if_else@12:
+    // smart_contracts/onchainid/verifier.py:164
+    // for i in urange(topics.length):
+    intc_1 // 1
+    +
+    b verify_for_header@2
+
+verify_after_for@13:
+    pop
+    // smart_contracts/onchainid/verifier.py:179
+    // return True
+    intc_1 // 1
+    // smart_contracts/onchainid/verifier.py:183
+    // return self._verify(identity)
+    b verify_after_inlined_smart_contracts.onchainid.verifier.VerifierBase._verify@14
+
+
+// smart_contracts.common.roles.Ownable.get_owner[routing]() -> void:
+get_owner:
+    // smart_contracts/common/roles.py:36
+    // return arc4.Address(self.owner.value)
+    intc_0 // 0
+    bytec 4 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    // smart_contracts/common/roles.py:34
+    // @arc4.abimethod(readonly=True, name="owner")
+    bytec_3 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.Ownable.transfer_ownership[routing]() -> void:
+transfer_ownership:
+    // smart_contracts/common/roles.py:38
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/common/roles.py:40
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/common/roles.py:41
+    // assert new_owner.native != Global.zero_address, err.ZERO_ADDRESS
+    dup
+    global ZeroAddress
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/common/roles.py:42
+    // arc4.emit("OwnershipTransferred(address,address)", arc4.Address(self.owner.value), new_owner)
+    intc_0 // 0
+    bytec 4 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid size
+    dig 1
+    concat
+    bytec 8 // method "OwnershipTransferred(address,address)"
+    swap
+    concat
+    log
+    // smart_contracts/common/roles.py:43
+    // self.owner.value = new_owner.native
+    bytec 4 // "owner"
+    swap
+    app_global_put
+    // smart_contracts/common/roles.py:38
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.Ownable.renounce_ownership[routing]() -> void:
+renounce_ownership:
+    // smart_contracts/common/roles.py:47
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/common/roles.py:48
+    // arc4.emit("OwnershipTransferred(address,address)", arc4.Address(self.owner.value), arc4.Address(Global.zero_address))
+    intc_0 // 0
+    bytec 4 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    dup
+    len
+    intc_2 // 32
+    ==
+    assert // invalid size
+    global ZeroAddress
+    concat
+    bytec 8 // method "OwnershipTransferred(address,address)"
+    swap
+    concat
+    log
+    // smart_contracts/common/roles.py:49
+    // self.owner.value = Global.zero_address
+    bytec 4 // "owner"
+    global ZeroAddress
+    app_global_put
+    // smart_contracts/common/roles.py:45
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.onchainid.verifier.VerifierBase._set_topic_issuers(topic: bytes, issuers: bytes) -> bytes:
+_set_topic_issuers:
+    // smart_contracts/onchainid/verifier.py:26-27
+    // @subroutine
+    // def _set_topic_issuers(self, topic: arc4.UInt256, issuers: Apps) -> None:
+    proto 2 1
+    // smart_contracts/onchainid/verifier.py:28
+    // if topic in self.topic_issuers:
+    bytec 6 // 0x74
+    frame_dig -2
+    concat
+    dup
+    box_len
+    bury 1
+    bz _set_topic_issuers_after_if_else@2
+    // smart_contracts/onchainid/verifier.py:29
+    // del self.topic_issuers[topic]
+    frame_dig 0
+    box_del
+    pop
+
+_set_topic_issuers_after_if_else@2:
+    // smart_contracts/onchainid/verifier.py:30
+    // if issuers.length > 0:
+    frame_dig -1
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    bz _set_topic_issuers_after_if_else@4
+    // smart_contracts/onchainid/verifier.py:31
+    // self.topic_issuers[topic] = issuers.copy()
+    frame_dig 0
+    dup
+    box_del
+    pop
+    frame_dig -1
+    box_put
+
+_set_topic_issuers_after_if_else@4:
+    frame_dig -1
+    swap
+    retsub
+
+
+// smart_contracts.onchainid.verifier.VerifierBase._link(issuer: bytes, topics: bytes) -> bytes:
+_link:
+    // smart_contracts/onchainid/verifier.py:33-34
+    // @subroutine
+    // def _link(self, issuer: arc4.UInt64, topics: Topics) -> None:
+    proto 2 1
+    // smart_contracts/onchainid/verifier.py:35
+    // for i in urange(topics.length):
+    frame_dig -1
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_0 // 0
+
+_link_for_header@1:
+    // smart_contracts/onchainid/verifier.py:35
+    // for i in urange(topics.length):
+    dup
+    dig 2
+    <
+    bz _link_after_for@4
+    // smart_contracts/onchainid/verifier.py:36
+    // listed = self.topic_issuers.get(topics[i], default=Apps()).copy()
+    frame_dig -1
+    extract 2 0
+    dig 1
+    intc_2 // 32
+    *
+    intc_2 // 32
+    extract3 // on error: index access is out of bounds
+    bytec 6 // 0x74
+    dig 1
+    concat
+    box_get
+    bytec_0 // 0x0000
+    cover 2
+    select
+    dup
+    intc_0 // 0
+    extract_uint16
+    // smart_contracts/onchainid/verifier.py:37
+    // listed.append(issuer)
+    intc_1 // 1
+    +
+    itob
+    extract 6 0
+    replace2 0
+    frame_dig -2
+    concat
+    // smart_contracts/onchainid/verifier.py:38
+    // self._set_topic_issuers(topics[i], listed)
+    callsub _set_topic_issuers
+    pop
+    // smart_contracts/onchainid/verifier.py:35
+    // for i in urange(topics.length):
+    intc_1 // 1
+    +
+    b _link_for_header@1
+
+_link_after_for@4:
+    frame_dig -1
+    frame_bury 0
+    retsub
+
+
+// smart_contracts.onchainid.verifier.VerifierBase._unlink(issuer: bytes) -> void:
+_unlink:
+    // smart_contracts/onchainid/verifier.py:40-41
+    // @subroutine
+    // def _unlink(self, issuer: arc4.UInt64) -> None:
+    proto 1 0
+    intc_0 // 0
+    dup
+    pushbytes ""
+    // smart_contracts/onchainid/verifier.py:42
+    // topics = self.issuer_topics[issuer].copy()
+    bytec 5 // 0x69
+    frame_dig -1
+    concat
+    dup
+    // smart_contracts/onchainid/verifier.py:42-43
+    // topics = self.issuer_topics[issuer].copy()
+    // for i in urange(topics.length):
+    intc_0 // 0
+    pushint 2
+    box_extract
+    btoi
+    // smart_contracts/onchainid/verifier.py:43
+    // for i in urange(topics.length):
+    intc_0 // 0
+
+_unlink_for_header@1:
+    // smart_contracts/onchainid/verifier.py:43
+    // for i in urange(topics.length):
+    dup
+    frame_dig 4
+    <
+    bz _unlink_after_for@10
+    // smart_contracts/onchainid/verifier.py:44
+    // listed = self.topic_issuers[topics[i]].copy()
+    dup
+    intc_2 // 32
+    *
+    pushint 2
+    +
+    frame_dig 3
+    swap
+    intc_2 // 32
+    box_extract // on error: index out of bounds
+    dup
+    cover 2
+    bytec 6 // 0x74
+    swap
+    concat
+    dup
+    frame_bury 0
+    // smart_contracts/onchainid/verifier.py:45
+    // rest = Apps()
+    bytec_0 // 0x0000
+    cover 2
+    // smart_contracts/onchainid/verifier.py:46
+    // for j in urange(listed.length):
+    intc_0 // 0
+    pushint 2
+    box_extract
+    btoi
+    frame_bury 2
+    intc_0 // 0
+
+_unlink_for_header@3:
+    // smart_contracts/onchainid/verifier.py:46
+    // for j in urange(listed.length):
+    dup
+    frame_dig 2
+    <
+    bz _unlink_after_for@8
+    // smart_contracts/onchainid/verifier.py:47
+    // if listed[j] != issuer:
+    dup
+    intc_3 // 8
+    *
+    pushint 2
+    +
+    frame_dig 0
+    swap
+    intc_3 // 8
+    box_extract // on error: index out of bounds
+    dup
+    frame_bury 1
+    frame_dig -1
+    b!=
+    bz _unlink_after_if_else@6
+    uncover 2
+    dup
+    intc_0 // 0
+    extract_uint16
+    // smart_contracts/onchainid/verifier.py:48
+    // rest.append(listed[j])
+    intc_1 // 1
+    +
+    itob
+    extract 6 0
+    replace2 0
+    frame_dig 1
+    concat
+    cover 2
+
+_unlink_after_if_else@6:
+    // smart_contracts/onchainid/verifier.py:46
+    // for j in urange(listed.length):
+    intc_1 // 1
+    +
+    b _unlink_for_header@3
+
+_unlink_after_for@8:
+    pop
+    // smart_contracts/onchainid/verifier.py:49
+    // self._set_topic_issuers(topics[i], rest)
+    cover 2
+    callsub _set_topic_issuers
+    pop
+    // smart_contracts/onchainid/verifier.py:43
+    // for i in urange(topics.length):
+    intc_1 // 1
+    +
+    b _unlink_for_header@1
+
+_unlink_after_for@10:
+    retsub
+
+
+// smart_contracts.common.roles.Ownable.only_owner() -> void:
+only_owner:
+    // smart_contracts/common/roles.py:28
+    // assert Txn.sender == self.owner.value, err.NOT_OWNER
+    txn Sender
+    intc_0 // 0
+    bytec 4 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    ==
+    assert // Ownable: caller is not the owner
+    retsub

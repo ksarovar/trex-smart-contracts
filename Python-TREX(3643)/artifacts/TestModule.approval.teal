@@ -1,0 +1,529 @@
+#pragma version 11
+#pragma typetrack false
+
+// algopy.arc4.ARC4Contract.approval_program() -> uint64:
+main:
+    intcblock 1 0 8 32
+    bytecblock 0x6362 "init" 0x151f7c75 0x151f7c7580
+    txn ApplicationID
+    bnz main_after_if_else@2
+    // smart_contracts/compliance/modular/test_module.py:12
+    // self.initialized = GlobalState(UInt64(0), key="init")
+    bytec_1 // "init"
+    intc_1 // 0
+    app_global_put
+
+main_after_if_else@2:
+    // smart_contracts/compliance/modular/test_module.py:9
+    // class TestModule(AbstractModule):
+    txn NumAppArgs
+    bz main_create_or_pad@23
+    txn OnCompletion
+    !
+    assert
+    txn ApplicationID
+    assert
+    pushbytess 0xfd2c93cd 0xdb6a870e 0x8a60bac9 0x5fd00248 0x781ac8d7 0x9d9ecbdc 0xb54badd0 0x6dd08365 0xd7526925 0x1cae45d5 0x19750616 0x77cd43c6 0x77025e10 0x070c22a2 // method "initialize()void", method "do_something(uint64)void", method "block_module(bool)void", method "module_transfer_action(address,address,uint64)void", method "module_mint_action(address,uint64)void", method "module_burn_action(address,uint64)void", method "module_check(address,address,uint64,uint64)bool", method "get_compliance_data(uint64)uint64", method "can_compliance_bind(uint64)bool", method "is_plug_and_play()bool", method "name()string", method "bind_compliance(uint64)void", method "unbind_compliance(uint64)void", method "is_compliance_bound(uint64)bool"
+    txna ApplicationArgs 0
+    match initialize do_something block_module module_transfer_action module_mint_action module_burn_action module_check get_compliance_data can_compliance_bind main_is_plug_and_play_route@15 main_name_route@16 bind_compliance unbind_compliance is_compliance_bound
+    err
+
+main_name_route@16:
+    // smart_contracts/compliance/modular/test_module.py:62
+    // @arc4.abimethod(readonly=True)
+    pushbytes 0x151f7c75000a546573744d6f64756c65
+    log
+    intc_0 // 1
+    return
+
+main_is_plug_and_play_route@15:
+    // smart_contracts/compliance/modular/test_module.py:58
+    // @arc4.abimethod(readonly=True)
+    bytec_3 // 0x151f7c7580
+    log
+    intc_0 // 1
+    return
+
+main_create_or_pad@23:
+    // smart_contracts/compliance/modular/abstract_module.py:32
+    // @arc4.baremethod(create="allow")
+    txn OnCompletion
+    !
+    return
+
+
+// smart_contracts.compliance.modular.test_module.TestModule.initialize[routing]() -> void:
+initialize:
+    // smart_contracts/compliance/modular/test_module.py:21
+    // assert self.initialized.value == 0, err.ALREADY_INITIALIZED
+    intc_1 // 0
+    bytec_1 // "init"
+    app_global_get_ex
+    assert // check self.initialized exists
+    !
+    assert // already initialized
+    // smart_contracts/compliance/modular/test_module.py:22
+    // self.initialized.value = UInt64(1)
+    bytec_1 // "init"
+    intc_0 // 1
+    app_global_put
+    // smart_contracts/compliance/modular/test_module.py:19
+    // @arc4.abimethod
+    intc_0 // 1
+    return
+
+
+// smart_contracts.compliance.modular.test_module.TestModule.do_something[routing]() -> void:
+do_something:
+    // smart_contracts/compliance/modular/test_module.py:24
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/compliance/modular/test_module.py:26
+    // c = self.only_compliance_call()
+    callsub only_compliance_call
+    // smart_contracts/compliance/modular/test_module.py:27
+    // self.compliance_data[c] = value.native
+    swap
+    btoi
+    swap
+    itob
+    pushbytes 0x64
+    swap
+    concat
+    swap
+    itob
+    box_put
+    // smart_contracts/compliance/modular/test_module.py:24
+    // @arc4.abimethod
+    intc_0 // 1
+    return
+
+
+// smart_contracts.compliance.modular.test_module.TestModule.block_module[routing]() -> void:
+block_module:
+    // smart_contracts/compliance/modular/test_module.py:29
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_0 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    // smart_contracts/compliance/modular/test_module.py:31
+    // c = self.only_compliance_call()
+    callsub only_compliance_call
+    // smart_contracts/compliance/modular/test_module.py:32
+    // self.blocked[c] = blocked.native
+    swap
+    intc_1 // 0
+    getbit
+    swap
+    itob
+    pushbytes 0x62
+    swap
+    concat
+    swap
+    itob
+    box_put
+    // smart_contracts/compliance/modular/test_module.py:29
+    // @arc4.abimethod
+    intc_0 // 1
+    return
+
+
+// smart_contracts.compliance.modular.test_module.TestModule.module_transfer_action[routing]() -> void:
+module_transfer_action:
+    // smart_contracts/compliance/modular/test_module.py:34
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 3
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/compliance/modular/test_module.py:36
+    // self.assert_compliance_call()
+    callsub assert_compliance_call
+    // smart_contracts/compliance/modular/test_module.py:34
+    // @arc4.abimethod
+    intc_0 // 1
+    return
+
+
+// smart_contracts.compliance.modular.test_module.TestModule.module_mint_action[routing]() -> void:
+module_mint_action:
+    // smart_contracts/compliance/modular/test_module.py:38
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/compliance/modular/test_module.py:40
+    // self.assert_compliance_call()
+    callsub assert_compliance_call
+    // smart_contracts/compliance/modular/test_module.py:38
+    // @arc4.abimethod
+    intc_0 // 1
+    return
+
+
+// smart_contracts.compliance.modular.test_module.TestModule.module_burn_action[routing]() -> void:
+module_burn_action:
+    // smart_contracts/compliance/modular/test_module.py:42
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/compliance/modular/test_module.py:44
+    // self.assert_compliance_call()
+    callsub assert_compliance_call
+    // smart_contracts/compliance/modular/test_module.py:42
+    // @arc4.abimethod
+    intc_0 // 1
+    return
+
+
+// smart_contracts.compliance.modular.test_module.TestModule.module_check[routing]() -> void:
+module_check:
+    // smart_contracts/compliance/modular/test_module.py:46
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 3
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    txna ApplicationArgs 4
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/compliance/modular/test_module.py:48
+    // return not self.blocked.get(compliance.native, default=False)
+    btoi
+    itob
+    pushbytes 0x62
+    swap
+    concat
+    box_get
+    swap
+    btoi
+    intc_1 // 0
+    swap
+    uncover 2
+    select
+    !
+    // smart_contracts/compliance/modular/test_module.py:46
+    // @arc4.abimethod(readonly=True)
+    pushbytes 0x00
+    intc_1 // 0
+    uncover 2
+    setbit
+    bytec_2 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_0 // 1
+    return
+
+
+// smart_contracts.compliance.modular.test_module.TestModule.get_compliance_data[routing]() -> void:
+get_compliance_data:
+    // smart_contracts/compliance/modular/test_module.py:50
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/compliance/modular/test_module.py:52
+    // return self.compliance_data.get(compliance.native, default=UInt64(0))
+    btoi
+    itob
+    pushbytes 0x64
+    swap
+    concat
+    box_get
+    swap
+    btoi
+    intc_1 // 0
+    swap
+    uncover 2
+    select
+    // smart_contracts/compliance/modular/test_module.py:50
+    // @arc4.abimethod(readonly=True)
+    itob
+    bytec_2 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_0 // 1
+    return
+
+
+// smart_contracts.compliance.modular.test_module.TestModule.can_compliance_bind[routing]() -> void:
+can_compliance_bind:
+    // smart_contracts/compliance/modular/test_module.py:54
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    bytec_3 // 0x151f7c7580
+    log
+    intc_0 // 1
+    return
+
+
+// smart_contracts.compliance.modular.abstract_module.AbstractModule.bind_compliance[routing]() -> void:
+bind_compliance:
+    // smart_contracts/compliance/modular/abstract_module.py:37
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/compliance/modular/abstract_module.py:39
+    // assert compliance.native != 0, err.ZERO_ADDRESS
+    dup
+    btoi
+    dup
+    assert // invalid argument - zero address
+    // smart_contracts/compliance/modular/abstract_module.py:40
+    // assert not self.compliance_bound.get(compliance.native, default=False), err.COMPLIANCE_ALREADY_BOUND
+    dup
+    itob
+    bytec_0 // 0x6362
+    swap
+    concat
+    dup
+    box_get
+    swap
+    btoi
+    intc_1 // 0
+    swap
+    uncover 2
+    select
+    !
+    assert // compliance already bound
+    // smart_contracts/compliance/modular/abstract_module.py:41
+    // assert Global.caller_application_id == compliance.native, err.ONLY_COMPLIANCE
+    global CallerApplicationID
+    uncover 2
+    ==
+    assert // only compliance contract can call
+    // smart_contracts/compliance/modular/abstract_module.py:42
+    // self.compliance_bound[compliance.native] = True
+    intc_0 // 1
+    itob
+    box_put
+    // smart_contracts/compliance/modular/abstract_module.py:43
+    // arc4.emit("ComplianceBound(uint64)", compliance)
+    pushbytes 0xf492d22b // method "ComplianceBound(uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/compliance/modular/abstract_module.py:37
+    // @arc4.abimethod
+    intc_0 // 1
+    return
+
+
+// smart_contracts.compliance.modular.abstract_module.AbstractModule.unbind_compliance[routing]() -> void:
+unbind_compliance:
+    // smart_contracts/compliance/modular/abstract_module.py:45
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/compliance/modular/abstract_module.py:47
+    // self.assert_compliance_call()
+    callsub assert_compliance_call
+    // smart_contracts/compliance/modular/abstract_module.py:48
+    // assert compliance.native != 0, err.ZERO_ADDRESS
+    dup
+    btoi
+    dup
+    assert // invalid argument - zero address
+    // smart_contracts/compliance/modular/abstract_module.py:49
+    // assert Global.caller_application_id == compliance.native, err.ONLY_COMPLIANCE
+    global CallerApplicationID
+    dig 1
+    ==
+    assert // only compliance contract can call
+    // smart_contracts/compliance/modular/abstract_module.py:50
+    // del self.compliance_bound[compliance.native]
+    itob
+    bytec_0 // 0x6362
+    swap
+    concat
+    box_del
+    pop
+    // smart_contracts/compliance/modular/abstract_module.py:51
+    // arc4.emit("ComplianceUnbound(uint64)", compliance)
+    pushbytes 0x70d5cdd9 // method "ComplianceUnbound(uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/compliance/modular/abstract_module.py:45
+    // @arc4.abimethod
+    intc_0 // 1
+    return
+
+
+// smart_contracts.compliance.modular.abstract_module.AbstractModule.is_compliance_bound[routing]() -> void:
+is_compliance_bound:
+    // smart_contracts/compliance/modular/abstract_module.py:53
+    // @arc4.abimethod(readonly=True)
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/compliance/modular/abstract_module.py:55
+    // return self.compliance_bound.get(compliance.native, default=False)
+    btoi
+    itob
+    bytec_0 // 0x6362
+    swap
+    concat
+    box_get
+    swap
+    btoi
+    intc_1 // 0
+    swap
+    uncover 2
+    select
+    // smart_contracts/compliance/modular/abstract_module.py:53
+    // @arc4.abimethod(readonly=True)
+    pushbytes 0x00
+    intc_1 // 0
+    uncover 2
+    setbit
+    bytec_2 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_0 // 1
+    return
+
+
+// smart_contracts.compliance.modular.abstract_module.AbstractModule.only_compliance_call() -> uint64:
+only_compliance_call:
+    // smart_contracts/compliance/modular/abstract_module.py:23
+    // caller = Global.caller_application_id
+    global CallerApplicationID
+    dup
+    // smart_contracts/compliance/modular/abstract_module.py:24
+    // assert caller != 0 and self.compliance_bound.get(caller, default=False), err.ONLY_BOUND_COMPLIANCE
+    bz only_compliance_call_bool_false@3
+    dup
+    itob
+    bytec_0 // 0x6362
+    swap
+    concat
+    box_get
+    swap
+    btoi
+    intc_1 // 0
+    swap
+    uncover 2
+    select
+    bz only_compliance_call_bool_false@3
+    intc_0 // 1
+
+only_compliance_call_bool_merge@4:
+    // smart_contracts/compliance/modular/abstract_module.py:24
+    // assert caller != 0 and self.compliance_bound.get(caller, default=False), err.ONLY_BOUND_COMPLIANCE
+    assert // only bound compliance can call
+    // smart_contracts/compliance/modular/abstract_module.py:25
+    // return caller
+    retsub
+
+only_compliance_call_bool_false@3:
+    intc_1 // 0
+    b only_compliance_call_bool_merge@4
+
+
+// smart_contracts.compliance.modular.abstract_module.AbstractModule.assert_compliance_call() -> void:
+assert_compliance_call:
+    // smart_contracts/compliance/modular/abstract_module.py:27-28
+    // @subroutine
+    // def assert_compliance_call(self) -> None:
+    proto 0 0
+    // smart_contracts/compliance/modular/abstract_module.py:29
+    // caller = Global.caller_application_id
+    global CallerApplicationID
+    dup
+    // smart_contracts/compliance/modular/abstract_module.py:30
+    // assert caller != 0 and self.compliance_bound.get(caller, default=False), err.ONLY_BOUND_COMPLIANCE
+    bz assert_compliance_call_bool_false@3
+    frame_dig 0
+    itob
+    bytec_0 // 0x6362
+    swap
+    concat
+    box_get
+    swap
+    btoi
+    intc_1 // 0
+    swap
+    uncover 2
+    select
+    bz assert_compliance_call_bool_false@3
+    intc_0 // 1
+
+assert_compliance_call_bool_merge@4:
+    // smart_contracts/compliance/modular/abstract_module.py:30
+    // assert caller != 0 and self.compliance_bound.get(caller, default=False), err.ONLY_BOUND_COMPLIANCE
+    assert // only bound compliance can call
+    retsub
+
+assert_compliance_call_bool_false@3:
+    intc_1 // 0
+    b assert_compliance_call_bool_merge@4

@@ -1,0 +1,16 @@
+{
+  "TREXGateway": "0x8c9d476790d87e92945c9632062cd454ab4dc00f3eba76a1209e547290c8d4b5",
+  "ONCHAINID IdGateway": "0xb52e7b10260231dc99f5c321e9bb8b473f21da98f1ac41909d88b6c12d1ba6df",
+  "Verifier": "0x5331212d20931f1f64d90767653a69d7e84e052affaac96b848e14ce7cc420b7",
+  "ModularCompliance (all 8 modules)": "0xdb8d6dc0ba17bfea3351ed225733d51b9ea95c33f0857f70f1667852e9d97dd7",
+  "modules bound": [
+    "trex::country_restrict_module",
+    "trex::country_allow_module",
+    "trex::max_balance_module",
+    "trex::max_holders_module",
+    "trex::supply_limit_module",
+    "trex::transfer_approval_module",
+    "trex::time_transfer_limits_module",
+    "trex::exchange_monthly_limits_module"
+  ]
+}

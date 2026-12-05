@@ -1,0 +1,397 @@
+{
+  "network": "localhost",
+  "chainId": 31337,
+  "deployedAt": "2026-12-01T10:20:41.002Z",
+  "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "configFile": "/Users/se-home/Documents/test/3643/.tmp-123/deploy-all/sol-production-config.json",
+  "config": {
+    "network": "localhost",
+    "chainId": 31337,
+    "salt": "local-factory-token-1796120439159",
+    "token": {
+      "name": "Factory Route Token",
+      "symbol": "FRT",
+      "decimals": 0
+    },
+    "owner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "tokenAgents": [
+      "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+    ],
+    "irAgents": [
+      "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+    ],
+    "tokenOnchainId": "0x0000000000000000000000000000000000000000",
+    "claimTopics": [
+      "KYC"
+    ],
+    "trustedIssuers": [
+      {
+        "address": "0x6cffa31dd31cF649fb24AC7cEfE87579324bD89c",
+        "claimTopics": [
+          "KYC"
+        ]
+      }
+    ],
+    "complianceModules": [],
+    "transferInfrastructureOwnership": false
+  },
+  "compiler": {
+    "solcVersion": "0.8.39",
+    "evmVersion": "osaka"
+  },
+  "sources": {
+    "@erc3643org/erc-3643": "4.1.3",
+    "@onchain-id/solidity": "2.2.1"
+  },
+  "infrastructure": {
+    "identityImplementation": "0xc351628EB244ec633d5f21fBD6621e1a683B1181",
+    "onchainidImplementationAuthority": "0xFD471836031dc5108809D173A067e8486B9047A3",
+    "idFactory": "0xcbEAF3BDe82155F56486Fb5a1072cb8baAf547cc",
+    "trexImplementationAuthority": "0xdbC43Ba45381e02825b14322cDdd15eC4B3164E6",
+    "trexFactory": "0x4C4a2f8c81640e47606d3fd77B353E87Ba015584"
+  },
+  "implementations": {
+    "token": "0x1429859428C0aBc9C2C47C8Ee9FBaf82cFA0F20f",
+    "ctr": "0xB0D4afd8879eD9F52b28595d31B441D079B2Ca07",
+    "tir": "0x162A433068F51e18b7d13932F27e66a3f99E6890",
+    "irs": "0x922D6956C99E12DFeB3224DEA977D0939758A1Fe",
+    "ir": "0x5081a39b8A5f0E35a8D959395a630b68B74Dd30f",
+    "mc": "0x1fA02b2d6A771842690194Cf62D91bdd92BfE28d"
+  },
+  "suite": {
+    "token": "0x518752a8f18308A1B7199EFA1293bDF88dcF4d6B",
+    "identityRegistry": "0x480c39d5e2F0BFD8088C3948e58B6F222830571e",
+    "identityRegistryStorage": "0xf015378A016f14665324e50e91936d6c6Dab7F9d",
+    "trustedIssuersRegistry": "0xf28de1d3C612f73AC8649476d52D02C7d4159823",
+    "claimTopicsRegistry": "0xCe5c3976e42022541b493E3795310060bD1f7607",
+    "modularCompliance": "0x2C02518Fda0f2eA7e2Bfeb444dD531d5FD63C534",
+    "tokenOnchainId": "0x8ef3f7a2bE177a9403cBBd4E32C1efA110716222"
+  },
+  "verification": [
+    {
+      "name": "Identity",
+      "address": "0xc351628EB244ec633d5f21fBD6621e1a683B1181",
+      "contract": "contracts/onchainid/Identity.sol:Identity",
+      "constructorArguments": [
+        "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        true
+      ]
+    },
+    {
+      "name": "OIDImplementationAuthority",
+      "address": "0xFD471836031dc5108809D173A067e8486B9047A3",
+      "contract": "contracts/onchainid/proxy/ImplementationAuthority.sol:ImplementationAuthority",
+      "constructorArguments": [
+        "0xc351628EB244ec633d5f21fBD6621e1a683B1181"
+      ]
+    },
+    {
+      "name": "IdFactory",
+      "address": "0xcbEAF3BDe82155F56486Fb5a1072cb8baAf547cc",
+      "contract": "contracts/onchainid/factory/IdFactory.sol:IdFactory",
+      "constructorArguments": [
+        "0xFD471836031dc5108809D173A067e8486B9047A3"
+      ]
+    },
+    {
+      "name": "Token",
+      "address": "0x1429859428C0aBc9C2C47C8Ee9FBaf82cFA0F20f",
+      "contract": "contracts/erc3643/token/Token.sol:Token",
+      "constructorArguments": []
+    },
+    {
+      "name": "ClaimTopicsRegistry",
+      "address": "0xB0D4afd8879eD9F52b28595d31B441D079B2Ca07",
+      "contract": "contracts/erc3643/registry/implementation/ClaimTopicsRegistry.sol:ClaimTopicsRegistry",
+      "constructorArguments": []
+    },
+    {
+      "name": "TrustedIssuersRegistry",
+      "address": "0x162A433068F51e18b7d13932F27e66a3f99E6890",
+      "contract": "contracts/erc3643/registry/implementation/TrustedIssuersRegistry.sol:TrustedIssuersRegistry",
+      "constructorArguments": []
+    },
+    {
+      "name": "IdentityRegistryStorage",
+      "address": "0x922D6956C99E12DFeB3224DEA977D0939758A1Fe",
+      "contract": "contracts/erc3643/registry/implementation/IdentityRegistryStorage.sol:IdentityRegistryStorage",
+      "constructorArguments": []
+    },
+    {
+      "name": "IdentityRegistry",
+      "address": "0x5081a39b8A5f0E35a8D959395a630b68B74Dd30f",
+      "contract": "contracts/erc3643/registry/implementation/IdentityRegistry.sol:IdentityRegistry",
+      "constructorArguments": []
+    },
+    {
+      "name": "ModularCompliance",
+      "address": "0x1fA02b2d6A771842690194Cf62D91bdd92BfE28d",
+      "contract": "contracts/erc3643/compliance/modular/ModularCompliance.sol:ModularCompliance",
+      "constructorArguments": []
+    },
+    {
+      "name": "TREXImplementationAuthority",
+      "address": "0xdbC43Ba45381e02825b14322cDdd15eC4B3164E6",
+      "contract": "contracts/erc3643/proxy/authority/TREXImplementationAuthority.sol:TREXImplementationAuthority",
+      "constructorArguments": [
+        true,
+        "0x0000000000000000000000000000000000000000",
+        "0x0000000000000000000000000000000000000000"
+      ]
+    },
+    {
+      "name": "TREXFactory",
+      "address": "0x4C4a2f8c81640e47606d3fd77B353E87Ba015584",
+      "contract": "contracts/erc3643/factory/TREXFactory.sol:TREXFactory",
+      "constructorArguments": [
+        "0xdbC43Ba45381e02825b14322cDdd15eC4B3164E6",
+        "0xcbEAF3BDe82155F56486Fb5a1072cb8baAf547cc"
+      ]
+    },
+    {
+      "name": "TrustedIssuersRegistryProxy",
+      "address": "0xf28de1d3C612f73AC8649476d52D02C7d4159823",
+      "contract": "contracts/erc3643/proxy/TrustedIssuersRegistryProxy.sol:TrustedIssuersRegistryProxy",
+      "constructorArguments": [
+        "0xdbC43Ba45381e02825b14322cDdd15eC4B3164E6"
+      ]
+    },
+    {
+      "name": "ClaimTopicsRegistryProxy",
+      "address": "0xCe5c3976e42022541b493E3795310060bD1f7607",
+      "contract": "contracts/erc3643/proxy/ClaimTopicsRegistryProxy.sol:ClaimTopicsRegistryProxy",
+      "constructorArguments": [
+        "0xdbC43Ba45381e02825b14322cDdd15eC4B3164E6"
+      ]
+    },
+    {
+      "name": "ModularComplianceProxy",
+      "address": "0x2C02518Fda0f2eA7e2Bfeb444dD531d5FD63C534",
+      "contract": "contracts/erc3643/proxy/ModularComplianceProxy.sol:ModularComplianceProxy",
+      "constructorArguments": [
+        "0xdbC43Ba45381e02825b14322cDdd15eC4B3164E6"
+      ]
+    },
+    {
+      "name": "IdentityRegistryStorageProxy",
+      "address": "0xf015378A016f14665324e50e91936d6c6Dab7F9d",
+      "contract": "contracts/erc3643/proxy/IdentityRegistryStorageProxy.sol:IdentityRegistryStorageProxy",
+      "constructorArguments": [
+        "0xdbC43Ba45381e02825b14322cDdd15eC4B3164E6"
+      ]
+    },
+    {
+      "name": "IdentityRegistryProxy",
+      "address": "0x480c39d5e2F0BFD8088C3948e58B6F222830571e",
+      "contract": "contracts/erc3643/proxy/IdentityRegistryProxy.sol:IdentityRegistryProxy",
+      "constructorArguments": [
+        "0xdbC43Ba45381e02825b14322cDdd15eC4B3164E6",
+        "0xf28de1d3C612f73AC8649476d52D02C7d4159823",
+        "0xCe5c3976e42022541b493E3795310060bD1f7607",
+        "0xf015378A016f14665324e50e91936d6c6Dab7F9d"
+      ]
+    },
+    {
+      "name": "TokenProxy",
+      "address": "0x518752a8f18308A1B7199EFA1293bDF88dcF4d6B",
+      "contract": "contracts/erc3643/proxy/TokenProxy.sol:TokenProxy",
+      "constructorArguments": [
+        "0xdbC43Ba45381e02825b14322cDdd15eC4B3164E6",
+        "0x480c39d5e2F0BFD8088C3948e58B6F222830571e",
+        "0x2C02518Fda0f2eA7e2Bfeb444dD531d5FD63C534",
+        "Factory Route Token",
+        "FRT",
+        0,
+        "0x0000000000000000000000000000000000000000"
+      ]
+    },
+    {
+      "name": "Token ONCHAINID (IdentityProxy)",
+      "address": "0x8ef3f7a2bE177a9403cBBd4E32C1efA110716222",
+      "contract": "contracts/onchainid/proxy/IdentityProxy.sol:IdentityProxy",
+      "constructorArguments": [
+        "0xFD471836031dc5108809D173A067e8486B9047A3",
+        "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+      ]
+    }
+  ],
+  "transactions": [
+    {
+      "label": "deploy Identity",
+      "hash": "0xd9d0345d675bfb498b2685b182961ba6e6ad022ed31173848bfae59be61e53ce",
+      "gasUsed": "2240216",
+      "costWei": "2240217828016256"
+    },
+    {
+      "label": "deploy OIDImplementationAuthority",
+      "hash": "0x90ec8c49a7c58cb890f3524029e35d52f69eee8392132f5c6e0d02c27c76aeb7",
+      "gasUsed": "275738",
+      "costWei": "275738199082836"
+    },
+    {
+      "label": "deploy IdFactory",
+      "hash": "0xc3adadd83a6565afb410a02629fbe68652356cf7ba476468fae9457aa2a63d64",
+      "gasUsed": "1837871",
+      "costWei": "1837872163372343"
+    },
+    {
+      "label": "deploy Token",
+      "hash": "0x085fe86264ff41c0e0a5079aed31a2728f52e52d107b37a312d194e58cb02b94",
+      "gasUsed": "3063302",
+      "costWei": "3063303712385818"
+    },
+    {
+      "label": "deploy ClaimTopicsRegistry",
+      "hash": "0xe29cd915d3426f3029d63ee61491e5b28f7b3cfb7c2439d431b4b52b4962ae92",
+      "gasUsed": "462188",
+      "costWei": "462188229707436"
+    },
+    {
+      "label": "deploy TrustedIssuersRegistry",
+      "hash": "0x9242cb275373a0cbc2bb3980ca2deeba8b08fe19c82ffecd8508bbb9d9e56efe",
+      "gasUsed": "1153631",
+      "costWei": "1153631502983116"
+    },
+    {
+      "label": "deploy IdentityRegistryStorage",
+      "hash": "0x11579c6ec3d16f13017d2d3926c70d30fec34910e68ec1b70f028cc644e56b53",
+      "gasUsed": "1010628",
+      "costWei": "1010628388081152"
+    },
+    {
+      "label": "deploy IdentityRegistry",
+      "hash": "0x7764eba1981d3710175424e9fc5e25ddcde917f378bf75520536141d359260b1",
+      "gasUsed": "1509829",
+      "costWei": "1509829510322202"
+    },
+    {
+      "label": "deploy ModularCompliance",
+      "hash": "0xaf8caed4cd46a8da0b62c0246d39756d332f6ee12d1c3c2080c50ee23c3b52de",
+      "gasUsed": "1229854",
+      "costWei": "1229854366496492"
+    },
+    {
+      "label": "deploy TREXImplementationAuthority",
+      "hash": "0xea4aeb6a2df4fb6e19eea1f6d76426d574a309820fb4995b827b9b5a655f8248",
+      "gasUsed": "2036105",
+      "costWei": "2036105535495615"
+    },
+    {
+      "label": "IA.addAndUseTREXVersion",
+      "hash": "0xb7df6186dbfb7472da0c4e7c6eac9bfc2ef8a35cebf26e28ec4ff12f0ba7753f",
+      "gasUsed": "194255",
+      "costWei": "194255045261415"
+    },
+    {
+      "label": "deploy TREXFactory",
+      "hash": "0x57ae894223f4ee1e6096cf4f9a97d3363c00fc5e0f9f9d9705199492c6bedef5",
+      "gasUsed": "4974457",
+      "costWei": "4974458019763685"
+    },
+    {
+      "label": "IA.setTREXFactory",
+      "hash": "0xa67b14efd6770a86542b31034c1281390c84576bdc9eb8c663e5ae061a5f6ee2",
+      "gasUsed": "35554",
+      "costWei": "35554006541936"
+    },
+    {
+      "label": "IdFactory.addTokenFactory",
+      "hash": "0xda5e65bf6a7d49190e03d99d7b17b0782d3f7ee5d369ab8c94ae5f140593867a",
+      "gasUsed": "47528",
+      "costWei": "47528007699536"
+    },
+    {
+      "label": "TREXFactory.deployTREXSuite",
+      "hash": "0xd879fd69b08437f31b31db1dae43920f46ed9ceb2223a60a381ade01fccb8234",
+      "gasUsed": "3605954",
+      "costWei": "3605954512045468"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Token owner = configured owner",
+      "ok": true
+    },
+    {
+      "name": "IdentityRegistry owner = configured owner",
+      "ok": true
+    },
+    {
+      "name": "TrustedIssuersRegistry owner = configured owner",
+      "ok": true
+    },
+    {
+      "name": "ClaimTopicsRegistry owner = configured owner",
+      "ok": true
+    },
+    {
+      "name": "ModularCompliance owner = configured owner",
+      "ok": true
+    },
+    {
+      "name": "IdentityRegistryStorage owned by TREXFactory (official design)",
+      "ok": true
+    },
+    {
+      "name": "TREXFactory owner = expected",
+      "ok": true
+    },
+    {
+      "name": "IA owner = expected",
+      "ok": true
+    },
+    {
+      "name": "Deployer has no role on the token",
+      "ok": true
+    },
+    {
+      "name": "Token wired to IR and compliance",
+      "ok": true
+    },
+    {
+      "name": "Compliance bound to token",
+      "ok": true
+    },
+    {
+      "name": "IR wired to IRS / TIR / CTR",
+      "ok": true
+    },
+    {
+      "name": "Token is an IR agent (recovery)",
+      "ok": true
+    },
+    {
+      "name": "All token agents set",
+      "ok": true
+    },
+    {
+      "name": "All IR agents set",
+      "ok": true
+    },
+    {
+      "name": "Required claim topics set",
+      "ok": true
+    },
+    {
+      "name": "Trusted issuers set",
+      "ok": true
+    },
+    {
+      "name": "Token metadata",
+      "ok": true
+    },
+    {
+      "name": "Token has an ONCHAINID",
+      "ok": true
+    },
+    {
+      "name": "Token starts paused",
+      "ok": true
+    },
+    {
+      "name": "Total supply is 0",
+      "ok": true
+    }
+  ],
+  "totalCostEth": "0.023677119027255306"
+}

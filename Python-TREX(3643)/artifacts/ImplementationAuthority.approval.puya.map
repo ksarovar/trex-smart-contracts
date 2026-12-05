@@ -1,0 +1,1488 @@
+{
+  "version": 3,
+  "sources": [
+    "../../smart_contracts/common/roles.py",
+    "../../smart_contracts/onchainid/implementation_authority.py"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAiBgD;AAAf;;AAAzB;ACJ+C;AAAb;;AAAlC;AAHR;;AAAA;;;AAAA;;AAAA;AAAA;AAAA;;AAAA;;;AAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;;;AAAA;;;;;;;;;;;;AAAA;AAAA;;;;;;AAAA;;;AAAA;;;;AAAA;ADmBK;;AAAA;AAAA;;AAAA;AAAA;ACXA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;ADGU;AAAS;;AAAT;AAAP;AACA;AAAA;;AAAA;AACgE;;AAAhE;AAAA;AAAA;AAAA;AAAA;AAAA;ACFA;AAAA;;AAAA;AACA;AAAA;AAAA;AAAA;AAJH;AAAA;AAMA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAEG;;;AACO;AAA4B;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAA5B;AAAP;AACA;AAAA;;AAAA;AACA;AAAA;AAAA;AAAA;AALH;AAAA;AAS6B;AAAA;AAAA;AAAA;AAF7B;;AAAA;AAAA;AAAA;AAAA;AAAA;ADIuB;AAAA;AAAA;AAAA;AAFvB;;AAAA;AAAA;AAAA;AAAA;AAAA;AAIA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAEG;;;AACO;AAAoB;;AAApB;AAAP;AACgE;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAhE;;AAAA;AAAA;AAAA;AAAA;AAAA;AACA;AAAA;AAAA;AALH;AAAA;AASG;;;AACgE;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAgC;;AAAhG;AAAA;AAAA;AAAA;AAAA;AACA;AAAmB;;AAAnB;AAJH;AAAA;AAjBU;;AAAc;AAAA;AAAA;AAAA;AAAd;AAAP;",
+  "op_pc_offset": 0,
+  "pc_events": {
+    "1": {
+      "subroutine": "algopy.arc4.ARC4Contract.approval_program",
+      "params": {},
+      "block": "main",
+      "stack_in": [],
+      "op": "intcblock 32 1 0"
+    },
+    "6": {
+      "op": "bytecblock \"owner\" \"implementation\" 0x9a223efb 0xee76ef75 0x151f7c75"
+    },
+    "44": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "46": {
+      "op": "bnz main_after_if_else@2",
+      "stack_out": []
+    },
+    "49": {
+      "op": "bytec_0 // \"owner\"",
+      "defined_out": [
+        "\"owner\""
+      ],
+      "stack_out": [
+        "\"owner\""
+      ]
+    },
+    "50": {
+      "op": "global ZeroAddress",
+      "defined_out": [
+        "\"owner\"",
+        "tmp%0#2"
+      ],
+      "stack_out": [
+        "\"owner\"",
+        "tmp%0#2"
+      ]
+    },
+    "52": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "53": {
+      "op": "bytec_1 // \"implementation\"",
+      "defined_out": [
+        "\"implementation\""
+      ],
+      "stack_out": [
+        "\"implementation\""
+      ]
+    },
+    "54": {
+      "op": "pushbytes 0x",
+      "defined_out": [
+        "\"implementation\"",
+        "0x"
+      ],
+      "stack_out": [
+        "\"implementation\"",
+        "0x"
+      ]
+    },
+    "56": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "57": {
+      "block": "main_after_if_else@2",
+      "stack_in": [],
+      "op": "txn NumAppArgs",
+      "defined_out": [
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "tmp%0#1"
+      ]
+    },
+    "59": {
+      "op": "bz main_pad@16",
+      "stack_out": []
+    },
+    "62": {
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "tmp%2#0"
+      ]
+    },
+    "64": {
+      "op": "!",
+      "defined_out": [
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0"
+      ]
+    },
+    "65": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "66": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "tmp%4#0"
+      ]
+    },
+    "68": {
+      "op": "bz main_create_NoOp@12",
+      "stack_out": []
+    },
+    "71": {
+      "op": "pushbytess 0x703ee961 0xba4fa91c 0xb1bbb0a8 0x85264d7e 0xf25cb2ee // method \"update_implementation(byte[32])void\", method \"get_implementation()byte[32]\", method \"owner()address\", method \"transfer_ownership(address)void\", method \"renounce_ownership()void\"",
+      "defined_out": [
+        "Method(get_implementation()byte[32])",
+        "Method(owner()address)",
+        "Method(renounce_ownership()void)",
+        "Method(transfer_ownership(address)void)",
+        "Method(update_implementation(byte[32])void)"
+      ],
+      "stack_out": [
+        "Method(update_implementation(byte[32])void)",
+        "Method(get_implementation()byte[32])",
+        "Method(owner()address)",
+        "Method(transfer_ownership(address)void)",
+        "Method(renounce_ownership()void)"
+      ]
+    },
+    "98": {
+      "op": "txna ApplicationArgs 0",
+      "defined_out": [
+        "Method(get_implementation()byte[32])",
+        "Method(owner()address)",
+        "Method(renounce_ownership()void)",
+        "Method(transfer_ownership(address)void)",
+        "Method(update_implementation(byte[32])void)",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "Method(update_implementation(byte[32])void)",
+        "Method(get_implementation()byte[32])",
+        "Method(owner()address)",
+        "Method(transfer_ownership(address)void)",
+        "Method(renounce_ownership()void)",
+        "tmp%6#0"
+      ]
+    },
+    "101": {
+      "op": "match update_implementation get_implementation get_owner transfer_ownership renounce_ownership",
+      "stack_out": []
+    },
+    "113": {
+      "op": "err"
+    },
+    "114": {
+      "block": "main_create_NoOp@12",
+      "stack_in": [],
+      "op": "pushbytes 0x54d6a390 // method \"create(byte[32],address)void\"",
+      "defined_out": [
+        "Method(create(byte[32],address)void)"
+      ],
+      "stack_out": [
+        "Method(create(byte[32],address)void)"
+      ]
+    },
+    "120": {
+      "op": "txna ApplicationArgs 0",
+      "defined_out": [
+        "Method(create(byte[32],address)void)",
+        "tmp%7#0"
+      ],
+      "stack_out": [
+        "Method(create(byte[32],address)void)",
+        "tmp%7#0"
+      ]
+    },
+    "123": {
+      "op": "match create",
+      "stack_out": []
+    },
+    "127": {
+      "op": "err"
+    },
+    "128": {
+      "block": "main_pad@16",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%8#0"
+      ],
+      "stack_out": [
+        "tmp%8#0"
+      ]
+    },
+    "130": {
+      "op": "!",
+      "defined_out": [
+        "tmp%9#0"
+      ],
+      "stack_out": [
+        "tmp%9#0"
+      ]
+    },
+    "131": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%10#0",
+        "tmp%9#0"
+      ],
+      "stack_out": [
+        "tmp%9#0",
+        "tmp%10#0"
+      ]
+    },
+    "133": {
+      "op": "&&",
+      "defined_out": [
+        "tmp%12#0"
+      ],
+      "stack_out": [
+        "tmp%12#0"
+      ]
+    },
+    "134": {
+      "op": "return",
+      "defined_out": [],
+      "stack_out": []
+    },
+    "135": {
+      "subroutine": "smart_contracts.onchainid.implementation_authority.ImplementationAuthority.create[routing]",
+      "params": {},
+      "block": "create",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "implementation#0"
+      ],
+      "stack_out": [
+        "implementation#0"
+      ]
+    },
+    "138": {
+      "op": "dup",
+      "defined_out": [
+        "implementation#0",
+        "implementation#0 (copy)"
+      ],
+      "stack_out": [
+        "implementation#0",
+        "implementation#0 (copy)"
+      ]
+    },
+    "139": {
+      "op": "len",
+      "defined_out": [
+        "implementation#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "implementation#0",
+        "len%0#0"
+      ]
+    },
+    "140": {
+      "op": "intc_0 // 32",
+      "defined_out": [
+        "32",
+        "implementation#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "implementation#0",
+        "len%0#0",
+        "32"
+      ]
+    },
+    "141": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0",
+        "implementation#0"
+      ],
+      "stack_out": [
+        "implementation#0",
+        "eq%0#0"
+      ]
+    },
+    "142": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": [
+        "implementation#0"
+      ]
+    },
+    "143": {
+      "op": "txna ApplicationArgs 2",
+      "defined_out": [
+        "implementation#0",
+        "owner#0"
+      ],
+      "stack_out": [
+        "implementation#0",
+        "owner#0"
+      ]
+    },
+    "146": {
+      "op": "dup",
+      "defined_out": [
+        "implementation#0",
+        "owner#0",
+        "owner#0 (copy)"
+      ],
+      "stack_out": [
+        "implementation#0",
+        "owner#0",
+        "owner#0 (copy)"
+      ]
+    },
+    "147": {
+      "op": "len",
+      "defined_out": [
+        "implementation#0",
+        "len%1#0",
+        "owner#0"
+      ],
+      "stack_out": [
+        "implementation#0",
+        "owner#0",
+        "len%1#0"
+      ]
+    },
+    "148": {
+      "op": "intc_0 // 32",
+      "stack_out": [
+        "implementation#0",
+        "owner#0",
+        "len%1#0",
+        "32"
+      ]
+    },
+    "149": {
+      "op": "==",
+      "defined_out": [
+        "eq%1#0",
+        "implementation#0",
+        "owner#0"
+      ],
+      "stack_out": [
+        "implementation#0",
+        "owner#0",
+        "eq%1#0"
+      ]
+    },
+    "150": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": [
+        "implementation#0",
+        "owner#0"
+      ]
+    },
+    "151": {
+      "op": "dup"
+    },
+    "152": {
+      "op": "global ZeroAddress",
+      "defined_out": [
+        "implementation#0",
+        "owner#0",
+        "owner#0 (copy)",
+        "tmp%0#2"
+      ],
+      "stack_out": [
+        "implementation#0",
+        "owner#0",
+        "owner#0 (copy)",
+        "tmp%0#2"
+      ]
+    },
+    "154": {
+      "op": "!=",
+      "defined_out": [
+        "implementation#0",
+        "owner#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "implementation#0",
+        "owner#0",
+        "tmp%1#0"
+      ]
+    },
+    "155": {
+      "error": "invalid argument - zero address",
+      "op": "assert // invalid argument - zero address",
+      "stack_out": [
+        "implementation#0",
+        "owner#0"
+      ]
+    },
+    "156": {
+      "op": "bytec_0 // \"owner\"",
+      "defined_out": [
+        "\"owner\"",
+        "implementation#0",
+        "owner#0"
+      ],
+      "stack_out": [
+        "implementation#0",
+        "owner#0",
+        "\"owner\""
+      ]
+    },
+    "157": {
+      "op": "dig 1",
+      "stack_out": [
+        "implementation#0",
+        "owner#0",
+        "\"owner\"",
+        "owner#0 (copy)"
+      ]
+    },
+    "159": {
+      "op": "app_global_put",
+      "stack_out": [
+        "implementation#0",
+        "owner#0"
+      ]
+    },
+    "160": {
+      "op": "global ZeroAddress",
+      "defined_out": [
+        "implementation#0",
+        "owner#0",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "implementation#0",
+        "owner#0",
+        "tmp%2#0"
+      ]
+    },
+    "162": {
+      "op": "swap",
+      "stack_out": [
+        "implementation#0",
+        "tmp%2#0",
+        "owner#0"
+      ]
+    },
+    "163": {
+      "op": "concat",
+      "defined_out": [
+        "aggregate%head%1#0",
+        "implementation#0"
+      ],
+      "stack_out": [
+        "implementation#0",
+        "aggregate%head%1#0"
+      ]
+    },
+    "164": {
+      "op": "bytec_2 // method \"OwnershipTransferred(address,address)\"",
+      "defined_out": [
+        "Method(OwnershipTransferred(address,address))",
+        "aggregate%head%1#0",
+        "implementation#0"
+      ],
+      "stack_out": [
+        "implementation#0",
+        "aggregate%head%1#0",
+        "Method(OwnershipTransferred(address,address))"
+      ]
+    },
+    "165": {
+      "op": "swap",
+      "stack_out": [
+        "implementation#0",
+        "Method(OwnershipTransferred(address,address))",
+        "aggregate%head%1#0"
+      ]
+    },
+    "166": {
+      "op": "concat",
+      "defined_out": [
+        "event%0#0",
+        "implementation#0"
+      ],
+      "stack_out": [
+        "implementation#0",
+        "event%0#0"
+      ]
+    },
+    "167": {
+      "op": "log",
+      "stack_out": [
+        "implementation#0"
+      ]
+    },
+    "168": {
+      "op": "bytec_1 // \"implementation\"",
+      "defined_out": [
+        "\"implementation\"",
+        "implementation#0"
+      ],
+      "stack_out": [
+        "implementation#0",
+        "\"implementation\""
+      ]
+    },
+    "169": {
+      "op": "dig 1",
+      "stack_out": [
+        "implementation#0",
+        "\"implementation\"",
+        "implementation#0 (copy)"
+      ]
+    },
+    "171": {
+      "op": "app_global_put",
+      "stack_out": [
+        "implementation#0"
+      ]
+    },
+    "172": {
+      "op": "bytec_3 // method \"UpdatedImplementation(byte[32])\"",
+      "defined_out": [
+        "Method(UpdatedImplementation(byte[32]))",
+        "implementation#0"
+      ],
+      "stack_out": [
+        "implementation#0",
+        "Method(UpdatedImplementation(byte[32]))"
+      ]
+    },
+    "173": {
+      "op": "swap",
+      "stack_out": [
+        "Method(UpdatedImplementation(byte[32]))",
+        "implementation#0"
+      ]
+    },
+    "174": {
+      "op": "concat",
+      "stack_out": [
+        "event%0#0"
+      ]
+    },
+    "175": {
+      "op": "log",
+      "stack_out": []
+    },
+    "176": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "177": {
+      "op": "return",
+      "stack_out": []
+    },
+    "178": {
+      "subroutine": "smart_contracts.onchainid.implementation_authority.ImplementationAuthority.update_implementation[routing]",
+      "params": {},
+      "block": "update_implementation",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "new_implementation#0"
+      ],
+      "stack_out": [
+        "new_implementation#0"
+      ]
+    },
+    "181": {
+      "op": "dup",
+      "defined_out": [
+        "new_implementation#0",
+        "new_implementation#0 (copy)"
+      ],
+      "stack_out": [
+        "new_implementation#0",
+        "new_implementation#0 (copy)"
+      ]
+    },
+    "182": {
+      "op": "len",
+      "defined_out": [
+        "len%0#0",
+        "new_implementation#0"
+      ],
+      "stack_out": [
+        "new_implementation#0",
+        "len%0#0"
+      ]
+    },
+    "183": {
+      "op": "intc_0 // 32",
+      "defined_out": [
+        "32",
+        "len%0#0",
+        "new_implementation#0"
+      ],
+      "stack_out": [
+        "new_implementation#0",
+        "len%0#0",
+        "32"
+      ]
+    },
+    "184": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0",
+        "new_implementation#0"
+      ],
+      "stack_out": [
+        "new_implementation#0",
+        "eq%0#0"
+      ]
+    },
+    "185": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": [
+        "new_implementation#0"
+      ]
+    },
+    "186": {
+      "callsub": "smart_contracts.common.roles.Ownable.only_owner",
+      "op": "callsub only_owner"
+    },
+    "189": {
+      "op": "dup",
+      "stack_out": [
+        "new_implementation#0",
+        "new_implementation#0 (copy)"
+      ]
+    },
+    "190": {
+      "op": "pushbytes 0x0000000000000000000000000000000000000000000000000000000000000000",
+      "defined_out": [
+        "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "new_implementation#0",
+        "new_implementation#0 (copy)"
+      ],
+      "stack_out": [
+        "new_implementation#0",
+        "new_implementation#0 (copy)",
+        "0x0000000000000000000000000000000000000000000000000000000000000000"
+      ]
+    },
+    "224": {
+      "op": "!=",
+      "defined_out": [
+        "new_implementation#0",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "new_implementation#0",
+        "tmp%0#1"
+      ]
+    },
+    "225": {
+      "error": "invalid argument - zero address",
+      "op": "assert // invalid argument - zero address",
+      "stack_out": [
+        "new_implementation#0"
+      ]
+    },
+    "226": {
+      "op": "bytec_1 // \"implementation\"",
+      "defined_out": [
+        "\"implementation\"",
+        "new_implementation#0"
+      ],
+      "stack_out": [
+        "new_implementation#0",
+        "\"implementation\""
+      ]
+    },
+    "227": {
+      "op": "dig 1",
+      "stack_out": [
+        "new_implementation#0",
+        "\"implementation\"",
+        "new_implementation#0 (copy)"
+      ]
+    },
+    "229": {
+      "op": "app_global_put",
+      "stack_out": [
+        "new_implementation#0"
+      ]
+    },
+    "230": {
+      "op": "bytec_3 // method \"UpdatedImplementation(byte[32])\"",
+      "defined_out": [
+        "Method(UpdatedImplementation(byte[32]))",
+        "new_implementation#0"
+      ],
+      "stack_out": [
+        "new_implementation#0",
+        "Method(UpdatedImplementation(byte[32]))"
+      ]
+    },
+    "231": {
+      "op": "swap",
+      "stack_out": [
+        "Method(UpdatedImplementation(byte[32]))",
+        "new_implementation#0"
+      ]
+    },
+    "232": {
+      "op": "concat",
+      "defined_out": [
+        "event%0#0"
+      ],
+      "stack_out": [
+        "event%0#0"
+      ]
+    },
+    "233": {
+      "op": "log",
+      "stack_out": []
+    },
+    "234": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "235": {
+      "op": "return",
+      "stack_out": []
+    },
+    "236": {
+      "subroutine": "smart_contracts.onchainid.implementation_authority.ImplementationAuthority.get_implementation[routing]",
+      "params": {},
+      "block": "get_implementation",
+      "stack_in": [],
+      "op": "intc_2 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "0"
+      ]
+    },
+    "237": {
+      "op": "bytec_1 // \"implementation\"",
+      "defined_out": [
+        "\"implementation\"",
+        "0"
+      ],
+      "stack_out": [
+        "0",
+        "\"implementation\""
+      ]
+    },
+    "238": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "239": {
+      "error": "check self.implementation exists",
+      "op": "assert // check self.implementation exists",
+      "stack_out": [
+        "maybe_value%0#0"
+      ]
+    },
+    "240": {
+      "op": "bytec 4 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "0x151f7c75"
+      ]
+    },
+    "242": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "maybe_value%0#0"
+      ]
+    },
+    "243": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "tmp%1#0"
+      ]
+    },
+    "244": {
+      "op": "log",
+      "stack_out": []
+    },
+    "245": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "246": {
+      "op": "return",
+      "stack_out": []
+    },
+    "247": {
+      "subroutine": "smart_contracts.common.roles.Ownable.get_owner[routing]",
+      "params": {},
+      "block": "get_owner",
+      "stack_in": [],
+      "op": "intc_2 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "0"
+      ]
+    },
+    "248": {
+      "op": "bytec_0 // \"owner\"",
+      "defined_out": [
+        "\"owner\"",
+        "0"
+      ],
+      "stack_out": [
+        "0",
+        "\"owner\""
+      ]
+    },
+    "249": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "250": {
+      "error": "check self.owner exists",
+      "op": "assert // check self.owner exists",
+      "stack_out": [
+        "maybe_value%0#0"
+      ]
+    },
+    "251": {
+      "op": "bytec 4 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "0x151f7c75"
+      ]
+    },
+    "253": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "maybe_value%0#0"
+      ]
+    },
+    "254": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "tmp%1#0"
+      ]
+    },
+    "255": {
+      "op": "log",
+      "stack_out": []
+    },
+    "256": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "257": {
+      "op": "return",
+      "stack_out": []
+    },
+    "258": {
+      "subroutine": "smart_contracts.common.roles.Ownable.transfer_ownership[routing]",
+      "params": {},
+      "block": "transfer_ownership",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "new_owner#0"
+      ],
+      "stack_out": [
+        "new_owner#0"
+      ]
+    },
+    "261": {
+      "op": "dup",
+      "defined_out": [
+        "new_owner#0",
+        "new_owner#0 (copy)"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "new_owner#0 (copy)"
+      ]
+    },
+    "262": {
+      "op": "len",
+      "defined_out": [
+        "len%0#0",
+        "new_owner#0"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "len%0#0"
+      ]
+    },
+    "263": {
+      "op": "intc_0 // 32",
+      "defined_out": [
+        "32",
+        "len%0#0",
+        "new_owner#0"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "len%0#0",
+        "32"
+      ]
+    },
+    "264": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0",
+        "new_owner#0"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "eq%0#0"
+      ]
+    },
+    "265": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": [
+        "new_owner#0"
+      ]
+    },
+    "266": {
+      "callsub": "smart_contracts.common.roles.Ownable.only_owner",
+      "op": "callsub only_owner"
+    },
+    "269": {
+      "op": "dup"
+    },
+    "270": {
+      "op": "global ZeroAddress",
+      "defined_out": [
+        "new_owner#0",
+        "new_owner#0 (copy)",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "new_owner#0 (copy)",
+        "tmp%0#1"
+      ]
+    },
+    "272": {
+      "op": "!=",
+      "defined_out": [
+        "new_owner#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "tmp%1#0"
+      ]
+    },
+    "273": {
+      "error": "invalid argument - zero address",
+      "op": "assert // invalid argument - zero address",
+      "stack_out": [
+        "new_owner#0"
+      ]
+    },
+    "274": {
+      "op": "intc_2 // 0",
+      "defined_out": [
+        "0",
+        "new_owner#0"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "0"
+      ]
+    },
+    "275": {
+      "op": "bytec_0 // \"owner\"",
+      "defined_out": [
+        "\"owner\"",
+        "0",
+        "new_owner#0"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "0",
+        "\"owner\""
+      ]
+    },
+    "276": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0",
+        "new_owner#0"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "277": {
+      "error": "check self.owner exists",
+      "op": "assert // check self.owner exists",
+      "stack_out": [
+        "new_owner#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "278": {
+      "op": "dup",
+      "defined_out": [
+        "maybe_value%0#0",
+        "maybe_value%0#0 (copy)",
+        "new_owner#0"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "maybe_value%0#0",
+        "maybe_value%0#0 (copy)"
+      ]
+    },
+    "279": {
+      "op": "len",
+      "defined_out": [
+        "aggregate%length%0#0",
+        "maybe_value%0#0",
+        "new_owner#0"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "maybe_value%0#0",
+        "aggregate%length%0#0"
+      ]
+    },
+    "280": {
+      "op": "intc_0 // 32",
+      "stack_out": [
+        "new_owner#0",
+        "maybe_value%0#0",
+        "aggregate%length%0#0",
+        "32"
+      ]
+    },
+    "281": {
+      "op": "==",
+      "defined_out": [
+        "aggregate%lengths_equal%0#0",
+        "maybe_value%0#0",
+        "new_owner#0"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "maybe_value%0#0",
+        "aggregate%lengths_equal%0#0"
+      ]
+    },
+    "282": {
+      "error": "invalid size",
+      "op": "assert // invalid size",
+      "stack_out": [
+        "new_owner#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "283": {
+      "op": "dig 1",
+      "stack_out": [
+        "new_owner#0",
+        "maybe_value%0#0",
+        "new_owner#0 (copy)"
+      ]
+    },
+    "285": {
+      "op": "concat",
+      "defined_out": [
+        "aggregate%head%1#0",
+        "new_owner#0"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "aggregate%head%1#0"
+      ]
+    },
+    "286": {
+      "op": "bytec_2 // method \"OwnershipTransferred(address,address)\"",
+      "defined_out": [
+        "Method(OwnershipTransferred(address,address))",
+        "aggregate%head%1#0",
+        "new_owner#0"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "aggregate%head%1#0",
+        "Method(OwnershipTransferred(address,address))"
+      ]
+    },
+    "287": {
+      "op": "swap",
+      "stack_out": [
+        "new_owner#0",
+        "Method(OwnershipTransferred(address,address))",
+        "aggregate%head%1#0"
+      ]
+    },
+    "288": {
+      "op": "concat",
+      "defined_out": [
+        "event%0#0",
+        "new_owner#0"
+      ],
+      "stack_out": [
+        "new_owner#0",
+        "event%0#0"
+      ]
+    },
+    "289": {
+      "op": "log",
+      "stack_out": [
+        "new_owner#0"
+      ]
+    },
+    "290": {
+      "op": "bytec_0 // \"owner\"",
+      "stack_out": [
+        "new_owner#0",
+        "\"owner\""
+      ]
+    },
+    "291": {
+      "op": "swap",
+      "stack_out": [
+        "\"owner\"",
+        "new_owner#0"
+      ]
+    },
+    "292": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "293": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "294": {
+      "op": "return",
+      "stack_out": []
+    },
+    "295": {
+      "subroutine": "smart_contracts.common.roles.Ownable.renounce_ownership[routing]",
+      "params": {},
+      "block": "renounce_ownership",
+      "stack_in": [],
+      "callsub": "smart_contracts.common.roles.Ownable.only_owner",
+      "op": "callsub only_owner"
+    },
+    "298": {
+      "op": "intc_2 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "0"
+      ]
+    },
+    "299": {
+      "op": "bytec_0 // \"owner\"",
+      "defined_out": [
+        "\"owner\"",
+        "0"
+      ],
+      "stack_out": [
+        "0",
+        "\"owner\""
+      ]
+    },
+    "300": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "301": {
+      "error": "check self.owner exists",
+      "op": "assert // check self.owner exists",
+      "stack_out": [
+        "maybe_value%0#0"
+      ]
+    },
+    "302": {
+      "op": "dup",
+      "defined_out": [
+        "maybe_value%0#0",
+        "maybe_value%0#0 (copy)"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_value%0#0 (copy)"
+      ]
+    },
+    "303": {
+      "op": "len",
+      "defined_out": [
+        "aggregate%length%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "aggregate%length%0#0"
+      ]
+    },
+    "304": {
+      "op": "intc_0 // 32",
+      "defined_out": [
+        "32",
+        "aggregate%length%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "aggregate%length%0#0",
+        "32"
+      ]
+    },
+    "305": {
+      "op": "==",
+      "defined_out": [
+        "aggregate%lengths_equal%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "aggregate%lengths_equal%0#0"
+      ]
+    },
+    "306": {
+      "error": "invalid size",
+      "op": "assert // invalid size",
+      "stack_out": [
+        "maybe_value%0#0"
+      ]
+    },
+    "307": {
+      "op": "global ZeroAddress",
+      "defined_out": [
+        "maybe_value%0#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "tmp%1#0"
+      ]
+    },
+    "309": {
+      "op": "concat",
+      "defined_out": [
+        "aggregate%head%1#0"
+      ],
+      "stack_out": [
+        "aggregate%head%1#0"
+      ]
+    },
+    "310": {
+      "op": "bytec_2 // method \"OwnershipTransferred(address,address)\"",
+      "defined_out": [
+        "Method(OwnershipTransferred(address,address))",
+        "aggregate%head%1#0"
+      ],
+      "stack_out": [
+        "aggregate%head%1#0",
+        "Method(OwnershipTransferred(address,address))"
+      ]
+    },
+    "311": {
+      "op": "swap",
+      "stack_out": [
+        "Method(OwnershipTransferred(address,address))",
+        "aggregate%head%1#0"
+      ]
+    },
+    "312": {
+      "op": "concat",
+      "defined_out": [
+        "event%0#0"
+      ],
+      "stack_out": [
+        "event%0#0"
+      ]
+    },
+    "313": {
+      "op": "log",
+      "stack_out": []
+    },
+    "314": {
+      "op": "bytec_0 // \"owner\"",
+      "stack_out": [
+        "\"owner\""
+      ]
+    },
+    "315": {
+      "op": "global ZeroAddress",
+      "defined_out": [
+        "\"owner\"",
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "\"owner\"",
+        "tmp%4#0"
+      ]
+    },
+    "317": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "318": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "319": {
+      "op": "return",
+      "stack_out": []
+    },
+    "320": {
+      "subroutine": "smart_contracts.common.roles.Ownable.only_owner",
+      "params": {},
+      "block": "only_owner",
+      "stack_in": [],
+      "op": "txn Sender",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "322": {
+      "op": "intc_2 // 0",
+      "defined_out": [
+        "0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "0"
+      ]
+    },
+    "323": {
+      "op": "bytec_0 // \"owner\"",
+      "defined_out": [
+        "\"owner\"",
+        "0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "0",
+        "\"owner\""
+      ]
+    },
+    "324": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "325": {
+      "error": "check self.owner exists",
+      "op": "assert // check self.owner exists",
+      "stack_out": [
+        "tmp%0#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "326": {
+      "op": "==",
+      "defined_out": [
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "tmp%1#0"
+      ]
+    },
+    "327": {
+      "error": "Ownable: caller is not the owner",
+      "op": "assert // Ownable: caller is not the owner",
+      "stack_out": []
+    },
+    "328": {
+      "retsub": true,
+      "op": "retsub"
+    }
+  }
+}

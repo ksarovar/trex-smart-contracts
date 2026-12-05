@@ -1,0 +1,270 @@
+#pragma version 11
+#pragma typetrack false
+
+// algopy.arc4.ARC4Contract.approval_program() -> uint64:
+main:
+    intcblock 32 1 0
+    bytecblock "owner" "implementation" 0x9a223efb 0xee76ef75 0x151f7c75
+    txn ApplicationID
+    bnz main_after_if_else@2
+    // smart_contracts/common/roles.py:18
+    // self.owner = GlobalState(Account(), key="owner")
+    bytec_0 // "owner"
+    global ZeroAddress
+    app_global_put
+    // smart_contracts/onchainid/implementation_authority.py:14
+    // self.implementation = GlobalState(Bytes(), key="implementation")
+    bytec_1 // "implementation"
+    pushbytes 0x
+    app_global_put
+
+main_after_if_else@2:
+    // smart_contracts/onchainid/implementation_authority.py:11
+    // class ImplementationAuthority(Ownable):
+    txn NumAppArgs
+    bz main_pad@16
+    txn OnCompletion
+    !
+    assert
+    txn ApplicationID
+    bz main_create_NoOp@12
+    pushbytess 0x703ee961 0xba4fa91c 0xb1bbb0a8 0x85264d7e 0xf25cb2ee // method "update_implementation(byte[32])void", method "get_implementation()byte[32]", method "owner()address", method "transfer_ownership(address)void", method "renounce_ownership()void"
+    txna ApplicationArgs 0
+    match update_implementation get_implementation get_owner transfer_ownership renounce_ownership
+    err
+
+main_create_NoOp@12:
+    // smart_contracts/onchainid/implementation_authority.py:11
+    // class ImplementationAuthority(Ownable):
+    pushbytes 0x54d6a390 // method "create(byte[32],address)void"
+    txna ApplicationArgs 0
+    match create
+    err
+
+main_pad@16:
+    // smart_contracts/common/roles.py:30
+    // @arc4.baremethod(allow_actions=["NoOp"])
+    txn OnCompletion
+    !
+    txn ApplicationID
+    &&
+    return
+
+
+// smart_contracts.onchainid.implementation_authority.ImplementationAuthority.create[routing]() -> void:
+create:
+    // smart_contracts/onchainid/implementation_authority.py:19
+    // @arc4.abimethod(create="require")
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_0 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_0 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/common/roles.py:22
+    // assert owner != Global.zero_address, err.ZERO_ADDRESS
+    dup
+    global ZeroAddress
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/common/roles.py:23
+    // self.owner.value = owner
+    bytec_0 // "owner"
+    dig 1
+    app_global_put
+    // smart_contracts/common/roles.py:24
+    // arc4.emit("OwnershipTransferred(address,address)", arc4.Address(Global.zero_address), arc4.Address(owner))
+    global ZeroAddress
+    swap
+    concat
+    bytec_2 // method "OwnershipTransferred(address,address)"
+    swap
+    concat
+    log
+    // smart_contracts/onchainid/implementation_authority.py:22
+    // self.implementation.value = implementation.bytes
+    bytec_1 // "implementation"
+    dig 1
+    app_global_put
+    // smart_contracts/onchainid/implementation_authority.py:23
+    // arc4.emit("UpdatedImplementation(byte[32])", implementation)
+    bytec_3 // method "UpdatedImplementation(byte[32])"
+    swap
+    concat
+    log
+    // smart_contracts/onchainid/implementation_authority.py:19
+    // @arc4.abimethod(create="require")
+    intc_1 // 1
+    return
+
+
+// smart_contracts.onchainid.implementation_authority.ImplementationAuthority.update_implementation[routing]() -> void:
+update_implementation:
+    // smart_contracts/onchainid/implementation_authority.py:25
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_0 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/onchainid/implementation_authority.py:27
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/onchainid/implementation_authority.py:28
+    // assert new_implementation.bytes != Bytes32.from_bytes(b"\x00" * 32).bytes, err.ZERO_ADDRESS
+    dup
+    pushbytes 0x0000000000000000000000000000000000000000000000000000000000000000
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/onchainid/implementation_authority.py:29
+    // self.implementation.value = new_implementation.bytes
+    bytec_1 // "implementation"
+    dig 1
+    app_global_put
+    // smart_contracts/onchainid/implementation_authority.py:30
+    // arc4.emit("UpdatedImplementation(byte[32])", new_implementation)
+    bytec_3 // method "UpdatedImplementation(byte[32])"
+    swap
+    concat
+    log
+    // smart_contracts/onchainid/implementation_authority.py:25
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.onchainid.implementation_authority.ImplementationAuthority.get_implementation[routing]() -> void:
+get_implementation:
+    // smart_contracts/onchainid/implementation_authority.py:34
+    // return Bytes32.from_bytes(self.implementation.value)
+    intc_2 // 0
+    bytec_1 // "implementation"
+    app_global_get_ex
+    assert // check self.implementation exists
+    // smart_contracts/onchainid/implementation_authority.py:32
+    // @arc4.abimethod(readonly=True)
+    bytec 4 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.Ownable.get_owner[routing]() -> void:
+get_owner:
+    // smart_contracts/common/roles.py:36
+    // return arc4.Address(self.owner.value)
+    intc_2 // 0
+    bytec_0 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    // smart_contracts/common/roles.py:34
+    // @arc4.abimethod(readonly=True, name="owner")
+    bytec 4 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.Ownable.transfer_ownership[routing]() -> void:
+transfer_ownership:
+    // smart_contracts/common/roles.py:38
+    // @arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_0 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/common/roles.py:40
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/common/roles.py:41
+    // assert new_owner.native != Global.zero_address, err.ZERO_ADDRESS
+    dup
+    global ZeroAddress
+    !=
+    assert // invalid argument - zero address
+    // smart_contracts/common/roles.py:42
+    // arc4.emit("OwnershipTransferred(address,address)", arc4.Address(self.owner.value), new_owner)
+    intc_2 // 0
+    bytec_0 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    dup
+    len
+    intc_0 // 32
+    ==
+    assert // invalid size
+    dig 1
+    concat
+    bytec_2 // method "OwnershipTransferred(address,address)"
+    swap
+    concat
+    log
+    // smart_contracts/common/roles.py:43
+    // self.owner.value = new_owner.native
+    bytec_0 // "owner"
+    swap
+    app_global_put
+    // smart_contracts/common/roles.py:38
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.Ownable.renounce_ownership[routing]() -> void:
+renounce_ownership:
+    // smart_contracts/common/roles.py:47
+    // self.only_owner()
+    callsub only_owner
+    // smart_contracts/common/roles.py:48
+    // arc4.emit("OwnershipTransferred(address,address)", arc4.Address(self.owner.value), arc4.Address(Global.zero_address))
+    intc_2 // 0
+    bytec_0 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    dup
+    len
+    intc_0 // 32
+    ==
+    assert // invalid size
+    global ZeroAddress
+    concat
+    bytec_2 // method "OwnershipTransferred(address,address)"
+    swap
+    concat
+    log
+    // smart_contracts/common/roles.py:49
+    // self.owner.value = Global.zero_address
+    bytec_0 // "owner"
+    global ZeroAddress
+    app_global_put
+    // smart_contracts/common/roles.py:45
+    // @arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.common.roles.Ownable.only_owner() -> void:
+only_owner:
+    // smart_contracts/common/roles.py:28
+    // assert Txn.sender == self.owner.value, err.NOT_OWNER
+    txn Sender
+    intc_2 // 0
+    bytec_0 // "owner"
+    app_global_get_ex
+    assert // check self.owner exists
+    ==
+    assert // Ownable: caller is not the owner
+    retsub

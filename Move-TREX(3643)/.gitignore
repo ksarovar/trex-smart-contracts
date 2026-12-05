@@ -1,0 +1,20 @@
+# Move build output
+build/
+
+# Aptos CLI workspace config (contains private keys of profiles)
+.aptos/
+
+# real deployment configs may contain internal addresses; templates are committed
+deploy-config/*.json
+!deploy-config/*.example.json
+
+# local / throw-away deployment records
+deployments/local.json
+
+# coverage output
+.coverage_map.mvcov
+.trace
+
+# integration package
+integration/node_modules/
+integration/.env

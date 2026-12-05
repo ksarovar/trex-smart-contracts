@@ -1,0 +1,25 @@
+{
+  "_readme": "Copy to deploy-config/testnet.json. First run without 'suite' to deploy the infrastructure; your KYC provider then deploys its ClaimIssuer (create + fund + initialize + add_key) - put its application id in trustedIssuers; then add 'suite' and run again (completed steps are skipped).",
+  "network": "testnet",
+  "owner": "REPLACE_WITH_OWNER_ADDRESS",
+  "factoryFunding": 15,
+  "idFactoryFunding": 5,
+  "iaFactoryFunding": 1,
+  "suite": {
+    "salt": "my-security-token-v1",
+    "name": "My Security Token",
+    "symbol": "MST",
+    "decimals": 0,
+    "tokenOwner": "REPLACE_WITH_TOKEN_OWNER_ADDRESS",
+    "tokenAgents": ["REPLACE_WITH_AGENT_ADDRESS"],
+    "irAgents": ["REPLACE_WITH_AGENT_ADDRESS"],
+    "identityStorage": 0,
+    "tokenOnchainId": 0,
+    "claimTopics": [1],
+    "trustedIssuers": [{ "appId": 0, "claimTopics": [1] }],
+    "complianceModules": [],
+    "complianceSettings": []
+  },
+  "trexGateway": { "enabled": false, "public": false, "deployers": [] },
+  "onchainidGateway": { "enabled": false, "signers": [] }
+}

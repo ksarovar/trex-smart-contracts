@@ -1,0 +1,32 @@
+{
+  "_readme": "Copy to deploy-config/sepolia.json and replace every zero address. owner: your (test) multisig. tokenAgents/irAgents: operational wallets. trustedIssuers: your KYC provider's ClaimIssuer contract(s) on Sepolia. tokenOnchainId: leave zero to let the factory create it. complianceModules: [{\"address\": \"0x...\", \"settings\": [\"0x<calldata>\"]}] of audited modules.",
+  "network": "sepolia",
+  "chainId": 11155111,
+  "salt": "my-security-token-v1",
+  "token": {
+    "name": "My Security Token",
+    "symbol": "MST",
+    "decimals": 0
+  },
+  "owner": "0x0000000000000000000000000000000000000000",
+  "tokenAgents": [
+    "0x0000000000000000000000000000000000000000"
+  ],
+  "irAgents": [
+    "0x0000000000000000000000000000000000000000"
+  ],
+  "tokenOnchainId": "0x0000000000000000000000000000000000000000",
+  "claimTopics": [
+    "KYC"
+  ],
+  "trustedIssuers": [
+    {
+      "address": "0x0000000000000000000000000000000000000000",
+      "claimTopics": [
+        "KYC"
+      ]
+    }
+  ],
+  "complianceModules": [],
+  "transferInfrastructureOwnership": true
+}

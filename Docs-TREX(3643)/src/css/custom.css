@@ -1,0 +1,58 @@
+/* Infima overrides. Accent: a deep teal-blue; each chain has its own colour used on the landing page and in tabs. */
+:root {
+  --ifm-color-primary: #1f6f8b;
+  --ifm-color-primary-dark: #1c647d;
+  --ifm-color-primary-darker: #1a5e76;
+  --ifm-color-primary-darkest: #154d61;
+  --ifm-color-primary-light: #227a99;
+  --ifm-color-primary-lighter: #2480a0;
+  --ifm-color-primary-lightest: #2991b5;
+  --ifm-code-font-size: 92%;
+  --ifm-table-cell-padding: 0.5rem 0.75rem;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.08);
+
+  --trex-solidity: #5b6bd5;
+  --trex-move: #0f9d8a;
+  --trex-cairo: #d9480f;
+  --trex-python: #2b7bb9;
+}
+
+[data-theme="dark"] {
+  --ifm-color-primary: #5bb8d6;
+  --ifm-color-primary-dark: #44aed0;
+  --ifm-color-primary-darker: #38a8cc;
+  --ifm-color-primary-darkest: #2a8eae;
+  --ifm-color-primary-light: #72c2dc;
+  --ifm-color-primary-lighter: #7ec7df;
+  --ifm-color-primary-lightest: #a1d6e8;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+
+  --trex-solidity: #8e9bf0;
+  --trex-move: #3cc9b4;
+  --trex-cairo: #ff8a50;
+  --trex-python: #6db3ea;
+}
+
+/* Long API signatures and parity tables: let wide tables scroll instead of squeezing. */
+.markdown table {
+  display: block;
+  overflow-x: auto;
+}
+
+.markdown table code {
+  white-space: nowrap;
+}
+
+/* API reference entries */
+.markdown li > code:first-child {
+  font-weight: 600;
+}
+
+/* Chain tabs in the cookbook */
+.tabs__item[aria-selected="true"] {
+  font-weight: 600;
+}
+
+.mermaid {
+  text-align: center;
+}

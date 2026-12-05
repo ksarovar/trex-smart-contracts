@@ -1,0 +1,23 @@
+{
+  "_readme": "Copy to deploy-config/mainnet.json only after a successful Sepolia run with the same settings and an independent review. 'owner' MUST be a multisig account (it may not be the deployer). 'tokenOwner' should be the issuer's multisig; agents should be operational accounts. identityStorage / tokenOnchainId: 0x0 = deploy new.",
+  "network": "mainnet",
+  "owner": "0x0",
+  "suite": {
+    "salt": "my-security-token-v1",
+    "name": "My Security Token",
+    "symbol": "MST",
+    "decimals": 0,
+    "tokenOwner": "0x0",
+    "tokenAgents": ["0x0"],
+    "irAgents": ["0x0"],
+    "identityStorage": "0x0",
+    "tokenOnchainId": "0x0",
+    "claimTopics": [1],
+    "trustedIssuers": [{ "address": "0x0", "claimTopics": [1] }],
+    "complianceModules": [],
+    "complianceSettings": []
+  },
+  "trexGateway": { "enabled": false, "public": false, "deployers": [] },
+  "onchainidGateway": { "enabled": false, "signers": [] },
+  "extraClasses": []
+}

@@ -1,0 +1,101 @@
+---
+title: Add a compliance module
+sidebar_position: 6
+custom_edit_url: null
+---
+
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+
+# Add a compliance module
+
+Goal: cap the number of token holders with the max-holders module, then set the cap. The compliance **owner** does both
+steps. Background: [Compliance](../concepts/compliance.md).
+
+The code in these tabs comes from each project's compliance tests, so it is written in each chain's test language.
+
+<Tabs groupId="chain" queryString>
+<TabItem value="solidity" label="Solidity">
+
+```ts
+// Solidity-TREX(3643)/test/unit/compliance-modules.test.ts (Hardhat + ethers)
+const mod = await ethers.deployContract("ExampleMaxHoldersModule", admin);
+await compliance.connect(admin).addModule(await mod.getAddress());
+
+// settings go through the compliance, so the module only accepts them from a compliance it is bound to
+await compliance.connect(admin).callModuleFunction(
+  mod.interface.encodeFunctionData("setHolderLimit", [100]),
+  await mod.getAddress(),
+);
+```
+
+</TabItem>
+<TabItem value="move" label="Move">
+
+```ts
+// modules are code in the package: an entry function adds a built-in module to a compliance object
+await trex.submit(owner, `${trex.pkg}::compliance_modules::add_max_holders_module`, [compliance]);
+
+// the module's own entry function checks that the caller administers that compliance
+await trex.submit(owner, `${trex.pkg}::max_holders_module::set_holder_limit`, [compliance, 100]);
+```
+
+The same with the Aptos CLI:
+
+```bash
+aptos move run --profile owner --function-id <package>::compliance_modules::add_max_holders_module --args address:<compliance>
+aptos move run --profile owner --function-id <package>::max_holders_module::set_holder_limit --args address:<compliance> u64:100
+```
+
+</TabItem>
+<TabItem value="cairo" label="Cairo">
+
+```rust
+// Cairo-TREX(3643)/tests/test_compliance.cairo (snforge): deploy ExampleMaxHoldersModule, then
+mc.add_module(module);
+let limit: u256 = 100;
+mc.call_module_function(selector!("set_holder_limit"), array![limit.low.into(), limit.high.into()].span(), module);
+```
+
+From TypeScript, the same call through the client:
+
+```ts
+import { hash } from "starknet";
+import { array, u256 } from "./codec.js";
+
+await trex.send(owner, { contractAddress: compliance, entrypoint: "add_module", calldata: [module] });
+await trex.send(owner, {
+  contractAddress: compliance,
+  entrypoint: "call_module_function",
+  calldata: [hash.getSelectorFromName("set_holder_limit"), ...array(u256(100n)), module],
+});
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+# Python-TREX(3643)/tests/test_compliance.py
+from algosdk import abi
+
+mc = c.client("ModularCompliance", c.view(token, "compliance"))
+module = c.deploy("ExampleMaxHoldersModule", owner, bare=True, fund=0.5)   # the module app keeps per-compliance state
+c.call(mc, "add_module", [module.app_id], owner)
+
+selector = abi.Method.from_signature("set_holder_limit(uint64)void").get_selector()
+c.call(mc, "call_module_function", [module.app_id, [selector, (100).to_bytes(8, "big")]], owner)
+```
+
+</TabItem>
+</Tabs>
+
+## Notes
+
+- **Binding rules.** A module decides whether it can be bound to a compliance that already has holders
+  (`canComplianceBind`, `isPlugAndPlay`). The max-holders module counts holders from the moment it is bound, so bind it
+  before minting or initialise its state first.
+- **Removing.** `removeModule(module)` (`remove_module` in the ports) unbinds it. Its stored state for that compliance
+  stays in the module.
+- **Algorand cost.** Each bound module adds application calls and references to every transfer group. The toolkit adds
+  padding calls automatically when a transfer needs more room.
+- **Your own module.** See [Compliance: writing a module](../concepts/compliance.md#writing-a-module).

@@ -1,0 +1,24 @@
+{
+  "name": "python-trex-integration",
+  "version": "1.0.0",
+  "scripts": {
+    "status": "tsx src/status.ts",
+    "demo": "tsx src/demo.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "GPL-3.0",
+  "description": "TypeScript (@algorandfoundation/algokit-utils v9) integration for the Python-TREX (ERC-3643) Algorand contracts",
+  "dependencies": {
+    "@algorandfoundation/algokit-utils": "^9.2.0",
+    "algosdk": "^3.8.0",
+    "dotenv": "^18.0.10",
+    "ethers": "^6.17.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "private": true,
+  "type": "module"
+}

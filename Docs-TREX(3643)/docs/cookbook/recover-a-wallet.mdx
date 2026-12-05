@@ -1,0 +1,117 @@
+---
+title: Recover a wallet
+sidebar_position: 5
+custom_edit_url: null
+---
+
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+
+# Recover a wallet
+
+Goal: an investor lost a wallet. An agent moves the balance, the frozen amount and the registration to a new wallet the
+investor controls. Background: [Recovery and administration](../concepts/recovery-and-admin.md).
+
+## 1. Make the new wallet a MANAGEMENT key of the investor's identity
+
+Whoever still holds a management key of the identity does this: the investor's other device, or a custodian the
+investor appointed. Without it, recovery reverts with `Recovery not possible`.
+
+<Tabs groupId="chain" queryString>
+<TabItem value="solidity" label="Solidity">
+
+```ts
+import { KEY_TYPE_ECDSA, KeyPurpose, addressKey, identityAt } from "./onchainid.js";
+
+await (await identityAt(identity, manager).addKey(addressKey(newWallet), KeyPurpose.MANAGEMENT, KEY_TYPE_ECDSA)).wait();
+```
+
+</TabItem>
+<TabItem value="move" label="Move">
+
+```ts
+import { AccountAddress } from "@aptos-labs/ts-sdk";
+import { KeyPurpose } from "./trex-client.js";
+
+// identity::add_key(caller, identity, key, purpose, key_type): the key is the BCS bytes of the new address
+await trex.submit(manager, `${trex.pkg}::identity::add_key`, [
+  identity, AccountAddress.from(newWallet).toUint8Array(), KeyPurpose.MANAGEMENT, 1,
+]);
+```
+
+</TabItem>
+<TabItem value="cairo" label="Cairo">
+
+```ts
+import { KeyPurpose, addressKey } from "./trex-client.js";
+import { u256 } from "./codec.js";
+
+await trex.send(manager, {
+  contractAddress: identity,
+  entrypoint: "add_key",                                   // key = keccak256(abi.encode(uint256(newWallet)))
+  calldata: [...u256(addressKey(newWallet)), ...u256(KeyPurpose.MANAGEMENT), ...u256(1)],
+});
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+from algosdk import encoding
+
+new = c.account(10)
+c.opt_in(new, asset)                                       # Algorand: the new wallet must hold the ASA first
+key = eth_ref.keccak256(encoding.decode_address(new.address))   # keccak256 of the 32-byte public key
+c.call(ident, "add_key", [key, 1, 1], alice)               # MANAGEMENT, by an existing management key
+```
+
+</TabItem>
+</Tabs>
+
+## 2. The agent recovers
+
+<Tabs groupId="chain" queryString>
+<TabItem value="solidity" label="Solidity">
+
+```ts
+await asAgent.recover(lostWallet, newWallet, identity);    // Token.recoveryAddress
+console.log(await view.investor(newWallet));               // balance, frozen amount, registration moved
+```
+
+</TabItem>
+<TabItem value="move" label="Move">
+
+```ts
+await trex.recover(agent, lostWallet, newWallet, identity);   // token::recovery_address
+```
+
+</TabItem>
+<TabItem value="cairo" label="Cairo">
+
+```ts
+await trex.recover(agent, lostWallet, newWallet, identity);   // recovery_address
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+c.call(token, "recovery_address", [alice.address, new.address, ident.app_id], agent)
+```
+
+</TabItem>
+</Tabs>
+
+## What changes
+
+| Before | After |
+|---|---|
+| lost wallet: balance B, frozen amount F, maybe frozen | lost wallet: 0, deleted from the identity registry |
+| new wallet: not registered | new wallet: balance B, frozen amount F, frozen if the lost wallet was, registered with the same identity and country |
+
+The event `RecoverySuccess(lostWallet, newWallet, identity)` records the operation.
+
+:::caution Remove the lost key too
+Recovery does not remove the lost wallet's key from the identity. Remove it with `removeKey` from a remaining
+management key, otherwise whoever finds the lost wallet still controls the identity.
+:::

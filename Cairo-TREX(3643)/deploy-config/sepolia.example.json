@@ -1,0 +1,23 @@
+{
+  "_readme": "Copy to deploy-config/sepolia.json. First run without 'suite' to get the infrastructure, have your KYC provider deploy its ClaimIssuer (or use an existing one), then fill in every 0x0 below and run again with --confirm (completed steps are skipped).",
+  "network": "sepolia",
+  "owner": "0x0",
+  "suite": {
+    "salt": "my-security-token-v1",
+    "name": "My Security Token",
+    "symbol": "MST",
+    "decimals": 0,
+    "tokenOwner": "0x0",
+    "tokenAgents": ["0x0"],
+    "irAgents": ["0x0"],
+    "identityStorage": "0x0",
+    "tokenOnchainId": "0x0",
+    "claimTopics": [1],
+    "trustedIssuers": [{ "address": "0x0", "claimTopics": [1] }],
+    "complianceModules": [],
+    "complianceSettings": []
+  },
+  "trexGateway": { "enabled": false, "public": false, "deployers": [] },
+  "onchainidGateway": { "enabled": false, "signers": [] },
+  "extraClasses": []
+}

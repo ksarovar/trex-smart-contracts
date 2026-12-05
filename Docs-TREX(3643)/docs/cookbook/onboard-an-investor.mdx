@@ -1,0 +1,209 @@
+---
+title: Onboard an investor
+sidebar_position: 2
+custom_edit_url: null
+---
+
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+
+# Onboard an investor
+
+Goal: a new wallet becomes **verified** for the token. It has an ONCHAINID, a KYC claim signed by a trusted issuer, and
+a registration in the identity registry. Background: [Identity and claims](../concepts/identity-and-claims.md).
+
+Prerequisites: the KYC provider's ClaimIssuer is in the token's trusted issuers for the KYC topic (the factory did this
+from `ClaimDetails`, or the TIR owner called `addTrustedIssuer`).
+
+## 1. The KYC provider registers its signing key
+
+The ClaimIssuer must hold the key that signs claims, with purpose `3` (CLAIM). This is done once per key, not per investor.
+
+<Tabs groupId="chain" queryString>
+<TabItem value="solidity" label="Solidity">
+
+```ts
+import { Wallet } from "ethers";
+import { KEY_TYPE_ECDSA, KeyPurpose, addressKey, claimIssuerAt } from "./onchainid.js";
+
+const kycSigningKey = Wallet.createRandom();               // in production: the provider's HSM / KMS key
+const issuer = record.contracts.claimIssuer!;
+await (await claimIssuerAt(issuer, kycProvider).addKey(addressKey(kycSigningKey.address), KeyPurpose.CLAIM, KEY_TYPE_ECDSA)).wait();
+```
+
+</TabItem>
+<TabItem value="move" label="Move">
+
+```ts
+import { Ed25519PrivateKey } from "@aptos-labs/ts-sdk";
+
+const [issuer] = (await trex.claimConfig()).trustedIssuers;
+const claimKey = Ed25519PrivateKey.generate();             // ed25519 on Aptos
+await trex.addClaimKey(kyc, issuer, claimKey);             // identity::add_key(issuer, public key, CLAIM, ED25519)
+```
+
+</TabItem>
+<TabItem value="cairo" label="Cairo">
+
+```ts
+import { Wallet } from "ethers";
+
+const [issuer] = (await trex.claimConfig()).trustedIssuers;
+const kycSigner = Wallet.createRandom();                   // an Ethereum key: same format as on the EVM
+await trex.addClaimKey(agent, issuer, kycSigner.address);  // add_key(keccak256(abi.encode(signer)), CLAIM, ECDSA)
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+issuer = c.deploy("ClaimIssuer", kyc, [kyc.address], fund=1)   # or c.client("ClaimIssuer", existing_app_id)
+c.call(issuer, "initialize", [], kyc)
+kyc_priv = eth_ref.keccak_int(b"dummy key, never use a derived key in production")
+signer = eth_ref.eth_address(kyc_priv)                        # an Ethereum key: same format as on the EVM
+c.call(issuer, "add_key", [eth_ref.keccak256(signer.to_bytes(32, "big")), 3, 1], kyc)   # CLAIM, ECDSA
+```
+
+</TabItem>
+</Tabs>
+
+## 2. Create the investor's identity
+
+<Tabs groupId="chain" queryString>
+<TabItem value="solidity" label="Solidity">
+
+```ts
+import { deployIdentity } from "./onchainid.js";
+
+// an IdentityProxy pointing at the ONCHAINID implementation authority; the wallet becomes its MANAGEMENT key
+const oidAuthority = record.contracts.onchainid!.identityImplementationAuthority!;
+const identity = await deployIdentity(oidAuthority, investorAddress, investorSigner);
+```
+
+</TabItem>
+<TabItem value="move" label="Move">
+
+```ts
+const identity = await trex.createIdentity(investor);      // IdFactory; the investor account is the MANAGEMENT key
+```
+
+</TabItem>
+<TabItem value="cairo" label="Cairo">
+
+```ts
+// IdFactory (called by its owner); the salt makes the address deterministic
+const identity = await trex.createIdentity(agent, investor.address, `investor-${investor.address}`);
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+id_factory = c.client("IdFactory", A["idFactory"], deployer)
+ident_id = c.call(id_factory, "create_identity", [alice.address, "alice-salt"], deployer)   # returns the app id
+ident = c.client("Identity", ident_id)
+```
+
+</TabItem>
+</Tabs>
+
+## 3. Sign the claim off chain and store it
+
+The KYC provider signs `(identity, topic, data)`. The investor stores the claim on its identity, and the identity
+asks the issuer to validate it. `data` should be a reference or hash, never personal data.
+
+<Tabs groupId="chain" queryString>
+<TabItem value="solidity" label="Solidity">
+
+```ts
+import { ClaimTopic, addClaim, signClaim } from "./onchainid.js";
+
+const claim = await signClaim(kycSigningKey, identity, issuer, ClaimTopic.KYC, "KYC=PASSED;ref=CASE-0001");
+await addClaim(identity, investorSigner, claim);           // Identity.addClaim(topic, scheme, issuer, sig, data, uri)
+```
+
+</TabItem>
+<TabItem value="move" label="Move">
+
+```ts
+// signs the digest from the view identity::claim_digest(identity, topic, data)
+const claim = await trex.signClaim(claimKey, identity, KYC_TOPIC, "KYC=PASSED;ref=CASE-0001");
+await trex.addClaim(investor, identity, issuer, claim);
+```
+
+</TabItem>
+<TabItem value="cairo" label="Cairo">
+
+```ts
+import { KYC_TOPIC, signClaim } from "./trex-client.js";
+
+// keccak256(abi.encode(uint256 identity, topic, data)), EIP-191 signed with ethers
+const claim = await signClaim(kycSigner, identity, KYC_TOPIC, "KYC=PASSED;ref=CASE-0001");
+await trex.addClaim(investor, identity, issuer, claim);    // validated on chain by the ClaimIssuer
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+data = b"KYC=PASSED;ref=CASE-0001"
+sig = eth_ref.sign_claim(kyc_priv, addr_int(ident.app_address), KYC, data)   # EVM format, identity = app address
+c.call(ident, "add_claim", [KYC, 1, issuer.app_id, sig, data, ""], alice)
+```
+
+</TabItem>
+</Tabs>
+
+## 4. Register the wallet
+
+An agent of the identity registry links the wallet to the identity with a country code (ISO 3166-1 numeric, for example
+`392` Japan, `840` United States). On Algorand the wallet also opts in to the token's ASA, which it must do before it
+can receive.
+
+<Tabs groupId="chain" queryString>
+<TabItem value="solidity" label="Solidity">
+
+```ts
+await asAgent.registerInvestor(investorAddress, identity, 392);
+console.log((await view.investor(investorAddress)).verified);   // true
+```
+
+</TabItem>
+<TabItem value="move" label="Move">
+
+```ts
+await trex.registerInvestor(agent, wallet, identity, 392);
+console.log((await trex.investor(wallet)).verified);            // true
+```
+
+</TabItem>
+<TabItem value="cairo" label="Cairo">
+
+```ts
+await trex.registerInvestor(agent, investor.address, identity, 392);
+console.log((await trex.investor(investor.address)).verified);  // true
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+token = c.client("Token", token_id)
+asset = c.view(token, "asset_id")
+ir = c.client("IdentityRegistry", c.view(token, "identity_registry"))
+c.opt_in(alice, asset)                                          # Algorand only: receive the ASA
+c.call(ir, "register_identity", [alice.address, ident_id, 840], agent)
+print(c.view(ir, "is_verified", [alice.address]))               # True
+```
+
+</TabItem>
+</Tabs>
+
+## Check and troubleshoot
+
+| Symptom | Cause |
+|---|---|
+| `verified` is false after registration | the claim topic is not the one in the ClaimTopicsRegistry, the issuer is not trusted for it, or the signing key is not a CLAIM key of the issuer |
+| `addClaim` reverts | the signature does not match `(identity, topic, data)`, or the caller is not a key of the identity |
+| registration reverts with the agent error | the caller is an agent of the **token**, not of the **identity registry** (they are separate lists) |
+| `address stored already` | the wallet is already registered: use `updateIdentity` / `updateCountry` |

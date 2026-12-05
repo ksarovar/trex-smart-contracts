@@ -1,0 +1,130 @@
+.hero {
+  padding: 4rem 0 3rem;
+  text-align: center;
+  background: linear-gradient(180deg, var(--ifm-color-emphasis-100) 0%, var(--ifm-background-color) 100%);
+}
+
+.heroTitle {
+  font-size: 2.75rem;
+  margin-bottom: 1rem;
+}
+
+.heroTagline {
+  font-size: 1.2rem;
+  max-width: 46rem;
+  margin: 0 auto 2rem;
+  color: var(--ifm-color-emphasis-800);
+}
+
+.buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.section {
+  padding: 2.5rem 0;
+}
+
+.cardCol {
+  margin-bottom: 1.5rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.25rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-top: 4px solid var(--chain-colour);
+  border-radius: 8px;
+  color: var(--ifm-font-color-base);
+  background: var(--ifm-card-background-color);
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.card:hover {
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+.solidity {
+  --chain-colour: var(--trex-solidity);
+}
+
+.move {
+  --chain-colour: var(--trex-move);
+}
+
+.cairo {
+  --chain-colour: var(--trex-cairo);
+}
+
+.python {
+  --chain-colour: var(--trex-python);
+}
+
+.cardHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cardTitle {
+  margin: 0;
+  color: var(--chain-colour);
+}
+
+.network {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.summary {
+  margin: 0.75rem 0;
+  font-size: 0.95rem;
+}
+
+.facts {
+  padding-left: 1.1rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  flex-grow: 1;
+}
+
+.folder {
+  align-self: flex-start;
+  font-size: 0.8rem;
+}
+
+.paths {
+  background: var(--ifm-color-emphasis-100);
+}
+
+.path {
+  display: block;
+  height: 100%;
+  padding: 1rem 0;
+  color: var(--ifm-font-color-base);
+}
+
+.path:hover {
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+.path h3 {
+  color: var(--ifm-color-primary);
+}
+
+.notice {
+  margin: 1.5rem 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--ifm-color-emphasis-700);
+}

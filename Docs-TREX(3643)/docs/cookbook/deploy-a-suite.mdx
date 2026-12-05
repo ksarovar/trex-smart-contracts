@@ -1,0 +1,129 @@
+---
+title: Deploy a suite
+sidebar_position: 7
+custom_edit_url: null
+---
+
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+
+# Deploy a suite on a local network
+
+Goal: start a local network, deploy the infrastructure and a token suite, and run the demo. Every project's deploy
+script refuses a public network unless you pass explicit confirmations, so these commands are safe to try. Background:
+[Factory and gateway](../concepts/factory-and-gateway.md).
+
+<Tabs groupId="chain" queryString>
+<TabItem value="solidity" label="Solidity">
+
+```bash
+cd "Solidity-TREX(3643)"
+npm install && npm run compile
+
+npm run node                 # terminal 1: Hardhat node on 127.0.0.1:8545 (chain 31337)
+npm run deploy:node          # terminal 2: ONCHAINID + T-REX infrastructure + a test-bed suite → deployments/localhost.json
+npm run demo:node            # KYC, mint, transfers, rejections
+
+cd integration && npm install && npm run demo   # the same flow through the TypeScript client
+```
+
+Public networks use a separate, guarded script through the official `TREXFactory` (`npm run deploy:sepolia`). See the
+[production deployment guide](../solidity/guides/13-production-deployment.md).
+
+</TabItem>
+<TabItem value="move" label="Move">
+
+```bash
+cd "Move-TREX(3643)"
+aptos node run-localnet --force-restart --assume-yes      # terminal 1
+
+# terminal 2: publish the package and create the factories (CLI profile "local")
+python3 scripts/deploy.py --profile local --network local
+
+# the KYC provider creates its ClaimIssuer
+aptos move run --profile kyc --function-id <package>::claim_issuer::create --args address:<kyc account>
+
+# deploy a token suite from the config (trusted issuer = the ClaimIssuer above)
+python3 scripts/deploy.py --profile local --network local --config deploy-config/local.json --skip-publish
+python3 scripts/demo_local.py --issuer <issuer address>
+```
+
+The package is about 137 KB and is published in 3 chunks. See the [localnet guide](../move/guides/11-localnet-guide.md).
+
+</TabItem>
+<TabItem value="cairo" label="Cairo">
+
+```bash
+cd "Cairo-TREX(3643)"
+scarb build
+
+starknet-devnet --seed 0 --port 5050 &                     # local devnet with predeployed accounts
+python3 scripts/deploy.py --network devnet --url http://127.0.0.1:5050 \
+  --accounts-file deployments/devnet-accounts.json --account devnet0 --config deploy-config/devnet.json
+python3 scripts/demo_local.py --url http://127.0.0.1:5050
+
+cd integration && npm install && npm run demo
+```
+
+See the [devnet guide](../cairo/guides/11-devnet-guide.md).
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```bash
+cd "Python-TREX(3643)"
+python3.12 -m venv .venv && source .venv/bin/activate && pip install -e '.[dev]'
+python3 scripts/build.py                                   # Algorand Python → TEAL + ARC-56 specs
+
+algokit localnet start                                     # or algod in DevMode (see the localnet guide)
+python3 scripts/deploy.py --network localnet --config deploy-config/localnet.json
+python3 scripts/demo_local.py                              # ClaimIssuer, suite via the TREXGateway, KYC, transfers
+
+cd integration && npm install && npm run demo
+```
+
+See the [localnet guide](../python/guides/11-localnet-guide.md).
+
+</TabItem>
+</Tabs>
+
+## The suite configuration
+
+Each deploy script reads the suite from a JSON config whose fields mirror the factory's `TokenDetails` and
+`ClaimDetails`. For example, the Algorand testnet template (`deploy-config/testnet.example.json`):
+
+```json
+{
+  "network": "testnet",
+  "owner": "REPLACE_WITH_OWNER_ADDRESS",
+  "suite": {
+    "salt": "my-security-token-v1",
+    "name": "My Security Token",
+    "symbol": "MST",
+    "decimals": 0,
+    "tokenOwner": "REPLACE_WITH_TOKEN_OWNER_ADDRESS",
+    "tokenAgents": ["REPLACE_WITH_AGENT_ADDRESS"],
+    "irAgents": ["REPLACE_WITH_AGENT_ADDRESS"],
+    "identityStorage": 0,
+    "tokenOnchainId": 0,
+    "claimTopics": [1],
+    "trustedIssuers": [{ "appId": 0, "claimTopics": [1] }],
+    "complianceModules": [],
+    "complianceSettings": []
+  }
+}
+```
+
+The Move, Cairo and Solidity configs carry the same information, with addresses instead of app ids. See each
+project's `deploy-config/` folder.
+
+## Before a public network
+
+- Run the full test suite and the local rehearsal first.
+- Use a fresh deployer key funded only for fees. Set the final owner to a **multisig**, not the deployer (the Move,
+  Cairo and Algorand scripts refuse mainnet otherwise).
+- Your KYC provider's ClaimIssuer must exist. No test keys, test modules or dummy investors may be used.
+- Each script has dry-run and `--confirm` steps, and mainnet needs a typed confirmation. Read the project's deployment
+  guide: [Solidity](../solidity/guides/13-production-deployment.md) · [Move](../move/guides/05-deployment.md) ·
+  [Cairo](../cairo/guides/05-deployment.md) · [Python](../python/guides/05-deployment.md).
+- Get the code audited.
